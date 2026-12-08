@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react';
-import type { Ajustes, Fondo, Historial, Sesion, Ultimo } from './types';
+import type { Ajustes, Estilo, Fondo, Historial, Paleta, Sesion, Ultimo } from './types';
 
 const P = 'aspa.v1.';
 const FONDOS: Fondo[] = ['aurora', 'oceano', 'nebulosa', 'grafito'];
+const ESTILOS: Estilo[] = ['liquid', 'glass', 'material', 'flat'];
+const PALETAS: Paleta[] = ['azul', 'violeta', 'verde', 'rosa', 'neutro'];
 
 function read<T>(k: string, d: T): T {
   try {
@@ -34,6 +36,9 @@ function normalizarAjustes(a: Partial<Ajustes>): Ajustes {
   return {
     tema: a.tema === 'light' || a.tema === 'auto' ? a.tema : 'dark',
     fondo: a.fondo && FONDOS.includes(a.fondo) ? a.fondo : 'aurora',
+    estilo: a.estilo && ESTILOS.includes(a.estilo) ? a.estilo : 'liquid',
+    paleta: a.paleta && PALETAS.includes(a.paleta) ? a.paleta : 'azul',
+    fondoMov: a.fondoMov !== false,
     minutos: typeof a.minutos === 'number' && a.minutos >= 0 ? a.minutos : 20,
     movimiento: a.movimiento === 'reducido' ? 'reducido' : 'auto'
   };

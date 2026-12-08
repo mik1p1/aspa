@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>(function(){try{var a=JSON.parse(localStorage.getItem('aspa.v1.ajustes')||'{}'),t=a.tema||'dark',h=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';h.dataset.theme=t;h.dataset.fondo=['aurora','oceano','nebulosa','grafito'].indexOf(a.fondo)>-1?a.fondo:'aurora';document.querySelector('meta[name="theme-color"]').content=t==='light'?'#EEEFF4':'#05060A'}catch(e){}})();</script>
+<script>(function(){try{var a=JSON.parse(localStorage.getItem('aspa.v1.ajustes')||'{}'),t=a.tema||'dark',h=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';h.dataset.theme=t;h.dataset.fondo=['aurora','oceano','nebulosa','grafito'].indexOf(a.fondo)>-1?a.fondo:'aurora';h.dataset.estilo=['liquid','glass','material','flat'].indexOf(a.estilo)>-1?a.estilo:'liquid';h.dataset.paleta=['azul','violeta','verde','rosa','neutro'].indexOf(a.paleta)>-1?a.paleta:'azul';h.dataset.fondoMov=a.fondoMov===false?'no':'si';h.dataset.motion=a.movimiento==='reducido'?'reducido':'auto';document.querySelector('meta[name="theme-color"]').content=t==='light'?'#EEEFF4':'#05060A'}catch(e){}})();</script>
 </head>
 <body>
 <div id="root"></div>

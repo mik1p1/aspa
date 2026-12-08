@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Accessibility, ChevronDown, Image, Monitor, Moon, Smartphone, Sun, Timer, Trash2 } from 'lucide-react';
-import type { Fondo, TemaVisual } from '../lib/types';
+import { Accessibility, ChevronDown, Image, Layers, Monitor, Moon, Palette, Smartphone, Sun, Timer, Trash2, Waves } from 'lucide-react';
+import type { Estilo, Fondo, Paleta, TemaVisual } from '../lib/types';
 import { store, useStore } from '../lib/store';
 import { confirmar } from '../components/Dialog';
 
@@ -10,6 +10,19 @@ const FONDOS: { id: Fondo; n: string }[] = [
   { id: 'oceano', n: 'Océano' },
   { id: 'nebulosa', n: 'Nebulosa' },
   { id: 'grafito', n: 'Grafito' }
+];
+const ESTILOS: { id: Estilo; n: string }[] = [
+  { id: 'liquid', n: 'Liquid Glass' },
+  { id: 'glass', n: 'Glass' },
+  { id: 'material', n: 'Material' },
+  { id: 'flat', n: 'Flat' }
+];
+const PALETAS: { id: Paleta; n: string }[] = [
+  { id: 'azul', n: 'Azul' },
+  { id: 'violeta', n: 'Violeta' },
+  { id: 'verde', n: 'Verde' },
+  { id: 'rosa', n: 'Rosa' },
+  { id: 'neutro', n: 'Neutro' }
 ];
 const TEMAS: { id: TemaVisual; n: string; I: typeof Sun }[] = [
   { id: 'dark', n: 'Oscuro', I: Moon },
@@ -35,6 +48,7 @@ function Segmentado<T extends string | number>({ nombre, valor, opciones, onCamb
 export default function Settings() {
   const aj = useStore(e => e.ajustes);
   const [instalar, setInstalar] = useState(false);
+  const cristal = aj.estilo === 'liquid' || aj.estilo === 'glass';
 
   const borrar = async () => {
     const ok = await confirmar({ titulo: '¿Borrar todo tu progreso?', texto: 'Se eliminarán tus notas, el test a medias y las preguntas falladas de este dispositivo. No se puede deshacer.', si: 'Borrar', tono: 'peligro', Icono: Trash2 });
@@ -60,21 +74,73 @@ export default function Settings() {
           <li>
             <div className="row set-stack">
               <div className="set-head">
-                <span className="tile is-gray"><Image size={17} aria-hidden="true" /></span>
-                <span className="row-t"><b>Fondo</b></span>
+                <span className="tile is-gray"><Layers size={17} aria-hidden="true" /></span>
+                <span className="row-t"><b>Estilo de las tarjetas</b></span>
               </div>
-              <div className="fondos" role="radiogroup" aria-label="Fondo">
-                {FONDOS.map(f => (
-                  <button key={f.id} role="radio" aria-checked={aj.fondo === f.id} onClick={() => store.setAjustes({ fondo: f.id })}>
-                    <span className="fondo-mini" data-fondo={f.id}>
-                      {aj.fondo === f.id && <motion.span layoutId="fondo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+              <div className="fondos" role="radiogroup" aria-label="Estilo de las tarjetas">
+                {ESTILOS.map(e => (
+                  <button key={e.id} role="radio" aria-checked={aj.estilo === e.id} onClick={() => store.setAjustes({ estilo: e.id })}>
+                    <span className="estilo-mini" data-e={e.id}>
+                      <i />
+                      {aj.estilo === e.id && <motion.span layoutId="estilo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
                     </span>
-                    {f.n}
+                    {e.n}
                   </button>
                 ))}
               </div>
             </div>
           </li>
+          {cristal ? (
+            <>
+            <li>
+              <div className="row set-stack">
+                <div className="set-head">
+                  <span className="tile is-gray"><Image size={17} aria-hidden="true" /></span>
+                  <span className="row-t"><b>Fondo</b></span>
+                </div>
+                <div className="fondos" role="radiogroup" aria-label="Fondo">
+                  {FONDOS.map(f => (
+                    <button key={f.id} role="radio" aria-checked={aj.fondo === f.id} onClick={() => store.setAjustes({ fondo: f.id })}>
+                      <span className="fondo-mini" data-fondo={f.id}>
+                        {aj.fondo === f.id && <motion.span layoutId="fondo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+                      </span>
+                      {f.n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </li>
+              <li>
+                <label className="row is-click">
+                  <span className="tile is-gray"><Waves size={17} aria-hidden="true" /></span>
+                  <span className="row-t"><b>Fondo en movimiento</b></span>
+                  <span className="switch">
+                    <input type="checkbox" role="switch" checked={aj.fondoMov} onChange={ev => store.setAjustes({ fondoMov: ev.target.checked })} />
+                    <span className="switch-ui" aria-hidden="true" />
+                  </span>
+                </label>
+              </li>
+            </>
+          ) : (
+            <li>
+              <div className="row set-stack">
+                <div className="set-head">
+                  <span className="tile is-gray"><Palette size={17} aria-hidden="true" /></span>
+                  <span className="row-t"><b>Paleta de colores</b></span>
+                </div>
+                <div className="fondos paletas" role="radiogroup" aria-label="Paleta de colores">
+                  {PALETAS.map(p => (
+                    <button key={p.id} role="radio" aria-checked={aj.paleta === p.id} onClick={() => store.setAjustes({ paleta: p.id })}>
+                      <span className="pal-mini" data-paleta={p.id}>
+                        {aj.paleta === p.id && <motion.span layoutId="pal-ring" className="pal-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+                      </span>
+                      {p.n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </li>
+          )}
         </ul>
       </section>
 

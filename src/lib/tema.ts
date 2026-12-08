@@ -4,7 +4,7 @@ import { useStore } from './store';
 const mq = matchMedia('(prefers-color-scheme: light)');
 
 export function useTemaAplicado() {
-  const { tema, fondo, movimiento } = useStore(e => e.ajustes);
+  const { tema, fondo, movimiento, estilo, paleta, fondoMov } = useStore(e => e.ajustes);
   const [claroSistema, setClaro] = useState(mq.matches);
   useEffect(() => {
     const f = () => setClaro(mq.matches);
@@ -17,7 +17,11 @@ export function useTemaAplicado() {
     h.dataset.theme = real;
     h.dataset.fondo = fondo;
     h.dataset.motion = movimiento;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', real === 'light' ? '#EEEFF4' : '#05060A');
-  }, [real, fondo, movimiento]);
+    h.dataset.estilo = estilo;
+    h.dataset.paleta = paleta;
+    h.dataset.fondoMov = fondoMov ? 'si' : 'no';
+    const bg = getComputedStyle(h).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg || (real === 'light' ? '#EEEFF4' : '#05060A'));
+  }, [real, fondo, movimiento, estilo, paleta, fondoMov]);
   return real;
 }

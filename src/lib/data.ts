@@ -99,3 +99,11 @@ export function usePreguntas(a: Asignatura | null) {
   }, [a]);
   return qs;
 }
+
+export function proximasFechas(cat: Catalogo, hoy = new Date()) {
+  const h = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime();
+  return cat.asignaturas
+    .flatMap(a => a.examenes.map(e => ({ a, e, t: fecha(e.fecha).getTime() })))
+    .filter(x => x.t >= h)
+    .sort((x, y) => x.t - y.t);
+}

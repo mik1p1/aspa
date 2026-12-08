@@ -78,3 +78,19 @@ export function diaLargo(iso: string) {
 export function diasHasta(iso: string) {
   return dias(fecha(iso));
 }
+
+const fSemana = new Intl.DateTimeFormat('es-ES', { weekday: 'long' });
+
+export function diaMes(iso: string) {
+  const d = fecha(iso);
+  return `${d.getDate()} ${MESES[d.getMonth()]}`;
+}
+
+export function diaSemana(iso: string) {
+  const t = fSemana.format(fecha(iso));
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+export function isoDe(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}

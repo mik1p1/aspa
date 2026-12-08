@@ -132,3 +132,14 @@ button.hoja-n{min-height:32px}
 .dialog-btns.is-col{flex-direction:column;gap:8px}
 .dialog-btns.is-col .btn{flex:none;width:100%}
 .dialog-btns.is-col .btn-plain{min-height:44px}
+.estilo-mini{position:relative;display:grid;place-items:center;width:min(64px,100%);aspect-ratio:1;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.estilo-mini[data-e="liquid"],.estilo-mini[data-e="glass"]{background:radial-gradient(70% 60% at 15% 10%,#1E4DFF,transparent 70%),radial-gradient(60% 60% at 95% 40%,#7A2CFF,transparent 72%),#07080D}
+.estilo-mini[data-e="material"],.estilo-mini[data-e="flat"]{background:#121318}
+.estilo-mini i{display:block;width:62%;height:44%;border-radius:9px}
+.estilo-mini[data-e="liquid"] i{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12)}
+.estilo-mini[data-e="glass"] i{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.estilo-mini[data-e="material"] i{background:#2A2C36;box-shadow:0 4px 8px rgba(0,0,0,.65)}
+.estilo-mini[data-e="flat"] i{background:#1D1F27;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);border-radius:5px}
+.fondos.paletas{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pal-mini{position:relative;display:block;width:40px;height:40px;border-radius:50%;background:var(--p);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.pal-ring{position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 2px var(--label)}

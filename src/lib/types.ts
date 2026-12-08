@@ -91,10 +91,15 @@ export interface Ultimo {
 
 export type TemaVisual = 'dark' | 'light' | 'auto';
 export type Fondo = 'aurora' | 'oceano' | 'nebulosa' | 'grafito';
+export type Estilo = 'liquid' | 'glass' | 'material' | 'flat';
+export type Paleta = 'azul' | 'violeta' | 'verde' | 'rosa' | 'neutro';
 
 export interface Ajustes {
   tema: TemaVisual;
   fondo: Fondo;
+  estilo: Estilo;
+  paleta: Paleta;
+  fondoMov: boolean;
   minutos: number;
   movimiento: 'auto' | 'reducido';
 }

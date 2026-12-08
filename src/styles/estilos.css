@@ -1,0 +1,67 @@
+[data-paleta="azul"]{--p:#4A7CFF}
+[data-paleta="violeta"]{--p:#8B5CF6}
+[data-paleta="verde"]{--p:#1FA971}
+[data-paleta="rosa"]{--p:#E0457B}
+[data-paleta="neutro"]{--p:#8A8F98}
+
+[data-estilo="material"][data-theme="dark"],[data-estilo="flat"][data-theme="dark"]{
+  --bg:color-mix(in srgb,var(--p) 8%,#0A0B0F);
+  --surf-1:color-mix(in srgb,var(--p) 9%,#15161B);
+  --surf-2:color-mix(in srgb,var(--p) 13%,#1B1C22);
+  --surf-3:color-mix(in srgb,var(--p) 19%,#23242B);
+  --surf-line:color-mix(in srgb,var(--p) 22%,rgba(255,255,255,.07));
+  --fill:color-mix(in srgb,var(--p) 18%,rgba(118,118,128,.24));
+}
+[data-estilo="material"][data-theme="light"],[data-estilo="flat"][data-theme="light"]{
+  --bg:color-mix(in srgb,var(--p) 7%,#F4F4F7);
+  --surf-1:color-mix(in srgb,var(--p) 3%,#FFFFFF);
+  --surf-2:color-mix(in srgb,var(--p) 6%,#FFFFFF);
+  --surf-3:color-mix(in srgb,var(--p) 12%,#F3F3F7);
+  --surf-line:color-mix(in srgb,var(--p) 18%,rgba(0,0,0,.08));
+  --fill:color-mix(in srgb,var(--p) 14%,rgba(118,118,128,.14));
+}
+
+[data-estilo="material"] .fondo-capa:not([data-tono="examen"]),[data-estilo="flat"] .fondo-capa:not([data-tono="examen"]),[data-estilo="material"] .fondo::after,[data-estilo="flat"] .fondo::after{display:none}
+[data-estilo="material"] .fondo-capa[data-tono="examen"],[data-estilo="flat"] .fondo-capa[data-tono="examen"]{opacity:.55}
+
+[data-estilo="material"] .glass,[data-estilo="flat"] .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-estilo="material"] .glass::before,[data-estilo="flat"] .glass::before{display:none}
+[data-estilo="material"] .topbar::after,[data-estilo="flat"] .topbar::after,[data-estilo="material"] .qbar::before,[data-estilo="flat"] .qbar::before{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+[data-estilo="material"] .glass{background:var(--surf-2);box-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 8px 1px rgba(0,0,0,.18)}
+[data-estilo="material"][data-theme="light"] .glass{box-shadow:0 1px 2px rgba(20,24,40,.14),0 2px 6px 1px rgba(20,24,40,.08)}
+[data-estilo="material"] .glass.tint{background:color-mix(in srgb,var(--m) 18%,var(--surf-2))}
+[data-estilo="material"] .tabbar.glass,[data-estilo="material"] .topnav.glass{background:var(--surf-3)}
+[data-estilo="material"] .dialog.glass,[data-estilo="material"] .sheet.glass{background:var(--surf-3)}
+[data-estilo="material"] .wdg,[data-estilo="material"] .subj{transition:transform .25s var(--spring),box-shadow .2s}
+
+[data-estilo="flat"] .glass{background:var(--surf-1);box-shadow:inset 0 0 0 1px var(--surf-line);border-radius:var(--r-m)}
+[data-estilo="flat"] .list>li:first-child>.row{border-radius:var(--r-m) var(--r-m) 0 0}
+[data-estilo="flat"] .list>li:last-child>.row{border-radius:0 0 var(--r-m) var(--r-m)}
+[data-estilo="flat"] .list>li:only-child>.row{border-radius:var(--r-m)}
+[data-estilo="flat"] .glass.tint{background:color-mix(in srgb,var(--m) 14%,var(--surf-1))}
+[data-estilo="flat"] .tabbar.glass,[data-estilo="flat"] .topnav.glass{background:var(--surf-2);border-radius:var(--pill)}
+[data-estilo="flat"] .dialog.glass,[data-estilo="flat"] .sheet.glass{background:var(--surf-2)}
+[data-estilo="flat"] .btn-fill{box-shadow:none}
+[data-estilo="flat"] .wdg,[data-estilo="flat"] .opt{border-radius:var(--r-m)}
+
+[data-estilo="glass"]{--glass:rgba(255,255,255,.1);--blur:blur(18px) saturate(140%);--sheen:rgba(255,255,255,.04)}
+[data-estilo="glass"][data-theme="light"]{--glass:rgba(255,255,255,.42);--sheen:rgba(255,255,255,.3)}
+[data-estilo="glass"] .glass{box-shadow:0 10px 34px -6px rgba(0,0,0,.42)}
+[data-estilo="glass"][data-theme="light"] .glass{box-shadow:0 10px 30px -10px rgba(20,24,40,.25)}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+[data-estilo="glass"] .glass::before{padding:1.2px;background:conic-gradient(from var(--ang),rgba(255,255,255,.16) 0deg,rgba(255,255,255,.16) 230deg,rgba(255,255,255,.75) 290deg,rgba(190,215,255,.5) 315deg,rgba(255,255,255,.16) 345deg)}
+@media (prefers-reduced-motion:no-preference){
+  [data-estilo="glass"] .glass::before{animation:rim 8s linear infinite}
+  [data-estilo="glass"] .glass:nth-of-type(2n)::before{animation-delay:-2.7s}
+  [data-estilo="glass"] .glass:nth-of-type(3n)::before{animation-delay:-5.1s}
+  [data-estilo="glass"] li:nth-child(2n)>.glass::before{animation-delay:-3.9s}
+  [data-fondo-mov="si"] .fondo-capa:not([data-tono="neutro"]){animation:deriva 36s ease-in-out infinite alternate;will-change:transform}
+}
+@keyframes rim{to{--ang:360deg}}
+@keyframes deriva{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(-4%,3%,0) scale(1.08) rotate(4deg)}
+  100%{transform:translate3d(4%,-2%,0) scale(1.04) rotate(-3deg)}
+}
+[data-estilo="material"] .fondo-capa,[data-estilo="flat"] .fondo-capa{animation:none}

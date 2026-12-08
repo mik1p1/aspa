@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BookOpen, ChevronDown, ChevronRight, RotateCcw, Sparkles } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight, ClipboardList, RotateCcw, Sparkles } from 'lucide-react';
 import type { Asignatura, Modo, Tema } from '../lib/types';
 import { usePreguntas } from '../lib/data';
 import { useStore } from '../lib/store';
@@ -31,7 +31,7 @@ export default function Subject({ asig }: { asig: Asignatura }) {
 
       <div className="subject-grid">
         <div className="subject-main">
-          {asig.examenes.map(e => <ExamenCard key={e.id} a={asig} e={e} hero enAsignatura />)}
+          {asig.examenes.map(e => <ExamenCard key={e.id} a={asig} e={e} />)}
         </div>
 
         <div className="subject-side">
@@ -51,6 +51,19 @@ export default function Subject({ asig }: { asig: Asignatura }) {
                   />
                 </li>
               ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="ta-t">
+            <div className="sec-h"><h2 id="ta-t">Tareas</h2></div>
+            <ul className="list glass">
+              <li>
+                <div className="row is-off">
+                  <span className="tile is-gray"><ClipboardList size={17} aria-hidden="true" /></span>
+                  <span className="row-t"><b>Tareas de clase</b></span>
+                  <span className="pill is-gray">Pronto</span>
+                </div>
+              </li>
             </ul>
           </section>
 
