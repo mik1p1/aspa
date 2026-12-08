@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "asignaturas": [
+    {
+      "id": "digitalizacion",
+      "nombre": "Digitalización",
+      "nombreCompleto": "Digitalización aplicada a los sectores productivos",
+      "logo": "img/logo-digitalizacion.webp",
+      "tono": "#4FD1E8",
+      "temas": [
+        {"id": "t1", "numero": 1, "titulo": "Digitalización de los sectores productivos", "archivo": "data/digitalizacion/tema1.json"},
+        {"id": "t2", "numero": 2, "titulo": "Tecnologías digitales habilitadoras", "archivo": "data/digitalizacion/tema2.json"},
+        {"id": "t3", "numero": 3, "titulo": "La nube", "archivo": "data/digitalizacion/tema3.json"},
+        {"id": "t4", "numero": 4, "titulo": "Próximo tema", "proximamente": true},
+        {"id": "t5", "numero": 5, "titulo": "Próximo tema", "proximamente": true}
+      ],
+      "examenes": [
+        {"id": "examen-1", "titulo": "Examen 1", "fecha": "2026-12-09", "temas": ["t1", "t2", "t3"], "preguntasSimulacro": 20}
+      ]
+    },
+    {
+      "id": "destinos-turisticos",
+      "nombre": "Destinos turísticos",
+      "logo": "img/logo-destinos.webp",
+      "tono": "#F5A04A",
+      "proximamente": true,
+      "temas": [],
+      "examenes": []
+    },
+    {
+      "id": "ingles",
+      "nombre": "Inglés",
+      "logo": "img/logo-ingles.webp",
+      "tono": "#6E8BFF",
+      "proximamente": true,
+      "temas": [],
+      "examenes": []
+    },
+    {
+      "id": "marketing",
+      "nombre": "Marketing",
+      "logo": "img/logo-marketing.webp",
+      "tono": "#E66BC8",
+      "proximamente": true,
+      "temas": [],
+      "examenes": []
+    }
+  ]
+}

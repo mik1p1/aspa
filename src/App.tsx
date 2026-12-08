@@ -1,0 +1,96 @@
+import { useEffect, useRef } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { useRuta } from './lib/router';
+import { useCatalogo } from './lib/data';
+import { useStore } from './lib/store';
+import { useTemaAplicado } from './lib/tema';
+import { TopBar, TabBar, Footer } from './components/Chrome';
+import { DialogHost } from './components/Dialog';
+import { Estado } from './components/Estado';
+import Home from './screens/Home';
+import Subject from './screens/Subject';
+import ExamIntro from './screens/ExamIntro';
+import Quiz from './screens/Quiz';
+import Result from './screens/Result';
+import Progress from './screens/Progress';
+import Settings from './screens/Settings';
+
+type Seccion = 'inicio' | 'progreso' | 'ajustes';
+
+export default function App() {
+  useTemaAplicado();
+  const ruta = useRuta();
+  const movimiento = useStore(e => e.ajustes.movimiento);
+  const { catalogo, error, reintentar } = useCatalogo();
+  const mainRef = useRef<HTMLElement>(null);
+  const [p0, p1, p2] = ruta;
+  const clave = ruta.join('/');
+
+  useEffect(() => {
+    scrollTo({ top: 0 });
+    const h = mainRef.current?.querySelector('h1');
+    if (h) {
+      h.setAttribute('tabindex', '-1');
+      h.focus({ preventScroll: true });
+    }
+  }, [clave, !!catalogo]);
+
+  let pantalla: React.ReactNode;
+  let seccion: Seccion | null = 'inicio';
+  let cromo = true;
+  let atras: { href: string; texto: string } | null = null;
+
+  if (error) {
+    pantalla = <Estado titulo="No se han podido cargar las preguntas" texto="Comprueba tu conexión a internet y vuelve a intentarlo." accion={{ texto: 'Reintentar', onClick: reintentar }} />;
+  } else if (!catalogo) {
+    pantalla = <div className="cargando" role="status">Cargando…</div>;
+  } else if (!p0) {
+    pantalla = <Home catalogo={catalogo} />;
+  } else if (p0 === 'progreso') {
+    seccion = 'progreso';
+    pantalla = <Progress catalogo={catalogo} />;
+  } else if (p0 === 'ajustes') {
+    seccion = 'ajustes';
+    pantalla = <Settings />;
+  } else if (p0 === 'simulacro') {
+    cromo = false;
+    pantalla = <ExamIntro asigId={p1} examId={p2} />;
+  } else if (p0 === 'test') {
+    cromo = false;
+    pantalla = <Quiz />;
+  } else if (p0 === 'resultado') {
+    pantalla = <Result filtro={p1} />;
+    atras = { href: '#/', texto: 'Inicio' };
+  } else {
+    const a = catalogo.asignaturas.find(x => x.id === p0 && !x.proximamente);
+    atras = { href: '#/', texto: 'Inicio' };
+    pantalla = a ? <Subject asig={a} /> : <Estado titulo="Esta página no existe" texto="Puede que el enlace esté incompleto. Vuelve al inicio para elegir una asignatura." accion={{ texto: 'Ir al inicio', href: '#/' }} />;
+  }
+
+  if (!cromo) seccion = null;
+
+  return (
+    <MotionConfig reducedMotion={movimiento === 'reducido' ? 'always' : 'user'} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
+      <a className="skip" href="#main" onClick={e => { e.preventDefault(); mainRef.current?.focus(); }}>Saltar al contenido</a>
+      <div className="fondo" aria-hidden="true" />
+      {cromo && <TopBar seccion={seccion} atras={atras} />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.main
+          key={p0 === 'test' ? 'test' : clave}
+          id="main"
+          ref={mainRef}
+          tabIndex={-1}
+          className={cromo ? 'main' : 'main main-foco'}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+        >
+          {pantalla}
+          {cromo && catalogo && <Footer />}
+        </motion.main>
+      </AnimatePresence>
+      {seccion && <TabBar seccion={seccion} />}
+      <DialogHost />
+    </MotionConfig>
+  );
+}

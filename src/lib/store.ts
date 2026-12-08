@@ -1,0 +1,105 @@
+import { useSyncExternalStore } from 'react';
+import type { Acento, Ajustes, Historial, Sesion, Ultimo } from './types';
+
+const P = 'aspa.v1.';
+const ACENTOS: Acento[] = ['fosforito', 'azul', 'menta', 'lila', 'grafito'];
+
+function read<T>(k: string, d: T): T {
+  try {
+    const v = localStorage.getItem(P + k);
+    return v == null ? d : (JSON.parse(v) as T);
+  } catch {
+    return d;
+  }
+}
+
+function write(k: string, v: unknown) {
+  try {
+    if (v == null) localStorage.removeItem(P + k);
+    else localStorage.setItem(P + k, JSON.stringify(v));
+  } catch {
+    return;
+  }
+}
+
+interface Estado {
+  ajustes: Ajustes;
+  sesion: Sesion | null;
+  ultimo: Ultimo | null;
+  historial: Historial[];
+  falladas: Record<string, Record<string, number>>;
+}
+
+function normalizarAjustes(a: Partial<Ajustes>): Ajustes {
+  return {
+    tema: a.tema === 'light' || a.tema === 'auto' ? a.tema : 'dark',
+    boli: a.boli && ACENTOS.includes(a.boli) ? a.boli : 'fosforito',
+    minutos: typeof a.minutos === 'number' && a.minutos >= 0 ? a.minutos : 20,
+    movimiento: a.movimiento === 'reducido' ? 'reducido' : 'auto'
+  };
+}
+
+function cargar(): Estado {
+  return {
+    ajustes: normalizarAjustes(read<Partial<Ajustes>>('ajustes', {})),
+    sesion: read<Sesion | null>('sesion', null),
+    ultimo: read<Ultimo | null>('ultimo', null),
+    historial: read<Historial[]>('historial', []),
+    falladas: read<Record<string, Record<string, number>>>('falladas', {})
+  };
+}
+
+let estado = cargar();
+const oyentes = new Set<() => void>();
+
+function emitir() {
+  oyentes.forEach(f => f());
+}
+
+function set<K extends keyof Estado>(k: K, v: Estado[K]) {
+  estado = { ...estado, [k]: v };
+  write(k, v);
+  emitir();
+}
+
+addEventListener('storage', e => {
+  if (e.key && e.key.startsWith(P)) {
+    estado = cargar();
+    emitir();
+  }
+});
+
+export const store = {
+  get: () => estado,
+  subscribe(f: () => void) {
+    oyentes.add(f);
+    return () => oyentes.delete(f);
+  },
+  setAjustes(parcial: Partial<Ajustes>) {
+    set('ajustes', normalizarAjustes({ ...estado.ajustes, ...parcial }));
+  },
+  setSesion(s: Sesion | null) {
+    set('sesion', s ? { ...s } : null);
+  },
+  setUltimo(u: Ultimo | null) {
+    set('ultimo', u);
+  },
+  addHistorial(h: Historial) {
+    set('historial', [h, ...estado.historial].slice(0, 80));
+  },
+  marcar(asig: string, id: string, acierto: boolean) {
+    const f = { ...(estado.falladas[asig] || {}) };
+    if (acierto) delete f[id];
+    else f[id] = Date.now();
+    set('falladas', { ...estado.falladas, [asig]: f });
+  },
+  borrarTodo() {
+    for (const k of ['sesion', 'ultimo', 'historial', 'falladas'] as const) write(k, null);
+    estado = { ...cargar(), sesion: null, ultimo: null, historial: [], falladas: {} };
+    emitir();
+  }
+};
+
+export function useStore<T>(sel: (e: Estado) => T): T {
+  return useSyncExternalStore(store.subscribe, () => sel(estado));
+}

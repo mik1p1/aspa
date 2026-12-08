@@ -1,0 +1,276 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleX, Clock, Eraser, Flag, Grid2x2, Lightbulb, Sparkles, X } from 'lucide-react';
+import type { Asignatura, Pregunta, Sesion } from '../lib/types';
+import { asignatura, indice } from '../lib/data';
+import { store, useStore } from '../lib/store';
+import { LETRAS, MODOS, contar, estado, finalizar, posCorrecta, restante } from '../lib/quiz';
+import { reloj } from '../lib/format';
+import { ir } from '../lib/router';
+import { confirmar } from '../components/Dialog';
+import { Sheet } from '../components/Sheet';
+import { AnswerSheet } from '../components/AnswerSheet';
+import { Estado } from '../components/Estado';
+
+const cache = new Map<string, Map<string, Pregunta>>();
+
+export default function Quiz() {
+  const s = useStore(e => e.sesion);
+  const a = s ? asignatura(s.asig) : null;
+  const [idx, setIdx] = useState<Map<string, Pregunta> | null>(a ? cache.get(a.id) ?? null : null);
+
+  useEffect(() => {
+    if (!a || cache.has(a.id)) {
+      if (a) setIdx(cache.get(a.id)!);
+      return;
+    }
+    let vivo = true;
+    indice(a).then(m => {
+      cache.set(a.id, m);
+      if (vivo) setIdx(m);
+    });
+    return () => { vivo = false; };
+  }, [a]);
+
+  if (!s || !a) return <Estado titulo="No tienes ningún test en marcha" texto="Elige una asignatura y un modo para empezar." accion={{ texto: 'Ir al inicio', href: '#/' }} />;
+  if (!s.items.length) {
+    queueMicrotask(() => store.setSesion(null));
+    return <Estado titulo="No hay preguntas para repasar" texto="Cuando falles alguna pregunta aparecerá aquí." accion={{ texto: `Volver a ${a.nombre}`, href: `#/${a.id}` }} />;
+  }
+  if (!idx) return <div className="cargando" role="status">Cargando…</div>;
+  return <Vista s={s} a={a} idx={idx} />;
+}
+
+function useCuentaAtras(s: Sesion) {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!s.limite) return;
+    const t = setInterval(() => tick(x => x + 1), 1000);
+    return () => clearInterval(t);
+  }, [s.limite, s.id]);
+  return restante(s);
+}
+
+function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregunta> }) {
+  const modo = MODOS[s.modo];
+  const final = !!modo.final;
+  const n = s.items.length;
+  const it = s.items[s.i];
+  const q = idx.get(it.id)!;
+  const sel = s.resp[s.i];
+  const est = final ? null : estado(q, it, sel);
+  const pc = posCorrecta(q, it);
+  const c = contar(s, idx);
+  const queda = useCuentaAtras(s);
+  const [hoja, setHoja] = useState(false);
+  const entregado = useRef(false);
+  const qRef = useRef<HTMLHeadingElement>(null);
+  const sigRef = useRef<HTMLButtonElement>(null);
+  const live = useRef<HTMLDivElement>(null);
+
+  const anunciar = (t: string) => {
+    if (!live.current) return;
+    live.current.textContent = '';
+    requestAnimationFrame(() => { if (live.current) live.current.textContent = t; });
+  };
+
+  const guardar = (cambios: Partial<Sesion>) => store.setSesion({ ...s, ...cambios });
+
+  const entregar = useCallback((agotado = false) => {
+    if (entregado.current) return;
+    entregado.current = true;
+    finalizar(store.get().sesion || s, idx, agotado);
+    ir('resultado');
+  }, [s, idx]);
+
+  useEffect(() => {
+    if (final && queda === 0) entregar(true);
+  }, [final, queda, entregar]);
+
+  useEffect(() => {
+    scrollTo({ top: 0 });
+    qRef.current?.focus({ preventScroll: true });
+  }, [s.i]);
+
+  const responder = (p: number) => {
+    if (final) {
+      const resp = s.resp.slice();
+      resp[s.i] = p;
+      guardar({ resp });
+      anunciar(`Has marcado la ${LETRAS[p]}.`);
+      return;
+    }
+    if (sel != null) return;
+    const resp = s.resp.slice();
+    resp[s.i] = p;
+    const e = estado(q, it, p);
+    store.marcar(s.asig, q.id, e === 'ok');
+    guardar({ resp });
+    anunciar(e === 'ok' ? 'Correcto.' : e === 'bl' ? `La respuesta correcta es la ${LETRAS[pc]}.` : `Incorrecto. La respuesta correcta es la ${LETRAS[pc]}.`);
+    requestAnimationFrame(() => sigRef.current?.focus({ preventScroll: true }));
+  };
+
+  const irA = (k: number) => {
+    if (k < 0 || k >= n) return;
+    guardar({ i: k });
+  };
+
+  const siguiente = () => {
+    if (final) {
+      if (s.i < n - 1) irA(s.i + 1);
+      else entregarConfirmando();
+      return;
+    }
+    if (sel == null) return;
+    let k = s.resp.findIndex((r, j) => r == null && j > s.i);
+    if (k === -1) k = s.resp.findIndex(r => r == null);
+    if (k === -1) entregar();
+    else irA(k);
+  };
+
+  const entregarConfirmando = async () => {
+    const pend = s.resp.filter(r => r == null).length;
+    const ok = await confirmar(pend
+      ? { titulo: `Te ${pend === 1 ? 'queda 1 pregunta' : `quedan ${pend} preguntas`} sin responder`, texto: 'Contarán como en blanco: ni suman ni restan.', si: 'Entregar ahora', no: 'Seguir', tono: 'examen', Icono: Flag }
+      : { titulo: '¿Entregar el examen?', texto: `Has respondido las ${n} preguntas.`, si: 'Entregar', no: 'Revisar', tono: 'examen', Icono: Flag });
+    if (ok) entregar();
+  };
+
+  const terminar = async () => {
+    const ok = await confirmar({ titulo: '¿Terminar aquí?', texto: `Se corregirán las ${c.r} preguntas que has respondido.`, si: 'Terminar y ver nota', no: 'Seguir', Icono: Flag });
+    if (ok) entregar();
+  };
+
+  const salir = async () => {
+    if (final && queda != null) {
+      const ok = await confirmar({ titulo: '¿Salir del examen?', texto: 'Tus respuestas se guardan, pero el tiempo sigue corriendo.', si: 'Salir', no: 'Quedarme', tono: 'examen', Icono: Clock });
+      if (!ok) return;
+    }
+    ir(a.id);
+  };
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('.overlay')) return;
+      const t = e.key.toLowerCase();
+      const map: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (t in map && map[t] < it.orden.length) {
+        if (!final && sel != null) return;
+        e.preventDefault();
+        responder(map[t]);
+      } else if (t === 'enter' && !(e.target as HTMLElement).closest('button,a')) {
+        e.preventDefault();
+        siguiente();
+      } else if (final && t === 'arrowright') {
+        e.preventDefault();
+        if (s.i < n - 1) irA(s.i + 1);
+      } else if (final && t === 'arrowleft') {
+        e.preventDefault();
+        irA(s.i - 1);
+      }
+    };
+    addEventListener('keydown', k);
+    return () => removeEventListener('keydown', k);
+  });
+
+  const pct = ((final ? c.r : s.i + (est ? 1 : 0)) / n) * 100;
+  const bajo = queda != null && queda < 120000;
+
+  return (
+    <div className="quiz" data-mode={modo.tono}>
+      {final && <div className="exam-glow is-quiz" aria-hidden="true" />}
+      <header className="quizbar">
+        <div className="wrap quizbar-in">
+          <button className="btn-icon" onClick={salir} aria-label="Salir del test"><X size={20} aria-hidden="true" /></button>
+          <div className="quizbar-mid">
+            <span className="quizbar-mode">{modo.nombre}</span>
+            <span className="quizbar-n" aria-label={`Pregunta ${s.i + 1} de ${n}`}><b>{s.i + 1}</b> / {n}</span>
+          </div>
+          <div className="quizbar-right">
+            {final && queda != null && (
+              <span className={bajo ? 'timer is-low' : 'timer'} role="timer" aria-label={`Tiempo restante ${reloj(queda)}`}>
+                <Clock size={15} aria-hidden="true" />{reloj(queda)}
+              </span>
+            )}
+            {final
+              ? <button className="btn-chip" onClick={() => setHoja(true)}><Grid2x2 size={16} aria-hidden="true" /><span>Hoja</span></button>
+              : c.r > 0 && <button className="btn-chip" onClick={terminar}><Flag size={16} aria-hidden="true" /><span>Terminar</span></button>}
+          </div>
+        </div>
+        <div className="quiz-progress" aria-hidden="true"><motion.i initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></div>
+      </header>
+
+      <div className="wrap quiz-body">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={s.i} className="qwrap" initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18, transition: { duration: 0.12 } }}>
+            {q.origen === 'ampliada' && <span className="extra-pill"><Sparkles size={14} aria-hidden="true" />Pregunta extra</span>}
+            <h1 className="q" id="q" ref={qRef} tabIndex={-1}>{q.pregunta}</h1>
+            <ul className="opts" role="list" aria-labelledby="q">
+              {it.orden.map((o, p) => {
+                let cls = 'opt';
+                let ico: React.ReactNode = null;
+                let sr = '';
+                if (final) {
+                  if (sel === p) cls += ' is-sel';
+                } else if (est) {
+                  if (p === pc) { cls += ' is-ok'; ico = <Check size={20} strokeWidth={2.6} aria-hidden="true" />; sr = ' (respuesta correcta)'; }
+                  else if (p === sel) { cls += ' is-ko'; ico = <X size={20} strokeWidth={2.6} aria-hidden="true" />; sr = ' (tu respuesta, incorrecta)'; }
+                  else cls += ' is-rest';
+                }
+                return (
+                  <li key={p}>
+                    <button className={cls} onClick={() => responder(p)} aria-pressed={final ? sel === p : undefined} aria-disabled={!final && est ? true : undefined}>
+                      {final && sel === p && <motion.span layoutId={`sel-${s.id}`} className="opt-sel" transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
+                      <span className="opt-k">{LETRAS[p]}</span>
+                      <span className="opt-v">{q.opciones[o]}<span className="sr-only">{sr}</span></span>
+                      {ico && <span className="opt-st">{ico}</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {final && sel != null && (
+              <button className="link-quiet" onClick={() => { const resp = s.resp.slice(); resp[s.i] = null; guardar({ resp }); anunciar('Pregunta en blanco.'); }}>
+                <Eraser size={16} aria-hidden="true" />Dejar en blanco
+              </button>
+            )}
+            <AnimatePresence>
+              {est && (
+                <motion.section className={`fb fb-${est}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
+                  <p className="fb-st">
+                    {est === 'ok' ? <><CircleCheck size={18} aria-hidden="true" />Correcto</> : est === 'ko' ? <><CircleX size={18} aria-hidden="true" />Era la {LETRAS[pc]}</> : <><CircleHelp size={18} aria-hidden="true" />Era la {LETRAS[pc]}</>}
+                  </p>
+                  <p className="fb-tx"><Lightbulb size={16} aria-hidden="true" />{q.explicacion}</p>
+                </motion.section>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="quiz-dock">
+        <div className="wrap dock-in">
+          {final ? (
+            <>
+              <button className="btn btn-quiet" onClick={() => irA(s.i - 1)} disabled={s.i === 0}><ChevronLeft size={18} aria-hidden="true" /><span className="hide-xs">Anterior</span></button>
+              {s.i === n - 1
+                ? <button className="btn btn-exam grow" onClick={entregarConfirmando}><Flag size={18} aria-hidden="true" />Entregar examen</button>
+                : <button className="btn btn-light grow" onClick={() => irA(s.i + 1)}>Siguiente<ChevronRight size={18} aria-hidden="true" /></button>}
+            </>
+          ) : est ? (
+            <button ref={sigRef} className="btn btn-mode grow" onClick={siguiente}>{c.pend === 0 ? 'Ver resultado' : 'Siguiente'}<ChevronRight size={18} aria-hidden="true" /></button>
+          ) : (
+            <button className="btn btn-quiet grow" onClick={() => responder(-1)}><CircleHelp size={18} aria-hidden="true" />No lo sé</button>
+          )}
+        </div>
+      </div>
+
+      <Sheet abierto={hoja} onCerrar={() => setHoja(false)} titulo="Hoja de respuestas">
+        <p className="sheet-help">Toca un número para ir a esa pregunta. Llevas {c.r} de {n}.</p>
+        <AnswerSheet s={s} idx={idx} corregida={false} onIr={k => { setHoja(false); irA(k); }} />
+        <button className="btn btn-exam btn-block" onClick={() => { setHoja(false); entregarConfirmando(); }}><Flag size={18} aria-hidden="true" />Entregar examen</button>
+      </Sheet>
+      <div className="sr-only" aria-live="polite" ref={live} />
+    </div>
+  );
+}
