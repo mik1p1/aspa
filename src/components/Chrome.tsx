@@ -41,8 +41,8 @@ export function TopBar({ titulo, seccion, atras }: { titulo: string; seccion: Se
     <header className={scrolled ? 'topbar is-scrolled' : 'topbar'}>
       <div className="wrap topbar-in">
         {atras && (
-          <a className="back" href={atras.href} aria-label={`Volver a ${atras.texto}`}>
-            <ChevronLeft size={26} strokeWidth={2.2} aria-hidden="true" />
+          <a className="back glass" href={atras.href} aria-label={`Volver a ${atras.texto}`}>
+            <ChevronLeft size={22} strokeWidth={2.5} aria-hidden="true" />
             <span>{atras.texto}</span>
           </a>
         )}
