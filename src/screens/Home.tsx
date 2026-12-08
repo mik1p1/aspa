@@ -38,8 +38,7 @@ export default function Home({ catalogo }: { catalogo: Catalogo }) {
               {a.proximamente ? (
                 <div className="asig glass is-soon" aria-label={`${a.nombre}, llegará pronto`}>
                   <img decoding="async" loading="lazy" className="asig-logo" src={a.logo} alt="" width="56" height="56" />
-                  <span className="pill is-gray asig-pronto">Pronto</span>
-                  <span className="asig-t"><b>{a.nombre}</b></span>
+                  <span className="asig-t"><b>{a.nombre}</b><span className="pill is-gray asig-pronto">Pronto</span></span>
                 </div>
               ) : (
                 <a className="asig glass" href={href(a.id)} style={{ '--tono': a.tono } as React.CSSProperties}>
