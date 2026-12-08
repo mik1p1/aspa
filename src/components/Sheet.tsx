@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useMedia } from '../lib/useMedia';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { X } from 'lucide-react';
 
 export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolean; onCerrar: () => void; titulo: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const lateral = useMedia('(min-width: 900px)');
+  const lateral = useMedia('(min-width: 768px)');
   const fuera = lateral ? { x: '100%', y: 0 } : { x: 0, y: '100%' };
   useEffect(() => {
     if (!abierto) return;
@@ -27,8 +27,8 @@ export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolea
   return createPortal(
     <AnimatePresence>
       {abierto && (
-        <motion.div className="overlay overlay-sheet" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) onCerrar(); }}>
-          <motion.div
+        <m.div className="overlay overlay-sheet" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) onCerrar(); }}>
+          <m.div
             ref={ref}
             className="sheet glass"
             role="dialog"
@@ -45,8 +45,8 @@ export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolea
               <button className="btn-circle glass" onClick={onCerrar} aria-label="Cerrar"><X size={20} aria-hidden="true" /></button>
             </div>
             <div className="sheet-body">{children}</div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body

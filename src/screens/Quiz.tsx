@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleX, Clock, Eraser, Flag, Sparkles, X } from 'lucide-react';
 import type { Asignatura, Pregunta, Sesion } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
@@ -204,12 +204,12 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
               : null}
           </div>
         </div>
-        <div className="wrap"><div className="qprog" aria-hidden="true"><motion.i initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></div></div>
+        <div className="wrap"><div className="qprog" aria-hidden="true"><m.i initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></div></div>
       </header>
 
       <div className="wrap quiz-body">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={s.i} className="qwrap" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20, transition: { duration: 0.12 } }}>
+          <m.div key={s.i} className="qwrap" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20, transition: { duration: 0.12 } }}>
             {q.origen === 'ampliada' && <span className="pill" data-mode="extra"><Sparkles size={13} aria-hidden="true" />Pregunta extra</span>}
             <h1 className="q" id="q" ref={qRef} tabIndex={-1}>{q.pregunta}</h1>
             <ul className="opts" role="list" aria-labelledby="q">
@@ -226,12 +226,12 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
                 }
                 return (
                   <li key={p}>
-                    <motion.button className={cls} onClick={() => responder(p)} aria-pressed={final ? sel === p : undefined} aria-disabled={!final && est ? true : undefined} variants={reaccion} initial={false} animate={!final && est && p === sel && est === 'ko' ? 'tiembla' : !final && est && p === pc ? 'late' : 'quieto'} whileTap={!final && est ? undefined : { scale: 0.98 }}>
-                      {final && sel === p && <motion.span layoutId={`sel-${s.id}`} className="opt-sel" transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
+                    <m.button className={cls} onClick={() => responder(p)} aria-pressed={final ? sel === p : undefined} aria-disabled={!final && est ? true : undefined} variants={reaccion} initial={false} animate={!final && est && p === sel && est === 'ko' ? 'tiembla' : !final && est && p === pc ? 'late' : 'quieto'} whileTap={!final && est ? undefined : { scale: 0.98 }}>
+                      {final && sel === p && <m.span layoutId={`sel-${s.id}`} className="opt-sel" transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
                       <span className="opt-k">{LETRAS[p]}</span>
                       <span className="opt-v">{q.opciones[o]}<span className="sr-only">{sr}</span></span>
                       {ico && <span className="opt-st">{ico}</span>}
-                    </motion.button>
+                    </m.button>
                   </li>
                 );
               })}
@@ -243,13 +243,13 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
             )}
             <AnimatePresence>
               {est && (
-                <motion.section className="fb" data-mode={est === 'ok' ? 'ok' : est === 'ko' ? 'examen' : 'repaso'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
+                <m.section className="fb" data-mode={est === 'ok' ? 'ok' : est === 'ko' ? 'examen' : 'repaso'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
                   <p className="fb-st">{est === 'ok' ? <CircleCheck size={20} aria-hidden="true" /> : est === 'ko' ? <CircleX size={20} aria-hidden="true" /> : <CircleHelp size={20} aria-hidden="true" />}{est === 'ok' ? 'Correcto' : `Era la ${LETRAS[pc]}`}</p>
                   <p className="fb-tx">{q.explicacion}</p>
-                </motion.section>
+                </m.section>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

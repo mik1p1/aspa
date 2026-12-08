@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { BookOpen, ChevronDown, ChevronRight, ClipboardList, RotateCcw, Sparkles } from 'lucide-react';
 import type { Asignatura, Modo, Tema } from '../lib/types';
 import { usePreguntas } from '../lib/data';
@@ -22,7 +22,7 @@ export default function Subject({ asig }: { asig: Asignatura }) {
   return (
     <div className="wrap subject">
       <header className="ph subject-head" style={{ '--tono': asig.tono } as React.CSSProperties}>
-        <span className="subject-art" aria-hidden="true"><img src={asig.logo} alt="" width="72" height="72" /></span>
+        <span className="subject-art" aria-hidden="true"><img decoding="async" src={asig.logo} alt="" width="72" height="72" /></span>
         <div>
           <h1 className="lt">{asig.nombre}</h1>
           {sub && <p className="lt-sub">{sub}</p>}
@@ -118,11 +118,11 @@ function TemaFila({ asig, t, base, total, cargando, abierto, onToggle }: { asig:
             {est && <> · <span className={est.on ? 'tema-on' : undefined}>{est.texto}</span></>}
           </span>
         </span>
-        <motion.span className="row-chev" animate={{ rotate: abierto ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></motion.span>
+        <m.span className="row-chev" animate={{ rotate: abierto ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></m.span>
       </button>
       <AnimatePresence initial={false}>
         {abierto && (
-          <motion.div
+          <m.div
             id={id}
             className="tema-body"
             initial={{ height: 0, opacity: 0 }}
@@ -140,7 +140,7 @@ function TemaFila({ asig, t, base, total, cargando, abierto, onToggle }: { asig:
                 </button>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { Accessibility, ChevronDown, Image, Layers, Monitor, Moon, Palette, Smartphone, Sun, Timer, Trash2, Waves } from 'lucide-react';
 import type { Estilo, Fondo, Paleta, TemaVisual } from '../lib/types';
 import { store, useStore } from '../lib/store';
@@ -31,12 +31,12 @@ const TEMAS: { id: TemaVisual; n: string; I: typeof Sun }[] = [
 ];
 const MINUTOS = [10, 15, 20, 30, 45, 0];
 
-function Segmentado<T extends string | number>({ nombre, valor, opciones, onCambio, rejilla = false }: { nombre: string; valor: T; opciones: { v: T; n: string; I?: typeof Sun }[]; onCambio: (v: T) => void; rejilla?: boolean }) {
+function Segmentado<T extends string | number>({ nombre, valor, opciones, onCambio, rejilla = false, lleno = false }: { nombre: string; valor: T; opciones: { v: T; n: string; I?: typeof Sun }[]; onCambio: (v: T) => void; rejilla?: boolean; lleno?: boolean }) {
   return (
-    <div className={rejilla ? "segctl is-grid" : "segctl"} role="radiogroup" aria-label={nombre}>
+    <div className={rejilla ? "segctl is-grid" : lleno ? "segctl is-full" : "segctl"} style={lleno ? ({ '--n': opciones.length } as React.CSSProperties) : undefined} role="radiogroup" aria-label={nombre}>
       {opciones.map(o => (
         <button key={String(o.v)} role="radio" aria-checked={valor === o.v} onClick={() => onCambio(o.v)}>
-          {valor === o.v && <motion.span layoutId={`seg-${nombre}`} className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+          {valor === o.v && <m.span layoutId={`seg-${nombre}`} className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
           {o.I && <o.I size={16} aria-hidden="true" />}
           <span>{o.n}</span>
         </button>
@@ -68,7 +68,7 @@ export default function Settings() {
                 <span className="tile is-gray"><Moon size={17} aria-hidden="true" /></span>
                 <span className="row-t"><b>Tema</b></span>
               </div>
-              <Segmentado nombre="Tema" valor={aj.tema} opciones={TEMAS.map(t => ({ v: t.id, n: t.n, I: t.I }))} onCambio={v => store.setAjustes({ tema: v })} />
+              <Segmentado nombre="Tema" valor={aj.tema} opciones={TEMAS.map(t => ({ v: t.id, n: t.n, I: t.I }))} onCambio={v => store.setAjustes({ tema: v })} lleno />
             </div>
           </li>
           <li>
@@ -82,7 +82,7 @@ export default function Settings() {
                   <button key={e.id} role="radio" aria-checked={aj.estilo === e.id} onClick={() => store.setAjustes({ estilo: e.id })}>
                     <span className="estilo-mini" data-e={e.id}>
                       <i />
-                      {aj.estilo === e.id && <motion.span layoutId="estilo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+                      {aj.estilo === e.id && <m.span layoutId="estilo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
                     </span>
                     {e.n}
                   </button>
@@ -102,7 +102,7 @@ export default function Settings() {
                   {FONDOS.map(f => (
                     <button key={f.id} role="radio" aria-checked={aj.fondo === f.id} onClick={() => store.setAjustes({ fondo: f.id })}>
                       <span className="fondo-mini" data-fondo={f.id}>
-                        {aj.fondo === f.id && <motion.span layoutId="fondo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+                        {aj.fondo === f.id && <m.span layoutId="fondo-ring" className="fondo-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
                       </span>
                       {f.n}
                     </button>
@@ -132,7 +132,7 @@ export default function Settings() {
                   {PALETAS.map(p => (
                     <button key={p.id} role="radio" aria-checked={aj.paleta === p.id} onClick={() => store.setAjustes({ paleta: p.id })}>
                       <span className="pal-mini" data-paleta={p.id}>
-                        {aj.paleta === p.id && <motion.span layoutId="pal-ring" className="pal-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+                        {aj.paleta === p.id && <m.span layoutId="pal-ring" className="pal-ring" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
                       </span>
                       {p.n}
                     </button>
@@ -176,17 +176,17 @@ export default function Settings() {
             <button className="row" aria-expanded={instalar} onClick={() => setInstalar(!instalar)}>
               <span className="tile is-gray"><Smartphone size={17} aria-hidden="true" /></span>
               <span className="row-t"><b>Instalar en el iPhone</b><span>Pantalla completa y sin conexión</span></span>
-              <motion.span className="row-chev" animate={{ rotate: instalar ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></motion.span>
+              <m.span className="row-chev" animate={{ rotate: instalar ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></m.span>
             </button>
             <AnimatePresence initial={false}>
               {instalar && (
-                <motion.div className="set-extra" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+                <m.div className="set-extra" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                   <ol className="pasos">
                     <li><b>1</b>Abre esta web en Safari.</li>
                     <li><b>2</b>Toca Compartir, el cuadrado con una flecha hacia arriba.</li>
                     <li><b>3</b>Elige «Añadir a pantalla de inicio».</li>
                   </ol>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </li>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
 
 type Respuesta = 'si' | 'alt' | 'no';
@@ -58,8 +58,8 @@ export function DialogHost() {
   return (
     <AnimatePresence>
       {p && (
-        <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) cerrar('no'); }}>
-          <motion.div
+        <m.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) cerrar('no'); }}>
+          <m.div
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="dlg-t"
@@ -85,8 +85,8 @@ export function DialogHost() {
                 <button className="btn btn-fill" data-mode={modo} onClick={() => cerrar('si')}>{p.si}</button>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

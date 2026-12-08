@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChartNoAxesColumn, ChevronLeft, House, Settings } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 
 export type Seccion = 'inicio' | 'progreso' | 'ajustes';
 
@@ -54,7 +54,7 @@ export function TopBar({ titulo, seccion, atras }: { titulo: string; seccion: Se
         <nav className="topnav glass" aria-label="Secciones">
           {SECCIONES.map(({ id, href, texto, Icono }) => (
             <a key={id} href={href} aria-current={seccion === id ? 'page' : undefined}>
-              {seccion === id && <motion.span layoutId="topnav-sel" className="topnav-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+              {seccion === id && <m.span layoutId="topnav-sel" className="topnav-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
               <Icono size={17} aria-hidden="true" />
               <span>{texto}</span>
             </a>
@@ -75,10 +75,10 @@ export function TabBar({ seccion }: { seccion: Seccion }) {
     <nav className="tabbar glass" aria-label="Secciones">
       {SECCIONES.map(({ id, href, texto, Icono }) => (
         <a key={id} href={href} aria-current={seccion === id ? 'page' : undefined}>
-          {seccion === id && <motion.span layoutId="tab-sel" className="tab-sel" transition={{ type: 'spring', stiffness: 480, damping: 34 }} />}
-          <motion.span className="tab-ico" variants={rebote} animate={seccion === id ? 'on' : 'off'} initial={false}>
+          {seccion === id && <m.span layoutId="tab-sel" className="tab-sel" transition={{ type: 'spring', stiffness: 480, damping: 34 }} />}
+          <m.span className="tab-ico" variants={rebote} animate={seccion === id ? 'on' : 'off'} initial={false}>
             <Icono size={23} strokeWidth={seccion === id ? 2.3 : 1.9} aria-hidden="true" />
-          </motion.span>
+          </m.span>
           <span>{texto}</span>
         </a>
       ))}

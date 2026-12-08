@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { ChevronRight, RotateCcw } from 'lucide-react';
 import type { Catalogo, Historial } from '../lib/types';
 import { useStore } from '../lib/store';
@@ -38,7 +38,7 @@ function Bloque({ nombre, logo, asig, h, nf }: { nombre: string; logo: string; a
   return (
     <section className="pg" aria-labelledby={`pg-${asig}`}>
       <div className="sec-h pg-h">
-        <h2 id={`pg-${asig}`}><img src={logo} alt="" width="28" height="28" />{nombre}</h2>
+        <h2 id={`pg-${asig}`}><img decoding="async" loading="lazy" src={logo} alt="" width="28" height="28" />{nombre}</h2>
       </div>
       <div className="pg-grid">
         <div className="pg-main glass">
@@ -75,13 +75,13 @@ function Bloque({ nombre, logo, asig, h, nf }: { nombre: string; logo: string; a
           <ul className="list glass hist">
             <AnimatePresence initial={false}>
               {visibles.map(x => (
-                <motion.li key={x.id + x.fecha} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                <m.li key={x.id + x.fecha} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                   <div className="row">
                     <span className="hist-n num" data-mode={x.nota >= 5 ? 'ok' : 'examen'}>{nota(x.nota)}</span>
                     <span className="row-t"><b>{MODOS[x.modo].nombre}</b><span>{x.contexto}</span></span>
                     <span className="row-v hist-f">{momento(x.fecha)}</span>
                   </div>
-                </motion.li>
+                </m.li>
               ))}
             </AnimatePresence>
           </ul>
@@ -99,7 +99,7 @@ function Barras({ serie }: { serie: Historial[] }) {
         <span className="barras-cinco" aria-hidden="true"><i>5</i></span>
         {serie.map((x, i) => (
           <div key={x.id + i} className="barras-col" aria-hidden="true">
-            <motion.span
+            <m.span
               className="barra"
               data-mode={x.nota >= 5 ? 'ok' : 'examen'}
               initial={{ height: 0 }}
@@ -107,7 +107,7 @@ function Barras({ serie }: { serie: Historial[] }) {
               transition={{ delay: i * 0.05, type: 'spring', stiffness: 200, damping: 24 }}
             >
               <span className="barras-v num">{nota(x.nota)}</span>
-            </motion.span>
+            </m.span>
           </div>
         ))}
         {Array.from({ length: huecos }, (_, i) => <div key={'h' + i} className="barras-col is-vacia" aria-hidden="true"><span className="barra" /></div>)}

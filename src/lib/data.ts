@@ -6,7 +6,7 @@ let promesa: Promise<Catalogo> | null = null;
 const temas = new Map<string, Promise<Pregunta[]>>();
 
 async function json<T>(url: string): Promise<T> {
-  const r = await fetch(url, { cache: 'no-cache' });
+  const r = await fetch(url);
   if (!r.ok) throw new Error(String(r.status));
   return r.json() as Promise<T>;
 }

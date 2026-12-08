@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { RotateCcw, Timer, X } from 'lucide-react';
 import { asignatura } from '../lib/data';
 import { useStore, store } from '../lib/store';
@@ -37,7 +37,7 @@ export default function ExamIntro({ asigId, examId }: { asigId?: string; examId?
         <button className="btn-circle glass" onClick={() => volver(a.id)} aria-label="Cerrar"><X size={20} aria-hidden="true" /></button>
       </div>
       <div className="wrap intro-in">
-        <motion.img
+        <m.img decoding="async"
           className="intro-img"
           src="img/reloj.webp"
           alt=""
@@ -47,17 +47,17 @@ export default function ExamIntro({ asigId, examId }: { asigId?: string; examId?
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 220, damping: 16 }}
         />
-        <motion.span className="pill" {...entra(0)}>Modo examen</motion.span>
-        <motion.h1 className="lt" {...entra(1)}>Simulacro</motion.h1>
-        <motion.p className="lt-sub" {...entra(1)}>{e.titulo} de {a.nombre}, {listaTemas(nums).toLowerCase()}</motion.p>
-        <motion.ul className="facts" {...entra(2)}>
+        <m.span className="pill" {...entra(0)}>Modo examen</m.span>
+        <m.h1 className="lt" {...entra(1)}>Simulacro</m.h1>
+        <m.p className="lt-sub" {...entra(1)}>{e.titulo} de {a.nombre}, {listaTemas(nums).toLowerCase()}</m.p>
+        <m.ul className="facts" {...entra(2)}>
           <li className="glass"><b className="num">{e.preguntasSimulacro}</b><span>preguntas</span></li>
           <li className="glass"><b className="num">{min > 0 ? min : '∞'}</b><span>{min > 0 ? 'minutos' : 'sin límite'}</span></li>
           <li className="glass"><b className="num">−0,5</b><span>por fallo</span></li>
-        </motion.ul>
-        <motion.p className="intro-note" {...entra(3)}>
+        </m.ul>
+        <m.p className="intro-note" {...entra(3)}>
           {min > 0 ? 'Si el tiempo llega a cero, se entrega solo. ' : ''}La corrección llega al entregar.
-        </motion.p>
+        </m.p>
       </div>
       <div className="intro-dock">
         <div className="wrap intro-dock-in">

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'motion/react';
+import { AnimatePresence, animate, m, useMotionValue, useTransform } from 'motion/react';
 import { Check, ChevronDown, Grid2x2, RotateCcw, X } from 'lucide-react';
 import type { Pregunta, Ultimo } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
@@ -35,7 +35,7 @@ function NotaAnimada({ valor }: { valor: number }) {
     const c = animate(mv, valor, { duration: 1.1, ease: [0.16, 1, 0.3, 1] });
     return () => c.stop();
   }, [mv, valor]);
-  return <motion.span className="score-n num">{txt}</motion.span>;
+  return <m.span className="score-n num">{txt}</m.span>;
 }
 
 function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filtro?: string }) {
@@ -46,7 +46,7 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
   const lista = todas ? r.det : repasar;
   const aprobado = r.nota >= 5;
   const modo = MODOS[s.modo];
-  const ancho = useMedia('(min-width: 900px)');
+  const ancho = useMedia('(min-width: 1024px)');
   const [verHoja, setVerHoja] = useState(false);
   const [abierta, setAbierta] = useState<number | null>(null);
   const hs = { ...s, resp: s.items.map((_, k) => (s.resp[k] == null ? -1 : s.resp[k])) };
@@ -56,7 +56,7 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
   return (
     <div className="wrap result">
       <section className="score glass" aria-labelledby="sc-t">
-        {aprobado && <motion.img className="score-art" src="img/medalla.webp" alt="" width="96" height="96" initial={{ scale: 0.8, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.15 }} />}
+        {aprobado && <m.img decoding="async" className="score-art" src="img/medalla.webp" alt="" width="96" height="96" initial={{ scale: 0.8, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.15 }} />}
         <p className="score-ctx">{modo.nombre}, {h.contexto}</p>
         <h1 id="sc-t" className="score-main" aria-label={`Nota: ${nota(r.nota)} sobre 10. ${aprobado ? 'Aprobado' : 'Suspenso'}`}>
           <NotaAnimada valor={r.nota} />
@@ -85,11 +85,11 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
             {repasar.length > 0 && repasar.length !== r.det.length && (
               <nav className="segctl" aria-label="Filtrar corrección">
                 <a href={href('resultado')} aria-current={todas ? undefined : 'page'}>
-                  {!todas && <motion.span layoutId="rv-seg" className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+                  {!todas && <m.span layoutId="rv-seg" className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
                   <span>Falladas <span className="n">{repasar.length}</span></span>
                 </a>
                 <a href={href('resultado/todas')} aria-current={todas ? 'page' : undefined}>
-                  {todas && <motion.span layoutId="rv-seg" className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+                  {todas && <m.span layoutId="rv-seg" className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
                   <span>Todas <span className="n">{r.det.length}</span></span>
                 </a>
               </nav>
@@ -109,18 +109,18 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
                       {d.est === 'bl' && <span className="rv-l is-blanco" aria-hidden="true">–</span>}
                       <span className="rv-l is-bien" aria-hidden="true">{LETRAS[pc]}</span>
                     </span>
-                    <motion.span className="row-chev" animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></motion.span>
+                    <m.span className="row-chev" animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></m.span>
                   </button>
                   <AnimatePresence initial={false}>
                     {open && (
-                      <motion.div className="rv-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+                      <m.div className="rv-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                         <div className="rv-in">
                           <p className="rv-q">{d.q.pregunta}</p>
                           {d.est === 'ko' && <p className="rv-op" data-mode="examen"><X size={16} strokeWidth={2.8} aria-hidden="true" /><span><b>{LETRAS[d.sel]}.</b> {txt(d.sel)}</span></p>}
                           <p className="rv-op" data-mode="ok"><Check size={16} strokeWidth={2.8} aria-hidden="true" /><span><b>{LETRAS[pc]}.</b> {txt(pc)}</span></p>
                           <p className="rv-ex">{d.q.explicacion}</p>
                         </div>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </li>
@@ -138,13 +138,13 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
               <div className="hoja-card glass">
                 <button className="hoja-toggle" aria-expanded={verHoja} onClick={() => setVerHoja(!verHoja)}>
                   <Grid2x2 size={18} aria-hidden="true" /><span>{verHoja ? 'Ocultar hoja' : 'Ver tu hoja corregida'}</span>
-                  <motion.span animate={{ rotate: verHoja ? 180 : 0 }}><ChevronDown size={18} aria-hidden="true" /></motion.span>
+                  <m.span animate={{ rotate: verHoja ? 180 : 0 }}><ChevronDown size={18} aria-hidden="true" /></m.span>
                 </button>
                 <AnimatePresence initial={false}>
                   {verHoja && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: 'hidden' }}>
+                    <m.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: 'hidden' }}>
                       <div style={{ paddingTop: 14 }}><AnswerSheet s={hs} idx={idx} corregida /></div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>

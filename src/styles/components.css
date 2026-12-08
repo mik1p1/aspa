@@ -121,7 +121,7 @@ button.hoja-n{min-height:32px}
   button.row:hover,a.row:hover{background:var(--fill-3)}
   .btn-circle:hover{background:var(--fill-2)}
 }
-@media (min-width:900px){
+@media (min-width:768px){
   .overlay-sheet{place-items:stretch end}
   .sheet{width:420px;max-height:none;height:100dvh;border-radius:var(--r-xl) 0 0 var(--r-xl);padding:24px}
   .sheet-grab{display:none}

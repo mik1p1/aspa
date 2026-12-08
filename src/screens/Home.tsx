@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { CalendarDays, CalendarRange, ChevronRight, Play, RotateCcw, Trash2 } from 'lucide-react';
 import type { Asignatura, Catalogo, Examen } from '../lib/types';
 import { asignatura, proximasFechas, proximoExamen } from '../lib/data';
@@ -34,23 +34,23 @@ export default function Home({ catalogo }: { catalogo: Catalogo }) {
         <div className="sec-h"><h2 id="as-t">Asignaturas</h2></div>
         <ul className="asigs">
           {catalogo.asignaturas.map((a, i) => (
-            <motion.li key={a.id} {...entrar(i)}>
+            <m.li key={a.id} {...entrar(i)}>
               {a.proximamente ? (
                 <div className="asig glass is-soon" aria-label={`${a.nombre}, llegará pronto`}>
-                  <img className="asig-logo" src={a.logo} alt="" width="56" height="56" />
+                  <img decoding="async" loading="lazy" className="asig-logo" src={a.logo} alt="" width="56" height="56" />
                   <span className="pill is-gray asig-pronto">Pronto</span>
                   <span className="asig-t"><b>{a.nombre}</b></span>
                 </div>
               ) : (
                 <a className="asig glass" href={href(a.id)} style={{ '--tono': a.tono } as React.CSSProperties}>
-                  <span className="asig-art" aria-hidden="true"><img className="asig-logo" src={a.logo} alt="" width="56" height="56" /></span>
+                  <span className="asig-art" aria-hidden="true"><img decoding="async" className="asig-logo" src={a.logo} alt="" width="56" height="56" /></span>
                   <span className="asig-t">
                     <b>{a.nombre}</b>
                     <span>{plural(a.temas.filter(t => !t.proximamente).length, 'tema', 'temas')}</span>
                   </span>
                 </a>
               )}
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </section>
@@ -59,10 +59,10 @@ export default function Home({ catalogo }: { catalogo: Catalogo }) {
         <section aria-labelledby="hoy-t">
           <div className="sec-h"><h2 id="hoy-t">Para hoy</h2></div>
           <div className="widgets">
-            {prox && <motion.div {...entrar(5)}><ExamenWidget a={prox.a} e={prox.e} /></motion.div>}
-            {fallos && <motion.div {...entrar(6)}><FalladasWidget a={fallos.a} n={fallos.n} /></motion.div>}
-            {sesion && <motion.div className="span-2" {...entrar(7)}><ContinuarWidget /></motion.div>}
-            <motion.div className="span-2" {...entrar(8)}><FechasWidget fechas={fechas} /></motion.div>
+            {prox && <m.div {...entrar(5)}><ExamenWidget a={prox.a} e={prox.e} /></m.div>}
+            {fallos && <m.div {...entrar(6)}><FalladasWidget a={fallos.a} n={fallos.n} /></m.div>}
+            {sesion && <m.div className="span-2" {...entrar(7)}><ContinuarWidget /></m.div>}
+            <m.div className="span-2" {...entrar(8)}><FechasWidget fechas={fechas} /></m.div>
           </div>
         </section>
       )}

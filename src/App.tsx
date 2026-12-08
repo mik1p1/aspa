@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
+import { AnimatePresence, LazyMotion, MotionConfig, m } from 'motion/react';
 import { useRuta } from './lib/router';
-import { asignatura, indice, useCatalogo } from './lib/data';
+import { asignatura, cargarCatalogo, indice, useCatalogo } from './lib/data';
 import { store, useStore } from './lib/store';
 import { finalizar, restante } from './lib/quiz';
 import { useTemaAplicado } from './lib/tema';
@@ -9,12 +9,27 @@ import { TopBar, TabBar, type Seccion } from './components/Chrome';
 import { DialogHost } from './components/Dialog';
 import { Estado } from './components/Estado';
 import Home from './screens/Home';
-import Subject from './screens/Subject';
-import ExamIntro from './screens/ExamIntro';
-import Quiz from './screens/Quiz';
-import Result from './screens/Result';
-import Progress from './screens/Progress';
-import Settings from './screens/Settings';
+const cargas = {
+  Subject: () => import('./screens/Subject'),
+  ExamIntro: () => import('./screens/ExamIntro'),
+  Quiz: () => import('./screens/Quiz'),
+  Result: () => import('./screens/Result'),
+  Progress: () => import('./screens/Progress'),
+  Settings: () => import('./screens/Settings')
+};
+const Subject = lazy(cargas.Subject);
+const ExamIntro = lazy(cargas.ExamIntro);
+const Quiz = lazy(cargas.Quiz);
+const Result = lazy(cargas.Result);
+const Progress = lazy(cargas.Progress);
+const Settings = lazy(cargas.Settings);
+const animaciones = () => import('./lib/animaciones').then(r => r.default);
+
+function enReposo(f: () => void) {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(f, { timeout: 4000 });
+  else setTimeout(f, 1500);
+}
 import { direccion, paginas, type Dir } from './lib/transicion';
 
 type Tono = 'base' | 'examen' | 'neutro';
@@ -29,6 +44,13 @@ export default function App() {
   const clave = ruta.join('/');
   const pagina = p0 === 'test' || p0 === 'resultado' ? p0 : clave;
   const sesion = useStore(e => e.sesion);
+
+  useEffect(() => {
+    enReposo(() => {
+      Object.values(cargas).forEach(c => c().catch(() => undefined));
+      cargarCatalogo().then(c => c.asignaturas.filter(a => !a.proximamente).forEach(a => indice(a).catch(() => undefined))).catch(() => undefined);
+    });
+  }, []);
   const previa = useRef({ pagina, p0 });
   const dir = useRef<Dir>('tab');
   if (previa.current.pagina !== pagina) {
@@ -106,18 +128,19 @@ export default function App() {
   if (!cromo) seccion = null;
 
   return (
+    <LazyMotion features={animaciones} strict>
     <MotionConfig reducedMotion={movimiento === 'reducido' ? 'always' : 'user'} transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}>
       <a className="skip" href="#main" onClick={e => { e.preventDefault(); mainRef.current?.focus(); }}>Saltar al contenido</a>
       <div className="fondo" aria-hidden="true">
         <AnimatePresence initial={false}>
-          <motion.div key={tono} className="fondo-fade" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
+          <m.div key={tono} className="fondo-fade" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
             <div className="fondo-capa" data-tono={tono} />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
       {cromo && <TopBar titulo={titulo} seccion={seccion} atras={atras} />}
       <AnimatePresence mode="popLayout" initial={false} custom={dir.current}>
-        <motion.main
+        <m.main
           key={pagina}
           custom={dir.current}
           variants={paginas}
@@ -129,11 +152,12 @@ export default function App() {
           animate="centro"
           exit="sale"
         >
-          {pantalla}
-        </motion.main>
+          <Suspense fallback={null}>{pantalla}</Suspense>
+        </m.main>
       </AnimatePresence>
       {seccion && <TabBar seccion={seccion} />}
       <DialogHost />
     </MotionConfig>
+    </LazyMotion>
   );
 }

@@ -80,7 +80,7 @@ h1,h2,h3{font-weight:650;text-wrap:balance}
   .sec-link:hover{text-decoration:underline}
 }
 
-@media (min-width:900px){
+@media (min-width:768px){
   :root{--t-large:44px}
   .wrap{padding-left:40px;padding-right:40px}
   .topbar-in{min-height:68px}

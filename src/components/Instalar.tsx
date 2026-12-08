@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { ChevronDown, X } from 'lucide-react';
 
 const CLAVE = 'aspa.v1.banner';
@@ -38,9 +38,9 @@ export function InstalarBanner() {
   return (
     <AnimatePresence initial={false}>
       {visible && sistema && (
-        <motion.aside className="instalar glass" aria-label="Instalar la app" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }}>
+        <m.aside className="instalar glass" aria-label="Instalar la app" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }}>
           <div className="instalar-top">
-            <img src="icons/icon-192.png" alt="" width="48" height="48" />
+            <img decoding="async" loading="lazy" src="icons/icon-192.png" alt="" width="48" height="48" />
             <div className="instalar-t">
               <b>Instala Aspa</b>
               <span>Como una app, a pantalla completa</span>
@@ -49,11 +49,11 @@ export function InstalarBanner() {
           </div>
           <button className="instalar-como" aria-expanded={pasos} onClick={() => setPasos(!pasos)}>
             {pasos ? 'Ocultar pasos' : 'Ver cómo'}
-            <motion.span animate={{ rotate: pasos ? 180 : 0 }}><ChevronDown size={17} aria-hidden="true" /></motion.span>
+            <m.span animate={{ rotate: pasos ? 180 : 0 }}><ChevronDown size={17} aria-hidden="true" /></m.span>
           </button>
           <AnimatePresence initial={false}>
             {pasos && (
-              <motion.ol className="pasos instalar-pasos" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+              <m.ol className="pasos instalar-pasos" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                 {sistema === 'ios' ? (
                   <>
                     <li><b>1</b>Toca Compartir, el cuadrado con una flecha hacia arriba.</li>
@@ -65,10 +65,10 @@ export function InstalarBanner() {
                     <li><b>2</b>Elige «Instalar aplicación» o «Añadir a pantalla de inicio».</li>
                   </>
                 )}
-              </motion.ol>
+              </m.ol>
             )}
           </AnimatePresence>
-        </motion.aside>
+        </m.aside>
       )}
     </AnimatePresence>
   );
