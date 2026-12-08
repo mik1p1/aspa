@@ -67,3 +67,14 @@ export function saludo() {
   const h = new Date().getHours();
   return h >= 6 && h < 14 ? 'Buenos días' : h >= 14 && h < 21 ? 'Buenas tardes' : 'Buenas noches';
 }
+
+const fLargo = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+export function diaLargo(iso: string) {
+  const t = fLargo.format(fecha(iso));
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+export function diasHasta(iso: string) {
+  return dias(fecha(iso));
+}

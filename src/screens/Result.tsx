@@ -4,7 +4,7 @@ import { Check, ChevronDown, CircleHelp, Clock, Grid2x2, Lightbulb, RotateCcw, X
 import type { Pregunta, Ultimo } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
 import { useStore } from '../lib/store';
-import { LETRAS, MODOS, resultado, posCorrecta } from '../lib/quiz';
+import { LETRAS, MODOS, resultado, posCorrecta, resumenDe } from '../lib/quiz';
 import { empezar } from '../lib/acciones';
 import { duracion, nota } from '../lib/format';
 import { href } from '../lib/router';
@@ -35,7 +35,7 @@ function NotaAnimada({ valor }: { valor: number }) {
     const c = animate(mv, valor, { duration: 1.1, ease: [0.16, 1, 0.3, 1] });
     return () => c.stop();
   }, [mv, valor]);
-  return <motion.span className="score-n">{txt}</motion.span>;
+  return <motion.span className="score-n num">{txt}</motion.span>;
 }
 
 function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filtro?: string }) {
@@ -51,72 +51,83 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
   const [abierta, setAbierta] = useState<number | null>(null);
   const hs = { ...s, resp: s.items.map((_, k) => (s.resp[k] == null ? -1 : s.resp[k])) };
   const conHoja = !solo && s.items.length <= 40;
+  const repetir = () => (s.modo === 'simulacro' && s.ref ? location.assign(href(`simulacro/${s.asig}/${s.ref}`)) : empezar(s.asig, s.modo, s.ref, s.modo === 'repaso' ? s.items.map(i => i.id) : null));
 
   return (
-    <div className="wrap result" data-mode={modo.tono}>
-      <section className="result-hero">
-        <div className="result-art stage" aria-hidden="true">
-          <motion.img src={aprobado ? 'img/medalla.webp' : 'img/libro.webp'} alt="" width="150" height="150" initial={{ scale: 0.85, opacity: 0, y: 8 }} animate={{ scale: 1, opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 16, delay: 0.1 }} />
-        </div>
-        <div className="result-main">
-          <span className="mode-pill">{modo.nombre}</span>
-          <h1>{h.contexto}</h1>
-          <div className="score" aria-label={`Nota: ${nota(r.nota)} sobre 10. ${aprobado ? 'Aprobado' : 'Suspenso'}`}>
-            <NotaAnimada valor={r.nota} />
-            <span className="score-of">/10</span>
-            <span className={aprobado ? 'verdict is-ok' : 'verdict is-ko'}>{aprobado ? 'Aprobado' : 'Suspenso'}</span>
-          </div>
-          <ul className="tally">
-            <li className="t-ok"><b>{r.ok}</b> {r.ok === 1 ? 'acierto' : 'aciertos'}</li>
-            <li className="t-ko"><b>{r.ko}</b> {r.ko === 1 ? 'fallo' : 'fallos'}</li>
-            <li><b>{r.bl}</b> {solo ? 'sin saber' : 'en blanco'}</li>
-            {h.duracion != null && s.modo === 'simulacro' && <li className="t-time"><Clock size={14} aria-hidden="true" />{duracion(h.duracion)}</li>}
-          </ul>
-          {agotado && <p className="result-note">Se acabó el tiempo y el examen se entregó solo.</p>}
-          <div className="result-btns">
-            {repasar.length > 0 && (
-              <button className="btn btn-primary" onClick={() => empezar(s.asig, 'repaso', null, repasar.map(d => d.q.id))}>
+    <div className="wrap result">
+      <section className="score glass" aria-labelledby="sc-t">
+        {aprobado && <motion.img className="score-art" src="img/medalla.webp" alt="" width="96" height="96" initial={{ scale: 0.8, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.15 }} />}
+        <span className="pill" data-mode={modo.tono}>{modo.nombre}</span>
+        <p className="score-ctx">{h.contexto}</p>
+        <h1 id="sc-t" className="score-main" aria-label={`Nota: ${nota(r.nota)} sobre 10. ${aprobado ? 'Aprobado' : 'Suspenso'}`}>
+          <NotaAnimada valor={r.nota} />
+          <span className="score-of">/10</span>
+        </h1>
+        <p className="score-verdict" data-mode={aprobado ? 'ok' : 'examen'}>{aprobado ? 'Aprobado' : 'Suspenso'}</p>
+        <ul className="tally">
+          <li data-mode="ok"><Check size={15} strokeWidth={2.8} aria-hidden="true" /><b className="num">{r.ok}</b> {r.ok === 1 ? 'acierto' : 'aciertos'}</li>
+          <li data-mode="examen"><X size={15} strokeWidth={2.8} aria-hidden="true" /><b className="num">{r.ko}</b> {r.ko === 1 ? 'fallo' : 'fallos'}</li>
+          <li><b className="num">{r.bl}</b> {solo ? 'sin saber' : 'en blanco'}</li>
+          {h.duracion != null && s.modo === 'simulacro' && <li><Clock size={14} aria-hidden="true" />{duracion(h.duracion)}</li>}
+        </ul>
+        {agotado && <p className="score-note">Se acabó el tiempo y el examen se entregó solo.</p>}
+        <div className="score-acts">
+          {repasar.length > 0 ? (
+            <>
+              <button className="btn btn-fill btn-lg" data-mode="repaso" onClick={() => empezar(s.asig, 'repaso', null, repasar.map(d => d.q.id))}>
                 <RotateCcw size={18} aria-hidden="true" />{repasar.length === 1 ? 'Repasar la que no acertaste' : `Repasar las ${repasar.length} que no acertaste`}
               </button>
-            )}
-            <button className="btn btn-quiet" onClick={() => (s.modo === 'simulacro' && s.ref ? location.assign(href(`simulacro/${s.asig}/${s.ref}`)) : empezar(s.asig, s.modo, s.ref, s.modo === 'repaso' ? s.items.map(i => i.id) : null))}>
-              Repetir
-            </button>
-          </div>
+              <button className="btn btn-plain is-muted" onClick={repetir}>Repetir</button>
+            </>
+          ) : (
+            <button className="btn btn-fill btn-lg" data-mode={modo.tono === 'examen' ? 'neutro' : modo.tono} onClick={repetir}>Repetir</button>
+          )}
         </div>
       </section>
 
-      <div className="result-grid">
+      <div className={conHoja ? 'result-grid' : 'result-grid is-solo'}>
         <section className="review" aria-labelledby="rv-t">
-          <div className="review-head">
-            <h2 className="sec-t" id="rv-t">Corrección</h2>
+          <div className="sec-h rv-h">
+            <h2 id="rv-t">Corrección</h2>
             {repasar.length > 0 && repasar.length !== r.det.length && (
-              <nav className="seg" aria-label="Filtrar corrección">
-                <a href={href('resultado')} aria-current={todas ? undefined : 'page'}>A repasar <span>{repasar.length}</span></a>
-                <a href={href('resultado/todas')} aria-current={todas ? 'page' : undefined}>Todas <span>{r.det.length}</span></a>
+              <nav className="segctl" aria-label="Filtrar corrección">
+                <a href={href('resultado')} aria-current={todas ? undefined : 'page'}>
+                  {!todas && <motion.span layoutId="rv-seg" className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+                  <span>Falladas <span className="n">{repasar.length}</span></span>
+                </a>
+                <a href={href('resultado/todas')} aria-current={todas ? 'page' : undefined}>
+                  {todas && <motion.span layoutId="rv-seg" className="segctl-sel" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+                  <span>Todas <span className="n">{r.det.length}</span></span>
+                </a>
               </nav>
             )}
           </div>
-          <ol className="rv">
+          <ol className="list glass rv">
             {lista.map(d => {
               const pc = posCorrecta(d.q, d.it);
               const txt = (p: number) => d.q.opciones[d.it.orden[p]];
               const open = abierta === d.k;
+              const linea = d.est === 'ko' ? `Pusiste la ${LETRAS[d.sel]}, era la ${LETRAS[pc]}` : d.est === 'bl' ? `En blanco, era la ${LETRAS[pc]}` : `Acertaste la ${LETRAS[pc]}`;
               return (
                 <li key={d.k} className={`rv-item is-${d.est}`}>
-                  <button className="rv-head" aria-expanded={open} onClick={() => setAbierta(open ? null : d.k)}>
-                    <span className="rv-ico" aria-hidden="true">{d.est === 'ok' ? <Check size={16} strokeWidth={2.8} /> : d.est === 'ko' ? <X size={16} strokeWidth={2.8} /> : <CircleHelp size={16} />}</span>
-                    <span className="rv-q"><span className="rv-n">{d.k + 1}.</span> {d.q.pregunta}</span>
-                    <motion.span className="rv-chev" animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={18} aria-hidden="true" /></motion.span>
+                  <button className="row" aria-expanded={open} onClick={() => setAbierta(open ? null : d.k)}>
+                    <span className={d.est === 'bl' ? 'tile is-gray rv-ico' : 'tile is-soft rv-ico'} data-mode={d.est === 'ok' ? 'ok' : d.est === 'ko' ? 'examen' : undefined} aria-hidden="true">
+                      {d.est === 'ok' ? <Check size={17} strokeWidth={3} /> : d.est === 'ko' ? <X size={17} strokeWidth={3} /> : <CircleHelp size={17} />}
+                    </span>
+                    <span className="row-t">
+                      <b className="rv-res">{resumenDe(d.q)}</b>
+                      <span><span className="num">{d.k + 1}.</span> {linea}</span>
+                    </span>
+                    <motion.span className="row-chev" animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></motion.span>
                   </button>
                   <AnimatePresence initial={false}>
                     {open && (
                       <motion.div className="rv-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                         <div className="rv-in">
-                          {d.est === 'ko' && <p className="rv-tuya"><X size={15} strokeWidth={2.6} aria-hidden="true" /><span><b>Tu respuesta:</b> {LETRAS[d.sel]}. {txt(d.sel)}</span></p>}
-                          {d.est === 'bl' && <p className="rv-blanco"><CircleHelp size={15} aria-hidden="true" /><span>La dejaste en blanco</span></p>}
-                          <p className="rv-buena"><Check size={15} strokeWidth={2.6} aria-hidden="true" /><span><b>Correcta:</b> {LETRAS[pc]}. {txt(pc)}</span></p>
-                          <p className="rv-ex"><Lightbulb size={15} aria-hidden="true" /><span>{d.q.explicacion}</span></p>
+                          <p className="rv-q">{d.q.pregunta}</p>
+                          {d.est === 'ko' && <p className="rv-op" data-mode="examen"><X size={16} strokeWidth={2.8} aria-hidden="true" /><span><b>{LETRAS[d.sel]}.</b> {txt(d.sel)}</span></p>}
+                          <p className="rv-op" data-mode="ok"><Check size={16} strokeWidth={2.8} aria-hidden="true" /><span><b>{LETRAS[pc]}.</b> {txt(pc)}</span></p>
+                          <p className="rv-ex"><Lightbulb size={16} aria-hidden="true" /><span>{d.q.explicacion}</span></p>
                         </div>
                       </motion.div>
                     )}
@@ -129,21 +140,19 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
 
         {conHoja && (
           <aside className="result-hoja">
+            <div className="sec-h"><h2>Hoja de respuestas</h2></div>
             {ancho ? (
-              <div className="panel">
-                <h2 className="panel-t"><Grid2x2 size={17} aria-hidden="true" />Hoja de respuestas</h2>
-                <AnswerSheet s={hs} idx={idx} corregida />
-              </div>
+              <div className="hoja-card glass"><AnswerSheet s={hs} idx={idx} corregida /></div>
             ) : (
-              <div className="panel">
-                <button className="panel-toggle" aria-expanded={verHoja} onClick={() => setVerHoja(!verHoja)}>
-                  <Grid2x2 size={17} aria-hidden="true" /><span>Hoja de respuestas</span>
+              <div className="hoja-card glass">
+                <button className="hoja-toggle" aria-expanded={verHoja} onClick={() => setVerHoja(!verHoja)}>
+                  <Grid2x2 size={18} aria-hidden="true" /><span>{verHoja ? 'Ocultar hoja' : 'Ver tu hoja corregida'}</span>
                   <motion.span animate={{ rotate: verHoja ? 180 : 0 }}><ChevronDown size={18} aria-hidden="true" /></motion.span>
                 </button>
                 <AnimatePresence initial={false}>
                   {verHoja && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: 'hidden' }}>
-                      <div style={{ paddingTop: 12 }}><AnswerSheet s={hs} idx={idx} corregida /></div>
+                      <div style={{ paddingTop: 14 }}><AnswerSheet s={hs} idx={idx} corregida /></div>
                     </motion.div>
                   )}
                 </AnimatePresence>

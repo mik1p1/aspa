@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import type { Acento, Ajustes, Historial, Sesion, Ultimo } from './types';
+import type { Ajustes, Fondo, Historial, Sesion, Ultimo } from './types';
 
 const P = 'aspa.v1.';
-const ACENTOS: Acento[] = ['fosforito', 'azul', 'menta', 'lila', 'grafito'];
+const FONDOS: Fondo[] = ['aurora', 'oceano', 'nebulosa', 'grafito'];
 
 function read<T>(k: string, d: T): T {
   try {
@@ -33,7 +33,7 @@ interface Estado {
 function normalizarAjustes(a: Partial<Ajustes>): Ajustes {
   return {
     tema: a.tema === 'light' || a.tema === 'auto' ? a.tema : 'dark',
-    boli: a.boli && ACENTOS.includes(a.boli) ? a.boli : 'fosforito',
+    fondo: a.fondo && FONDOS.includes(a.fondo) ? a.fondo : 'aurora',
     minutos: typeof a.minutos === 'number' && a.minutos >= 0 ? a.minutos : 20,
     movimiento: a.movimiento === 'reducido' ? 'reducido' : 'auto'
   };

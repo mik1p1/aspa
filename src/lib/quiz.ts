@@ -162,3 +162,9 @@ export function contar(s: Sesion, idx: Map<string, Pregunta>) {
   });
   return { ok, ko, bl, r, pend: s.items.length - r };
 }
+
+export function resumenDe(q: Pregunta) {
+  if (q.resumen) return q.resumen;
+  const t = q.pregunta.replace(/^¿?(Cuál|Qué|Cómo)\s+(de las siguientes|es|son)\s+/i, '').replace(/[¿?]/g, '').trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}

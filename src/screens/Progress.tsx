@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, RotateCcw } from 'lucide-react';
+import { ChevronRight, RotateCcw } from 'lucide-react';
 import type { Catalogo, Historial } from '../lib/types';
 import { useStore } from '../lib/store';
 import { MODOS } from '../lib/quiz';
@@ -14,20 +14,15 @@ export default function Progress({ catalogo }: { catalogo: Catalogo }) {
   const activas = catalogo.asignaturas.filter(a => hist.some(h => h.asig === a.id) || Object.keys(falladas[a.id] || {}).length);
 
   if (!activas.length) {
-    return <Estado titulo="Aún no hay nada por aquí" texto="Cuando termines tu primer test verás tu evolución, tu media y las preguntas que te faltan por dominar." img="img/grafica.webp" accion={{ texto: 'Elegir un test', href: '#/' }} />;
+    return <Estado titulo="Aún no hay nada por aquí" texto="Cuando termines tu primer test verás tu media, tu evolución y las preguntas que te faltan por dominar." img="img/grafica.webp" accion={{ texto: 'Elegir un test', href: '#/' }} />;
   }
 
   return (
     <div className="wrap progress">
-      <header className="page-head">
-        <h1>Tu progreso</h1>
-        <p className="lead">Tu evolución y lo que te queda por dominar.</p>
-      </header>
-      {activas.map(a => {
-        const h = hist.filter(x => x.asig === a.id);
-        const nf = Object.keys(falladas[a.id] || {}).length;
-        return <Bloque key={a.id} nombre={a.nombre} logo={a.logo} asig={a.id} h={h} nf={nf} />;
-      })}
+      <header className="ph"><h1 className="lt">Progreso</h1></header>
+      {activas.map(a => (
+        <Bloque key={a.id} nombre={a.nombre} logo={a.logo} asig={a.id} h={hist.filter(x => x.asig === a.id)} nf={Object.keys(falladas[a.id] || {}).length} />
+      ))}
     </div>
   );
 }
@@ -37,54 +32,59 @@ function Bloque({ nombre, logo, asig, h, nf }: { nombre: string; logo: string; a
   const sims = h.filter(x => x.modo === 'simulacro');
   const media = sims.length ? sims.reduce((t, x) => t + x.nota, 0) / sims.length : null;
   const mejorSim = sims.length ? Math.max(...sims.map(x => x.nota)) : null;
-  const serie = sims.slice(0, 12).reverse();
+  const serie = sims.slice(0, 10).reverse();
   const visibles = verTodo ? h : h.slice(0, 4);
 
   return (
-    <section className="prog-block" aria-labelledby={`pg-${asig}`}>
-      <header className="prog-head">
-        <img src={logo} alt="" width="44" height="44" />
-        <h2 id={`pg-${asig}`}>{nombre}</h2>
-      </header>
-
-      <div className="prog-grid">
-        <div className="panel prog-chart">
-          <div className="prog-stats">
-            <div><span>Media</span><b>{media != null ? nota(Math.round(media * 10) / 10) : '—'}</b></div>
-            <div><span>Mejor</span><b>{mejorSim != null ? nota(mejorSim) : '—'}</b></div>
-            <div><span>Tests</span><b>{h.length}</b></div>
+    <section className="pg" aria-labelledby={`pg-${asig}`}>
+      <div className="sec-h pg-h">
+        <h2 id={`pg-${asig}`}><img src={logo} alt="" width="28" height="28" />{nombre}</h2>
+      </div>
+      <div className="pg-grid">
+        <div className="pg-main glass">
+          <div className="pg-top">
+            <div className="pg-media">
+              <span>Media en simulacros</span>
+              <b className="num" data-mode={media == null ? undefined : media >= 5 ? 'ok' : 'examen'}>{media != null ? nota(Math.round(media * 10) / 10) : '—'}</b>
+            </div>
+            <dl className="pg-mini">
+              <div><dt>Mejor</dt><dd className="num">{mejorSim != null ? nota(mejorSim) : '—'}</dd></div>
+              <div><dt>Tests</dt><dd className="num">{h.length}</dd></div>
+            </dl>
           </div>
-          {serie.length > 0 ? <Barras serie={serie} /> : <p className="prog-empty">Haz un simulacro para ver aquí tu evolución.</p>}
+          {serie.length > 0 ? <Barras serie={serie} /> : <p className="pg-empty">Haz un simulacro para ver aquí cómo evolucionas.</p>}
         </div>
 
-        <div className="prog-side">
+        <div className="pg-side">
           {nf > 0 && (
-            <button className="fallos" onClick={() => empezar(asig, 'falladas', null)}>
-              <span className="fallos-ico"><RotateCcw size={18} aria-hidden="true" /></span>
-              <span className="fallos-t"><b>Repasar falladas</b><span>Desaparecen cuando las aciertas</span></span>
-              <span className="fallos-n">{nf}</span>
-            </button>
-          )}
-          <div className="panel">
-            <h3 className="panel-t">Historial</h3>
-            <ul className="hist">
-              <AnimatePresence initial={false}>
-                {visibles.map(x => (
-                  <motion.li key={x.id + x.fecha} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} data-mode={MODOS[x.modo].tono}>
-                    <span className={x.nota >= 5 ? 'hist-nota is-ok' : 'hist-nota is-ko'}>{nota(x.nota)}</span>
-                    <span className="hist-t"><b>{x.titulo}</b><span>{x.contexto}</span></span>
-                    <span className="hist-f">{momento(x.fecha)}</span>
-                  </motion.li>
-                ))}
-              </AnimatePresence>
+            <ul className="list glass">
+              <li>
+                <button className="row" onClick={() => empezar(asig, 'falladas', null)}>
+                  <span className="tile" data-mode="repaso"><RotateCcw size={18} aria-hidden="true" /></span>
+                  <span className="row-t"><b>Preguntas falladas</b><span>Salen de aquí cuando las aciertas</span></span>
+                  <span className="badge" data-mode="repaso">{nf}</span>
+                  <ChevronRight size={20} className="row-chev" aria-hidden="true" />
+                </button>
+              </li>
             </ul>
-            {h.length > 4 && (
-              <button className="panel-more" aria-expanded={verTodo} onClick={() => setVerTodo(!verTodo)}>
-                {verTodo ? 'Ver menos' : `Ver los ${h.length}`}
-                <motion.span animate={{ rotate: verTodo ? 180 : 0 }}><ChevronDown size={16} aria-hidden="true" /></motion.span>
-              </button>
-            )}
+          )}
+          <div className="sec-h pg-sub">
+            <h2>Historial</h2>
+            {h.length > 4 && <button className="sec-link" aria-expanded={verTodo} onClick={() => setVerTodo(!verTodo)}>{verTodo ? 'Ver menos' : `Ver los ${h.length}`}</button>}
           </div>
+          <ul className="list glass hist">
+            <AnimatePresence initial={false}>
+              {visibles.map(x => (
+                <motion.li key={x.id + x.fecha} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                  <div className="row">
+                    <span className="hist-n num" data-mode={x.nota >= 5 ? 'ok' : 'examen'}>{nota(x.nota)}</span>
+                    <span className="row-t"><b>{MODOS[x.modo].nombre}</b><span>{x.contexto}</span></span>
+                    <span className="row-v hist-f">{momento(x.fecha)}</span>
+                  </div>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
         </div>
       </div>
     </section>
@@ -96,22 +96,23 @@ function Barras({ serie }: { serie: Historial[] }) {
   return (
     <figure className="barras" aria-label={`Notas de tus últimos ${serie.length} simulacros: ${serie.map(x => nota(x.nota)).join(', ')}`}>
       <div className="barras-zona">
-        <span className="barras-cinco" aria-hidden="true" />
+        <span className="barras-cinco" aria-hidden="true"><i>5</i></span>
         {serie.map((x, i) => (
           <div key={x.id + i} className="barras-col" aria-hidden="true">
             <motion.span
-              className={x.nota >= 5 ? 'barra is-ok' : 'barra is-ko'}
+              className="barra"
+              data-mode={x.nota >= 5 ? 'ok' : 'examen'}
               initial={{ height: 0 }}
               animate={{ height: `${Math.max(4, x.nota * 10)}%` }}
               transition={{ delay: i * 0.05, type: 'spring', stiffness: 200, damping: 24 }}
             >
-              <span className={x.nota >= 5 ? 'barras-v is-ok' : 'barras-v is-ko'}>{nota(x.nota)}</span>
+              <span className="barras-v num">{nota(x.nota)}</span>
             </motion.span>
           </div>
         ))}
         {Array.from({ length: huecos }, (_, i) => <div key={'h' + i} className="barras-col is-vacia" aria-hidden="true"><span className="barra" /></div>)}
       </div>
-      <figcaption><span>Últimos simulacros</span><span className="barras-ley"><i />Aprobado a partir de 5</span></figcaption>
+      <figcaption>Tus últimos simulacros</figcaption>
     </figure>
   );
 }

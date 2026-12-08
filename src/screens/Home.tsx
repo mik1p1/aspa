@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
-import { Lock, Play, Timer, Trash2 } from 'lucide-react';
-import type { Asignatura, Catalogo, Examen } from '../lib/types';
+import { ChevronRight, Play, Trash2 } from 'lucide-react';
+import type { Catalogo } from '../lib/types';
 import { proximoExamen } from '../lib/data';
 import { useStore, store } from '../lib/store';
 import { MODOS } from '../lib/quiz';
-import { chip, listaTemas, relativo, saludo } from '../lib/format';
+import { diasHasta, plural } from '../lib/format';
 import { confirmar } from '../components/Dialog';
+import { ExamenCard } from '../components/Examen';
 import { href } from '../lib/router';
 
 let yaAnimado = false;
@@ -13,101 +14,102 @@ let yaAnimado = false;
 export default function Home({ catalogo }: { catalogo: Catalogo }) {
   const sesion = useStore(e => e.sesion);
   const prox = proximoExamen(catalogo);
+  const reales = catalogo.asignaturas.filter(a => !a.proximamente);
+  const pronto = catalogo.asignaturas.filter(a => a.proximamente);
+  const urgente = prox ? diasHasta(prox.e.fecha) <= 7 : false;
+  const modoTop = sesion && (!prox || !urgente) ? 'continuar-hero' : 'examen-hero';
   const animar = !yaAnimado;
   yaAnimado = true;
+  const entrar = (i: number) => (animar ? { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.04 + i * 0.06, type: 'spring' as const, stiffness: 260, damping: 28 } } : {});
 
   return (
     <div className="wrap home">
-      <header className="home-head">
-        <p className="hello">{saludo()}</p>
-        <h1>¿Qué repasamos hoy?</h1>
+      <header className="ph">
+        <h1 className="lt">Inicio</h1>
       </header>
 
-      <div className="home-grid">
-        <section className="home-subjects" aria-labelledby="as-t">
-          <h2 className="sec-t" id="as-t">Asignaturas</h2>
-          <motion.ul
-            className="subj-grid"
-            initial={animar ? 'oculto' : false}
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } }}
-          >
-            {catalogo.asignaturas.map(a => (
-              <motion.li key={a.id} variants={{ oculto: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }}>
-                <TarjetaAsignatura a={a} />
-              </motion.li>
-            ))}
-          </motion.ul>
-        </section>
-
-        <aside className="home-side" aria-label="Tu siguiente paso">
-          {prox && <ProximoExamen {...prox} />}
-          {sesion && <UltimaTarea />}
-        </aside>
+      <div className={modoTop === 'continuar-hero' && prox ? 'home-top is-dos' : 'home-top'}>
+        {modoTop === 'continuar-hero' ? (
+          <>
+            <motion.div {...entrar(0)}><Continuar /></motion.div>
+            {prox && <motion.div {...entrar(1)}><ExamenCard a={prox.a} e={prox.e} hero={false} /></motion.div>}
+          </>
+        ) : (
+          <>
+            {prox && <motion.div {...entrar(0)}><ExamenCard a={prox.a} e={prox.e} hero /></motion.div>}
+            {sesion && <motion.div {...entrar(1)}><ContinuarFila /></motion.div>}
+          </>
+        )}
       </div>
+
+      <section aria-labelledby="as-t">
+        <div className="sec-h"><h2 id="as-t">Asignaturas</h2></div>
+        <ul className="subjs">
+          {reales.map((a, i) => (
+            <motion.li key={a.id} {...entrar(i + 2)}>
+              <a className="subj glass" href={href(a.id)} style={{ '--tono': a.tono } as React.CSSProperties}>
+                <span className="subj-art" aria-hidden="true"><img src={a.logo} alt="" width="64" height="64" /></span>
+                <span className="subj-t">
+                  <b>{a.nombre}</b>
+                  <span>{plural(a.temas.filter(t => !t.proximamente).length, 'tema', 'temas')}{a.examenes.length ? `, ${plural(a.examenes.length, 'examen', 'exámenes')}` : ''}</span>
+                </span>
+                <ChevronRight size={20} className="row-chev" aria-hidden="true" />
+              </a>
+            </motion.li>
+          ))}
+        </ul>
+        {pronto.length > 0 && (
+          <ul className="list glass soon" aria-label="Asignaturas que llegarán pronto">
+            {pronto.map(a => (
+              <li key={a.id}>
+                <div className="row is-off">
+                  <img className="soon-logo" src={a.logo} alt="" width="32" height="32" loading="lazy" />
+                  <span className="row-t"><b>{a.nombre}</b></span>
+                  <span className="pill is-gray">Pronto</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
 
-function TarjetaAsignatura({ a }: { a: Asignatura }) {
-  const estilo = { '--tono': a.tono } as React.CSSProperties;
-  const contenido = (
-    <>
-      <span className="subj-glow" aria-hidden="true" />
-      <img className="subj-logo" src={a.logo} alt="" width="72" height="72" loading="lazy" />
-      <span className="subj-foot">
-        <span className="subj-name">{a.nombre}</span>
-        {a.proximamente && <span className="subj-soon"><Lock size={12} aria-hidden="true" />Próximamente</span>}
-      </span>
-    </>
-  );
-  if (a.proximamente) {
-    return <div className="subj is-soon" style={estilo} aria-label={`${a.nombre}, próximamente`}>{contenido}</div>;
-  }
-  return <a className="subj" href={href(a.id)} style={estilo}>{contenido}</a>;
-}
-
-function ProximoExamen({ a, e }: { a: Asignatura; e: Examen }) {
-  const c = chip(e.fecha);
-  const nums = e.temas.map(t => a.temas.find(x => x.id === t)?.numero).filter((n): n is number => !!n);
-  return (
-    <section className="side-card exam-next" data-mode="examen" aria-labelledby="px-t">
-      <div className="side-head">
-        <h2 className="side-t" id="px-t">Próximo examen</h2>
-        <span className="chip chip-mode">{relativo(e.fecha)}</span>
-      </div>
-      <div className="exam-next-main">
-        <div className="datechip" aria-hidden="true"><b>{c.d}</b><span>{c.m}</span></div>
-        <div className="exam-next-txt">
-          <h3>{e.titulo}</h3>
-          <p>{a.nombre}, {listaTemas(nums).toLowerCase()}</p>
-        </div>
-      </div>
-      <a className="btn btn-exam btn-block" href={href(`simulacro/${a.id}/${e.id}`)}>
-        <Timer size={18} aria-hidden="true" />Hacer simulacro
-      </a>
-    </section>
-  );
-}
-
-function UltimaTarea() {
+function Continuar() {
   const s = useStore(e => e.sesion)!;
-  const tono = MODOS[s.modo].tono;
+  const modo = MODOS[s.modo];
   const descartar = async () => {
-    const ok = await confirmar({ titulo: '¿Descartar esta tarea?', texto: 'Perderás las respuestas de este test. Tus notas anteriores no se tocan.', si: 'Descartar', tono: 'peligro', Icono: Trash2 });
+    const ok = await confirmar({ titulo: '¿Descartar este test?', texto: 'Perderás las respuestas que llevas. Tus notas anteriores no se tocan.', si: 'Descartar', tono: 'peligro', Icono: Trash2 });
     if (ok) store.setSesion(null);
   };
   return (
-    <section className="side-card resume" data-mode={tono} aria-labelledby="ut-t">
-      <h2 className="side-t" id="ut-t">Seguir última tarea</h2>
-      <p className="resume-what">
-        <span className="mode-pill">{MODOS[s.modo].nombre}</span>
-        <span className="resume-ctx">{s.contexto}</span>
-      </p>
-      <div className="resume-btns">
-        <a className="btn btn-mode" href={href('test')}><Play size={17} aria-hidden="true" />Seguir</a>
-        <button className="btn btn-danger" onClick={descartar}><Trash2 size={17} aria-hidden="true" />Descartar</button>
+    <section className="resume glass tint" data-mode={modo.tono} aria-labelledby="rs-t">
+      <span className="pill">{modo.nombre}</span>
+      <h2 id="rs-t" className="resume-t">{s.contexto}</h2>
+      <p className="resume-meta">Lo dejaste en la pregunta {Math.min(s.i + 1, s.items.length)} de {s.items.length}</p>
+      <div className="resume-acts">
+        <a className="btn btn-fill btn-lg" href={href('test')}><Play size={18} fill="currentColor" aria-hidden="true" />Continuar</a>
+        <button className="btn btn-tint btn-lg" data-mode="examen" onClick={descartar}><Trash2 size={18} aria-hidden="true" />Descartar</button>
       </div>
     </section>
+  );
+}
+
+function ContinuarFila() {
+  const s = useStore(e => e.sesion)!;
+  const modo = MODOS[s.modo];
+  const descartar = async () => {
+    const ok = await confirmar({ titulo: '¿Descartar este test?', texto: 'Perderás las respuestas que llevas. Tus notas anteriores no se tocan.', si: 'Descartar', tono: 'peligro', Icono: Trash2 });
+    if (ok) store.setSesion(null);
+  };
+  return (
+    <div className="resume-row glass" data-mode={modo.tono}>
+      <a className="row" href={href('test')}>
+        <span className="tile"><Play size={16} fill="currentColor" aria-hidden="true" /></span>
+        <span className="row-t"><b>Seguir con {s.contexto}</b><span>{modo.nombre}, pregunta {Math.min(s.i + 1, s.items.length)} de {s.items.length}</span></span>
+      </a>
+      <button className="btn-circle resume-del" data-mode="examen" onClick={descartar} aria-label="Descartar el test a medias"><Trash2 size={18} aria-hidden="true" /></button>
+    </div>
   );
 }

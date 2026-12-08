@@ -1,36 +1,397 @@
 {
   "id": "t1",
   "preguntas": [
-    {"id":"t1-c01","origen":"clase","pregunta":"¿Cuál de estas afirmaciones es la definición correcta de digitalización?","opciones":["Permite el cambio del estado analógico al digital.","Permite el cambio del estado digital al analógico.","Cambia los procesos digitales por los analógicos.","Solo informatiza los procesos de una industria."],"explicacion":"Digitalizar es pasar información o procesos del formato analógico (papel, señales continuas) al digital, para poder tratarlos con tecnología."},
-    {"id":"t1-c02","origen":"clase","pregunta":"¿Qué materia prima se utilizó en la primera revolución industrial?","opciones":["Carbón.","Petróleo.","Madera.","Electricidad."],"explicacion":"El carbón alimentaba las máquinas de vapor. El petróleo y la electricidad llegaron con la segunda revolución industrial."},
-    {"id":"t1-c03","origen":"clase","pregunta":"¿Qué invento dio paso a la primera revolución industrial y dónde tuvo lugar?","opciones":["La máquina de vapor, en Inglaterra.","El ordenador, en Inglaterra.","La electrónica, en Francia.","El robot, en la República Checa."],"explicacion":"A finales del siglo XVIII la máquina de vapor mecanizó la producción en Inglaterra."},
-    {"id":"t1-c04","origen":"clase","pregunta":"¿En qué revolución industrial aparecen la producción en masa y la cadena de montaje?","opciones":["Segunda.","Primera.","Tercera.","Cuarta."],"explicacion":"La segunda revolución, entre finales del siglo XIX y principios del XX, trajo la electricidad, el petróleo y la cadena de montaje, como la de Ford."},
-    {"id":"t1-c05","origen":"clase","pregunta":"¿Qué elemento de la industria 4.0 está relacionado con el diseño y la seguridad de los sistemas en red?","opciones":["Ciberseguridad.","Blockchain.","Smart cities.","Impresión 3D."],"explicacion":"La ciberseguridad diseña y protege los sistemas conectados en red frente a accesos no autorizados y ataques."},
-    {"id":"t1-c06","origen":"clase","pregunta":"¿Qué ha facilitado la convergencia entre los entornos IT y OT en la industria 4.0?","opciones":["El despliegue de equipos inteligentes y máquinas que permiten la manipulación externa.","El aislamiento total de ambos entornos.","La reducción de la eficiencia en los procesos industriales.","La ausencia de trazabilidad en la fabricación de los productos."],"explicacion":"Las máquinas inteligentes y conectadas se pueden supervisar y controlar desde fuera, lo que une el mundo de los datos (IT) con el de la operación (OT)."},
-    {"id":"t1-c07","origen":"clase","pregunta":"¿Qué elementos se instalan y configuran para proteger y cifrar la información en la convergencia de los entornos IT y OT?","opciones":["Routers, firewalls y switches autogestionables.","Herramientas de análisis de datos.","Sistemas de gestión de recursos humanos.","Equipos de monitoreo de calidad de productos."],"explicacion":"Son los equipos de red que filtran, separan y cifran el tráfico entre la red de oficina (IT) y la red de planta (OT)."},
-    {"id":"t1-c08","origen":"clase","pregunta":"¿Qué revolución industrial se caracteriza por la llegada de los sistemas ciberfísicos?","opciones":["Cuarta.","Primera.","Segunda.","Tercera."],"explicacion":"La cuarta revolución, o industria 4.0, une el mundo físico y el digital mediante sistemas ciberfísicos: máquinas con sensores, software y conexión."},
-    {"id":"t1-c09","origen":"clase","pregunta":"¿Qué sistema inteligente controla variables como la temperatura, la iluminación o la saturación del medio?","opciones":["Robots industriales colaborativos.","Sistemas de control de edificios inteligentes.","Vehículos autónomos.","Todas las respuestas son incorrectas."],"correcta":1,"fijo":true,"explicacion":"Los sistemas de control de edificios inteligentes (domótica e inmótica) regulan el clima, la luz y la calidad del aire a partir de sensores."},
-    {"id":"t1-c10","origen":"clase","pregunta":"¿A qué profesor se le atribuye el término «tecnología disruptiva»?","opciones":["Clayton Christensen.","John Keating.","Albus Dumbledore.","Katherine Watson."],"explicacion":"Clayton Christensen, profesor de Harvard, lo popularizó en 1997 en su libro «El dilema del innovador»."},
-    {"id":"t1-c11","origen":"clase","pregunta":"¿De qué se ocupa la cuarta revolución industrial?","opciones":["De la interconexión de los sistemas ciberfísicos.","Del mecanizado.","De la informatización de los datos.","Del uso de las energías renovables."],"explicacion":"El mecanizado corresponde a la primera revolución y la informatización a la tercera. La cuarta conecta máquinas, datos y personas."},
-    {"id":"t1-c12","origen":"clase","pregunta":"¿Cuál de estas profesiones no se desempeña en un entorno OT?","opciones":["Administrador de bases de datos.","Analista en ciberseguridad en entornos de operación.","Supervisor de equipos electrotécnicos.","Programador de robots industriales."],"explicacion":"OT es la tecnología de operación: planta, máquinas y robots. Las bases de datos pertenecen al entorno IT."},
-    {"id":"t1-c13","origen":"clase","pregunta":"¿Qué término representa una sociedad punk dominada por la tecnología?","opciones":["Ciberpunk.","Playpunk.","Codepunk.","Corepunk."],"explicacion":"El ciberpunk es un género de ciencia ficción que retrata sociedades marcadas por la alta tecnología y el poder de grandes corporaciones."},
-    {"id":"t1-c14","origen":"clase","pregunta":"¿Cuál de estas no es una ventaja de digitalizar una compañía?","opciones":["Almacenar los formularios de los clientes en una estantería.","Disponibilidad 24/7.","Mejora de la competitividad.","Aumento de la productividad."],"explicacion":"Guardar formularios en papel en una estantería es justo lo contrario de digitalizar."},
-    {"id":"t1-c15","origen":"clase","pregunta":"¿Cuál de estas profesiones no se desempeña en un entorno IT?","opciones":["Supervisor de equipos electrotécnicos.","Programador web.","Administrador de bases de datos.","Administrador de sistemas informáticos."],"explicacion":"Supervisar equipos electrotécnicos es trabajo de planta (OT). Las otras tres profesiones trabajan con información y sistemas informáticos (IT)."},
-
-    {"id":"t1-a01","origen":"ampliada","pregunta":"¿Qué diferencia hay entre digitalización y transformación digital?","opciones":["La transformación digital cambia el modelo de negocio y la cultura de la empresa; la digitalización convierte procesos o información a formato digital.","Son sinónimos.","La digitalización es más amplia que la transformación digital.","La transformación digital solo afecta al departamento de informática."],"explicacion":"Digitalizar un proceso es un paso. La transformación digital es el cambio global de cómo trabaja y crea valor la empresa gracias a la tecnología."},
-    {"id":"t1-a02","origen":"ampliada","pregunta":"¿Qué caracteriza a la tercera revolución industrial?","opciones":["La electrónica, la informática y la automatización de la producción.","La máquina de vapor y el carbón.","La electricidad y la cadena de montaje.","Los sistemas ciberfísicos y el internet de las cosas."],"explicacion":"Empieza a mediados del siglo XX con los ordenadores y los autómatas programables, que automatizan las fábricas."},
-    {"id":"t1-a03","origen":"ampliada","pregunta":"¿Qué significan las siglas IT y OT?","opciones":["Tecnologías de la información y tecnologías de operación.","Internet de las cosas y tecnologías ópticas.","Informática técnica y organización del trabajo.","Industria tradicional e industria total."],"explicacion":"IT gestiona datos (ordenadores, bases de datos, redes de oficina). OT controla procesos físicos (máquinas, sensores, autómatas)."},
-    {"id":"t1-a04","origen":"ampliada","pregunta":"¿Cuál de estos es un sistema típico del entorno OT?","opciones":["Un sistema SCADA que supervisa una planta industrial.","Un programa de contabilidad.","Un servidor de correo electrónico.","Un CRM de gestión de clientes."],"explicacion":"SCADA significa supervisión, control y adquisición de datos: vigila y gobierna procesos industriales en tiempo real."},
-    {"id":"t1-a05","origen":"ampliada","pregunta":"¿Qué es un autómata programable (PLC)?","opciones":["Un equipo industrial que controla máquinas y procesos según un programa.","Un robot con forma humana.","Un programa de ofimática.","Una red social para empresas."],"explicacion":"El PLC lee sensores y activa motores o válvulas según la lógica programada. Es la base de la automatización industrial."},
-    {"id":"t1-a06","origen":"ampliada","pregunta":"¿Qué pone en el centro la llamada industria 5.0?","opciones":["A las personas, la sostenibilidad y la resiliencia.","La sustitución total de los trabajadores por robots.","La vuelta al carbón como fuente de energía.","La eliminación de internet en las fábricas."],"explicacion":"La Comisión Europea la describe como una industria centrada en el ser humano, sostenible y resiliente, en la que personas y tecnología colaboran."},
-    {"id":"t1-a07","origen":"ampliada","pregunta":"¿A qué sector productivo pertenece la agricultura?","opciones":["Primario.","Secundario.","Terciario.","Cuaternario."],"explicacion":"El primario obtiene recursos de la naturaleza (agricultura, pesca, minería). El secundario los transforma (industria) y el terciario ofrece servicios."},
-    {"id":"t1-a08","origen":"ampliada","pregunta":"¿Qué es una tecnología disruptiva?","opciones":["Una innovación que cambia por completo un mercado y desplaza a las tecnologías existentes.","Una pequeña mejora de un producto que ya existe.","Una tecnología que ha dejado de funcionar.","Una tecnología prohibida por ley."],"explicacion":"Un ejemplo clásico es la fotografía digital, que desplazó a los carretes."},
-    {"id":"t1-a09","origen":"ampliada","pregunta":"¿Qué es la brecha digital?","opciones":["La desigualdad entre quienes tienen acceso y habilidades para usar la tecnología y quienes no.","Un fallo de seguridad en una red.","La distancia física entre dos servidores.","El tiempo que tarda una web en cargar."],"explicacion":"Puede deberse a la edad, los ingresos, la zona geográfica o la formación, y es un reto de la digitalización."},
-    {"id":"t1-a10","origen":"ampliada","pregunta":"¿Qué es una smart city?","opciones":["Una ciudad que usa sensores, datos y conectividad para gestionar mejor sus servicios.","Una ciudad sin coches.","Una ciudad con muchos centros comerciales.","Una ciudad virtual dentro de un videojuego."],"explicacion":"Aplica la tecnología al tráfico, el alumbrado, los residuos, el agua o la energía para ser más eficiente y sostenible."},
-    {"id":"t1-a11","origen":"ampliada","pregunta":"¿Qué aporta la trazabilidad en la industria 4.0?","opciones":["Conocer el recorrido completo de un producto, desde las materias primas hasta el cliente.","Reducir el número de trabajadores.","Eliminar el control de calidad.","Fabricar sin consumir energía."],"explicacion":"Permite localizar el origen de un defecto, retirar un lote concreto o demostrar el cumplimiento de normas."},
-    {"id":"t1-a12","origen":"ampliada","pregunta":"¿Qué es el mantenimiento predictivo?","opciones":["Usar datos de sensores para anticipar cuándo fallará una máquina y repararla antes.","Reparar la máquina después de que se rompa.","Cambiar todas las piezas cada día.","No revisar nunca las máquinas."],"explicacion":"Reparar tras la avería es mantenimiento correctivo. El predictivo usa datos para adelantarse y evitar paradas."},
-    {"id":"t1-a13","origen":"ampliada","pregunta":"¿Qué es un sistema ciberfísico?","opciones":["Un sistema que integra elementos físicos con capacidad de cálculo, sensores y comunicación.","Un programa que solo existe en internet.","Un robot sin ninguna conexión.","Una red social industrial."],"explicacion":"Por ejemplo, una máquina que mide su estado, decide y comparte datos con otros equipos de la fábrica."},
-    {"id":"t1-a14","origen":"ampliada","pregunta":"¿Cuál de estas es un área de competencia del marco europeo DigComp?","opciones":["Seguridad: proteger dispositivos, datos personales y bienestar.","Programar robots industriales.","Diseñar microchips.","Pilotar drones."],"explicacion":"DigComp tiene cinco áreas: información y datos, comunicación y colaboración, creación de contenidos, seguridad y resolución de problemas."},
-    {"id":"t1-a15","origen":"ampliada","pregunta":"¿Qué hace la fabricación aditiva o impresión 3D?","opciones":["Crea piezas añadiendo material capa a capa a partir de un modelo digital.","Crea piezas quitando material de un bloque.","Solo imprime documentos en papel.","Une piezas mediante soldadura."],"explicacion":"Quitar material de un bloque (fresado, torneado) es fabricación sustractiva."}
+    {
+      "id": "t1-c01",
+      "origen": "clase",
+      "resumen": "Definición de digitalización",
+      "pregunta": "¿Cuál de estas afirmaciones es la definición correcta de digitalización?",
+      "opciones": [
+        "Permite el cambio del estado analógico al digital.",
+        "Permite el cambio del estado digital al analógico.",
+        "Cambia los procesos digitales por los analógicos.",
+        "Solo informatiza los procesos de una industria."
+      ],
+      "explicacion": "Digitalizar es pasar información o procesos del formato analógico (papel, señales continuas) al digital, para poder tratarlos con tecnología."
+    },
+    {
+      "id": "t1-c02",
+      "origen": "clase",
+      "resumen": "Materia prima de la 1.ª revolución",
+      "pregunta": "¿Qué materia prima se utilizó en la primera revolución industrial?",
+      "opciones": [
+        "Carbón.",
+        "Petróleo.",
+        "Madera.",
+        "Electricidad."
+      ],
+      "explicacion": "El carbón alimentaba las máquinas de vapor. El petróleo y la electricidad llegaron con la segunda revolución industrial."
+    },
+    {
+      "id": "t1-c03",
+      "origen": "clase",
+      "resumen": "Invento y lugar de la 1.ª revolución",
+      "pregunta": "¿Qué invento dio paso a la primera revolución industrial y dónde tuvo lugar?",
+      "opciones": [
+        "La máquina de vapor, en Inglaterra.",
+        "El ordenador, en Inglaterra.",
+        "La electrónica, en Francia.",
+        "El robot, en la República Checa."
+      ],
+      "explicacion": "A finales del siglo XVIII la máquina de vapor mecanizó la producción en Inglaterra."
+    },
+    {
+      "id": "t1-c04",
+      "origen": "clase",
+      "resumen": "Revolución de la cadena de montaje",
+      "pregunta": "¿En qué revolución industrial aparecen la producción en masa y la cadena de montaje?",
+      "opciones": [
+        "Segunda.",
+        "Primera.",
+        "Tercera.",
+        "Cuarta."
+      ],
+      "explicacion": "La segunda revolución, entre finales del siglo XIX y principios del XX, trajo la electricidad, el petróleo y la cadena de montaje, como la de Ford."
+    },
+    {
+      "id": "t1-c05",
+      "origen": "clase",
+      "resumen": "Industria 4.0: diseño y seguridad en red",
+      "pregunta": "¿Qué elemento de la industria 4.0 está relacionado con el diseño y la seguridad de los sistemas en red?",
+      "opciones": [
+        "Ciberseguridad.",
+        "Blockchain.",
+        "Smart cities.",
+        "Impresión 3D."
+      ],
+      "explicacion": "La ciberseguridad diseña y protege los sistemas conectados en red frente a accesos no autorizados y ataques."
+    },
+    {
+      "id": "t1-c06",
+      "origen": "clase",
+      "resumen": "Qué unió los entornos IT y OT",
+      "pregunta": "¿Qué ha facilitado la convergencia entre los entornos IT y OT en la industria 4.0?",
+      "opciones": [
+        "El despliegue de equipos inteligentes y máquinas que permiten la manipulación externa.",
+        "El aislamiento total de ambos entornos.",
+        "La reducción de la eficiencia en los procesos industriales.",
+        "La ausencia de trazabilidad en la fabricación de los productos."
+      ],
+      "explicacion": "Las máquinas inteligentes y conectadas se pueden supervisar y controlar desde fuera, lo que une el mundo de los datos (IT) con el de la operación (OT)."
+    },
+    {
+      "id": "t1-c07",
+      "origen": "clase",
+      "resumen": "Proteger y cifrar en la convergencia IT/OT",
+      "pregunta": "¿Qué elementos se instalan y configuran para proteger y cifrar la información en la convergencia de los entornos IT y OT?",
+      "opciones": [
+        "Routers, firewalls y switches autogestionables.",
+        "Herramientas de análisis de datos.",
+        "Sistemas de gestión de recursos humanos.",
+        "Equipos de monitoreo de calidad de productos."
+      ],
+      "explicacion": "Son los equipos de red que filtran, separan y cifran el tráfico entre la red de oficina (IT) y la red de planta (OT)."
+    },
+    {
+      "id": "t1-c08",
+      "origen": "clase",
+      "resumen": "Revolución de los sistemas ciberfísicos",
+      "pregunta": "¿Qué revolución industrial se caracteriza por la llegada de los sistemas ciberfísicos?",
+      "opciones": [
+        "Cuarta.",
+        "Primera.",
+        "Segunda.",
+        "Tercera."
+      ],
+      "explicacion": "La cuarta revolución, o industria 4.0, une el mundo físico y el digital mediante sistemas ciberfísicos: máquinas con sensores, software y conexión."
+    },
+    {
+      "id": "t1-c09",
+      "origen": "clase",
+      "resumen": "Sistema que controla temperatura y luz",
+      "pregunta": "¿Qué sistema inteligente controla variables como la temperatura, la iluminación o la saturación del medio?",
+      "opciones": [
+        "Robots industriales colaborativos.",
+        "Sistemas de control de edificios inteligentes.",
+        "Vehículos autónomos.",
+        "Todas las respuestas son incorrectas."
+      ],
+      "correcta": 1,
+      "fijo": true,
+      "explicacion": "Los sistemas de control de edificios inteligentes (domótica e inmótica) regulan el clima, la luz y la calidad del aire a partir de sensores."
+    },
+    {
+      "id": "t1-c10",
+      "origen": "clase",
+      "resumen": "Quién acuñó «tecnología disruptiva»",
+      "pregunta": "¿A qué profesor se le atribuye el término «tecnología disruptiva»?",
+      "opciones": [
+        "Clayton Christensen.",
+        "John Keating.",
+        "Albus Dumbledore.",
+        "Katherine Watson."
+      ],
+      "explicacion": "Clayton Christensen, profesor de Harvard, lo popularizó en 1997 en su libro «El dilema del innovador»."
+    },
+    {
+      "id": "t1-c11",
+      "origen": "clase",
+      "resumen": "De qué se ocupa la 4.ª revolución",
+      "pregunta": "¿De qué se ocupa la cuarta revolución industrial?",
+      "opciones": [
+        "De la interconexión de los sistemas ciberfísicos.",
+        "Del mecanizado.",
+        "De la informatización de los datos.",
+        "Del uso de las energías renovables."
+      ],
+      "explicacion": "El mecanizado corresponde a la primera revolución y la informatización a la tercera. La cuarta conecta máquinas, datos y personas."
+    },
+    {
+      "id": "t1-c12",
+      "origen": "clase",
+      "resumen": "Profesión que no es del entorno OT",
+      "pregunta": "¿Cuál de estas profesiones no se desempeña en un entorno OT?",
+      "opciones": [
+        "Administrador de bases de datos.",
+        "Analista en ciberseguridad en entornos de operación.",
+        "Supervisor de equipos electrotécnicos.",
+        "Programador de robots industriales."
+      ],
+      "explicacion": "OT es la tecnología de operación: planta, máquinas y robots. Las bases de datos pertenecen al entorno IT."
+    },
+    {
+      "id": "t1-c13",
+      "origen": "clase",
+      "resumen": "Sociedad punk dominada por la tecnología",
+      "pregunta": "¿Qué término representa una sociedad punk dominada por la tecnología?",
+      "opciones": [
+        "Ciberpunk.",
+        "Playpunk.",
+        "Codepunk.",
+        "Corepunk."
+      ],
+      "explicacion": "El ciberpunk es un género de ciencia ficción que retrata sociedades marcadas por la alta tecnología y el poder de grandes corporaciones."
+    },
+    {
+      "id": "t1-c14",
+      "origen": "clase",
+      "resumen": "Lo que no es ventaja de digitalizar",
+      "pregunta": "¿Cuál de estas no es una ventaja de digitalizar una compañía?",
+      "opciones": [
+        "Almacenar los formularios de los clientes en una estantería.",
+        "Disponibilidad 24/7.",
+        "Mejora de la competitividad.",
+        "Aumento de la productividad."
+      ],
+      "explicacion": "Guardar formularios en papel en una estantería es justo lo contrario de digitalizar."
+    },
+    {
+      "id": "t1-c15",
+      "origen": "clase",
+      "resumen": "Profesión que no es del entorno IT",
+      "pregunta": "¿Cuál de estas profesiones no se desempeña en un entorno IT?",
+      "opciones": [
+        "Supervisor de equipos electrotécnicos.",
+        "Programador web.",
+        "Administrador de bases de datos.",
+        "Administrador de sistemas informáticos."
+      ],
+      "explicacion": "Supervisar equipos electrotécnicos es trabajo de planta (OT). Las otras tres profesiones trabajan con información y sistemas informáticos (IT)."
+    },
+    {
+      "id": "t1-a01",
+      "origen": "ampliada",
+      "resumen": "Digitalización frente a transformación digital",
+      "pregunta": "¿Qué diferencia hay entre digitalización y transformación digital?",
+      "opciones": [
+        "La transformación digital cambia el modelo de negocio y la cultura de la empresa; la digitalización convierte procesos o información a formato digital.",
+        "Son sinónimos.",
+        "La digitalización es más amplia que la transformación digital.",
+        "La transformación digital solo afecta al departamento de informática."
+      ],
+      "explicacion": "Digitalizar un proceso es un paso. La transformación digital es el cambio global de cómo trabaja y crea valor la empresa gracias a la tecnología."
+    },
+    {
+      "id": "t1-a02",
+      "origen": "ampliada",
+      "resumen": "Qué define la 3.ª revolución",
+      "pregunta": "¿Qué caracteriza a la tercera revolución industrial?",
+      "opciones": [
+        "La electrónica, la informática y la automatización de la producción.",
+        "La máquina de vapor y el carbón.",
+        "La electricidad y la cadena de montaje.",
+        "Los sistemas ciberfísicos y el internet de las cosas."
+      ],
+      "explicacion": "Empieza a mediados del siglo XX con los ordenadores y los autómatas programables, que automatizan las fábricas."
+    },
+    {
+      "id": "t1-a03",
+      "origen": "ampliada",
+      "resumen": "Significado de IT y OT",
+      "pregunta": "¿Qué significan las siglas IT y OT?",
+      "opciones": [
+        "Tecnologías de la información y tecnologías de operación.",
+        "Internet de las cosas y tecnologías ópticas.",
+        "Informática técnica y organización del trabajo.",
+        "Industria tradicional e industria total."
+      ],
+      "explicacion": "IT gestiona datos (ordenadores, bases de datos, redes de oficina). OT controla procesos físicos (máquinas, sensores, autómatas)."
+    },
+    {
+      "id": "t1-a04",
+      "origen": "ampliada",
+      "resumen": "Sistema típico del entorno OT",
+      "pregunta": "¿Cuál de estos es un sistema típico del entorno OT?",
+      "opciones": [
+        "Un sistema SCADA que supervisa una planta industrial.",
+        "Un programa de contabilidad.",
+        "Un servidor de correo electrónico.",
+        "Un CRM de gestión de clientes."
+      ],
+      "explicacion": "SCADA significa supervisión, control y adquisición de datos: vigila y gobierna procesos industriales en tiempo real."
+    },
+    {
+      "id": "t1-a05",
+      "origen": "ampliada",
+      "resumen": "Qué es un PLC",
+      "pregunta": "¿Qué es un autómata programable (PLC)?",
+      "opciones": [
+        "Un equipo industrial que controla máquinas y procesos según un programa.",
+        "Un robot con forma humana.",
+        "Un programa de ofimática.",
+        "Una red social para empresas."
+      ],
+      "explicacion": "El PLC lee sensores y activa motores o válvulas según la lógica programada. Es la base de la automatización industrial."
+    },
+    {
+      "id": "t1-a06",
+      "origen": "ampliada",
+      "resumen": "El centro de la industria 5.0",
+      "pregunta": "¿Qué pone en el centro la llamada industria 5.0?",
+      "opciones": [
+        "A las personas, la sostenibilidad y la resiliencia.",
+        "La sustitución total de los trabajadores por robots.",
+        "La vuelta al carbón como fuente de energía.",
+        "La eliminación de internet en las fábricas."
+      ],
+      "explicacion": "La Comisión Europea la describe como una industria centrada en el ser humano, sostenible y resiliente, en la que personas y tecnología colaboran."
+    },
+    {
+      "id": "t1-a07",
+      "origen": "ampliada",
+      "resumen": "Sector de la agricultura",
+      "pregunta": "¿A qué sector productivo pertenece la agricultura?",
+      "opciones": [
+        "Primario.",
+        "Secundario.",
+        "Terciario.",
+        "Cuaternario."
+      ],
+      "explicacion": "El primario obtiene recursos de la naturaleza (agricultura, pesca, minería). El secundario los transforma (industria) y el terciario ofrece servicios."
+    },
+    {
+      "id": "t1-a08",
+      "origen": "ampliada",
+      "resumen": "Qué es una tecnología disruptiva",
+      "pregunta": "¿Qué es una tecnología disruptiva?",
+      "opciones": [
+        "Una innovación que cambia por completo un mercado y desplaza a las tecnologías existentes.",
+        "Una pequeña mejora de un producto que ya existe.",
+        "Una tecnología que ha dejado de funcionar.",
+        "Una tecnología prohibida por ley."
+      ],
+      "explicacion": "Un ejemplo clásico es la fotografía digital, que desplazó a los carretes."
+    },
+    {
+      "id": "t1-a09",
+      "origen": "ampliada",
+      "resumen": "Qué es la brecha digital",
+      "pregunta": "¿Qué es la brecha digital?",
+      "opciones": [
+        "La desigualdad entre quienes tienen acceso y habilidades para usar la tecnología y quienes no.",
+        "Un fallo de seguridad en una red.",
+        "La distancia física entre dos servidores.",
+        "El tiempo que tarda una web en cargar."
+      ],
+      "explicacion": "Puede deberse a la edad, los ingresos, la zona geográfica o la formación, y es un reto de la digitalización."
+    },
+    {
+      "id": "t1-a10",
+      "origen": "ampliada",
+      "resumen": "Qué es una smart city",
+      "pregunta": "¿Qué es una smart city?",
+      "opciones": [
+        "Una ciudad que usa sensores, datos y conectividad para gestionar mejor sus servicios.",
+        "Una ciudad sin coches.",
+        "Una ciudad con muchos centros comerciales.",
+        "Una ciudad virtual dentro de un videojuego."
+      ],
+      "explicacion": "Aplica la tecnología al tráfico, el alumbrado, los residuos, el agua o la energía para ser más eficiente y sostenible."
+    },
+    {
+      "id": "t1-a11",
+      "origen": "ampliada",
+      "resumen": "Qué aporta la trazabilidad",
+      "pregunta": "¿Qué aporta la trazabilidad en la industria 4.0?",
+      "opciones": [
+        "Conocer el recorrido completo de un producto, desde las materias primas hasta el cliente.",
+        "Reducir el número de trabajadores.",
+        "Eliminar el control de calidad.",
+        "Fabricar sin consumir energía."
+      ],
+      "explicacion": "Permite localizar el origen de un defecto, retirar un lote concreto o demostrar el cumplimiento de normas."
+    },
+    {
+      "id": "t1-a12",
+      "origen": "ampliada",
+      "resumen": "Qué es el mantenimiento predictivo",
+      "pregunta": "¿Qué es el mantenimiento predictivo?",
+      "opciones": [
+        "Usar datos de sensores para anticipar cuándo fallará una máquina y repararla antes.",
+        "Reparar la máquina después de que se rompa.",
+        "Cambiar todas las piezas cada día.",
+        "No revisar nunca las máquinas."
+      ],
+      "explicacion": "Reparar tras la avería es mantenimiento correctivo. El predictivo usa datos para adelantarse y evitar paradas."
+    },
+    {
+      "id": "t1-a13",
+      "origen": "ampliada",
+      "resumen": "Qué es un sistema ciberfísico",
+      "pregunta": "¿Qué es un sistema ciberfísico?",
+      "opciones": [
+        "Un sistema que integra elementos físicos con capacidad de cálculo, sensores y comunicación.",
+        "Un programa que solo existe en internet.",
+        "Un robot sin ninguna conexión.",
+        "Una red social industrial."
+      ],
+      "explicacion": "Por ejemplo, una máquina que mide su estado, decide y comparte datos con otros equipos de la fábrica."
+    },
+    {
+      "id": "t1-a14",
+      "origen": "ampliada",
+      "resumen": "Áreas del marco DigComp",
+      "pregunta": "¿Cuál de estas es un área de competencia del marco europeo DigComp?",
+      "opciones": [
+        "Seguridad: proteger dispositivos, datos personales y bienestar.",
+        "Programar robots industriales.",
+        "Diseñar microchips.",
+        "Pilotar drones."
+      ],
+      "explicacion": "DigComp tiene cinco áreas: información y datos, comunicación y colaboración, creación de contenidos, seguridad y resolución de problemas."
+    },
+    {
+      "id": "t1-a15",
+      "origen": "ampliada",
+      "resumen": "Qué hace la impresión 3D",
+      "pregunta": "¿Qué hace la fabricación aditiva o impresión 3D?",
+      "opciones": [
+        "Crea piezas añadiendo material capa a capa a partir de un modelo digital.",
+        "Crea piezas quitando material de un bloque.",
+        "Solo imprime documentos en papel.",
+        "Une piezas mediante soldadura."
+      ],
+      "explicacion": "Quitar material de un bloque (fresado, torneado) es fabricación sustractiva."
+    }
   ]
 }

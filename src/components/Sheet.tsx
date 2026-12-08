@@ -27,7 +27,7 @@ export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolea
         <motion.div className="overlay overlay-sheet" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) onCerrar(); }}>
           <motion.div
             ref={ref}
-            className="sheet"
+            className="sheet glass"
             role="dialog"
             aria-modal="true"
             aria-labelledby="sheet-t"
@@ -36,9 +36,10 @@ export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolea
             exit={fuera}
             transition={{ type: 'spring', stiffness: 380, damping: 40 }}
           >
+            <div className="sheet-grab" aria-hidden="true" />
             <div className="sheet-head">
               <h2 id="sheet-t">{titulo}</h2>
-              <button className="btn-icon" onClick={onCerrar} aria-label="Cerrar"><X size={20} aria-hidden="true" /></button>
+              <button className="btn-circle glass" onClick={onCerrar} aria-label="Cerrar"><X size={20} aria-hidden="true" /></button>
             </div>
             <div className="sheet-body">{children}</div>
           </motion.div>

@@ -1,4 +1,4 @@
-const CACHE = 'aspa-v3';
+const CACHE = 'aspa-v4';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'data/catalogo.json'])).then(() => self.skipWaiting()));

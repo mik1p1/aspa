@@ -8,6 +8,7 @@ export interface Pregunta {
   correcta?: number;
   fijo?: boolean;
   explicacion: string;
+  resumen?: string;
   tema: string;
 }
 
@@ -89,11 +90,11 @@ export interface Ultimo {
 }
 
 export type TemaVisual = 'dark' | 'light' | 'auto';
-export type Acento = 'fosforito' | 'azul' | 'menta' | 'lila' | 'grafito';
+export type Fondo = 'aurora' | 'oceano' | 'nebulosa' | 'grafito';
 
 export interface Ajustes {
   tema: TemaVisual;
-  boli: Acento;
+  fondo: Fondo;
   minutos: number;
   movimiento: 'auto' | 'reducido';
 }

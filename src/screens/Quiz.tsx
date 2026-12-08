@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleX, Clock, Eraser, Flag, Grid2x2, Lightbulb, Sparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, CircleHelp, Clock, Eraser, Flag, Grid2x2, Lightbulb, Sparkles, X } from 'lucide-react';
 import type { Asignatura, Pregunta, Sesion } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
 import { store, useStore } from '../lib/store';
@@ -173,48 +173,48 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
     return () => removeEventListener('keydown', k);
   });
 
+
   const pct = ((final ? c.r : s.i + (est ? 1 : 0)) / n) * 100;
-  const bajo = queda != null && queda < 120000;
+  const nivel = queda == null ? '' : queda < 60000 ? ' is-low' : queda < 300000 ? ' is-warn' : '';
 
   return (
-    <div className="quiz" data-mode={modo.tono}>
-      {final && <div className="exam-glow is-quiz" aria-hidden="true" />}
-      <header className="quizbar">
-        <div className="wrap quizbar-in">
-          <button className="btn-icon" onClick={salir} aria-label="Salir del test"><X size={20} aria-hidden="true" /></button>
-          <div className="quizbar-mid">
-            <span className="quizbar-mode">{modo.nombre}</span>
-            <span className="quizbar-n" aria-label={`Pregunta ${s.i + 1} de ${n}`}><b>{s.i + 1}</b> / {n}</span>
+    <div className="quiz" data-mode={final ? 'neutro' : modo.tono}>
+      <header className="qbar">
+        <div className="wrap qbar-in">
+          <button className="btn-circle glass" onClick={salir} aria-label="Salir del test"><X size={20} aria-hidden="true" /></button>
+          <div className="qbar-mid">
+            <span className="qbar-n" aria-label={`Pregunta ${s.i + 1} de ${n}`}><b className="num">{s.i + 1}</b> de {n}</span>
+            <span className="qbar-mode" data-mode={modo.tono}><i aria-hidden="true" />{modo.nombre}</span>
           </div>
-          <div className="quizbar-right">
+          <div className="qbar-right">
             {final && queda != null && (
-              <span className={bajo ? 'timer is-low' : 'timer'} role="timer" aria-label={`Tiempo restante ${reloj(queda)}`}>
+              <span className={'timer' + nivel} role="timer" aria-label={`Tiempo restante ${reloj(queda)}`}>
                 <Clock size={15} aria-hidden="true" />{reloj(queda)}
               </span>
             )}
             {final
-              ? <button className="btn-chip" onClick={() => setHoja(true)}><Grid2x2 size={16} aria-hidden="true" /><span>Hoja</span></button>
-              : c.r > 0 && <button className="btn-chip" onClick={terminar}><Flag size={16} aria-hidden="true" /><span>Terminar</span></button>}
+              ? <button className="btn-circle glass" onClick={() => setHoja(true)} aria-label="Hoja de respuestas"><Grid2x2 size={19} aria-hidden="true" /></button>
+              : c.r > 0 && <button className="btn btn-sm btn-gray" onClick={terminar}><Flag size={15} aria-hidden="true" />Terminar</button>}
           </div>
         </div>
-        <div className="quiz-progress" aria-hidden="true"><motion.i initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></div>
+        <div className="wrap"><div className="qprog" aria-hidden="true"><motion.i initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></div></div>
       </header>
 
       <div className="wrap quiz-body">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={s.i} className="qwrap" initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -18, transition: { duration: 0.12 } }}>
-            {q.origen === 'ampliada' && <span className="extra-pill"><Sparkles size={14} aria-hidden="true" />Pregunta extra</span>}
+          <motion.div key={s.i} className="qwrap" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20, transition: { duration: 0.12 } }}>
+            {q.origen === 'ampliada' && <span className="pill" data-mode="extra"><Sparkles size={13} aria-hidden="true" />Pregunta extra</span>}
             <h1 className="q" id="q" ref={qRef} tabIndex={-1}>{q.pregunta}</h1>
             <ul className="opts" role="list" aria-labelledby="q">
               {it.orden.map((o, p) => {
-                let cls = 'opt';
+                let cls = 'opt glass';
                 let ico: React.ReactNode = null;
                 let sr = '';
                 if (final) {
                   if (sel === p) cls += ' is-sel';
                 } else if (est) {
-                  if (p === pc) { cls += ' is-ok'; ico = <Check size={20} strokeWidth={2.6} aria-hidden="true" />; sr = ' (respuesta correcta)'; }
-                  else if (p === sel) { cls += ' is-ko'; ico = <X size={20} strokeWidth={2.6} aria-hidden="true" />; sr = ' (tu respuesta, incorrecta)'; }
+                  if (p === pc) { cls += ' is-ok'; ico = <Check size={20} strokeWidth={2.8} aria-hidden="true" />; sr = ' (respuesta correcta)'; }
+                  else if (p === sel) { cls += ' is-ko'; ico = <X size={20} strokeWidth={2.8} aria-hidden="true" />; sr = ' (tu respuesta, incorrecta)'; }
                   else cls += ' is-rest';
                 }
                 return (
@@ -230,17 +230,15 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
               })}
             </ul>
             {final && sel != null && (
-              <button className="link-quiet" onClick={() => { const resp = s.resp.slice(); resp[s.i] = null; guardar({ resp }); anunciar('Pregunta en blanco.'); }}>
+              <button className="btn btn-plain is-muted blank" onClick={() => { const resp = s.resp.slice(); resp[s.i] = null; guardar({ resp }); anunciar('Pregunta en blanco.'); }}>
                 <Eraser size={16} aria-hidden="true" />Dejar en blanco
               </button>
             )}
             <AnimatePresence>
               {est && (
-                <motion.section className={`fb fb-${est}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
-                  <p className="fb-st">
-                    {est === 'ok' ? <><CircleCheck size={18} aria-hidden="true" />Correcto</> : est === 'ko' ? <><CircleX size={18} aria-hidden="true" />Era la {LETRAS[pc]}</> : <><CircleHelp size={18} aria-hidden="true" />Era la {LETRAS[pc]}</>}
-                  </p>
-                  <p className="fb-tx"><Lightbulb size={16} aria-hidden="true" />{q.explicacion}</p>
+                <motion.section className="fb glass tint" data-mode={est === 'ok' ? 'ok' : est === 'ko' ? 'examen' : 'repaso'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
+                  <p className="fb-st">{est === 'ok' ? '¡Correcto!' : est === 'ko' ? `Incorrecto, era la ${LETRAS[pc]}` : `Era la ${LETRAS[pc]}`}</p>
+                  <p className="fb-tx"><Lightbulb size={17} aria-hidden="true" /><span>{q.explicacion}</span></p>
                 </motion.section>
               )}
             </AnimatePresence>
@@ -248,19 +246,19 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
         </AnimatePresence>
       </div>
 
-      <div className="quiz-dock">
+      <div className="dock">
         <div className="wrap dock-in">
           {final ? (
             <>
-              <button className="btn btn-quiet" onClick={() => irA(s.i - 1)} disabled={s.i === 0}><ChevronLeft size={18} aria-hidden="true" /><span className="hide-xs">Anterior</span></button>
+              <button className="btn-circle glass dock-prev" onClick={() => irA(s.i - 1)} disabled={s.i === 0} aria-label="Pregunta anterior"><ChevronLeft size={24} aria-hidden="true" /></button>
               {s.i === n - 1
-                ? <button className="btn btn-exam grow" onClick={entregarConfirmando}><Flag size={18} aria-hidden="true" />Entregar examen</button>
-                : <button className="btn btn-light grow" onClick={() => irA(s.i + 1)}>Siguiente<ChevronRight size={18} aria-hidden="true" /></button>}
+                ? <button className="btn btn-fill btn-lg grow" data-mode="examen" onClick={entregarConfirmando}><Flag size={18} aria-hidden="true" />Entregar examen</button>
+                : <button className="btn btn-fill btn-lg grow" onClick={() => irA(s.i + 1)}>Siguiente<ChevronRight size={20} aria-hidden="true" /></button>}
             </>
           ) : est ? (
-            <button ref={sigRef} className="btn btn-mode grow" onClick={siguiente}>{c.pend === 0 ? 'Ver resultado' : 'Siguiente'}<ChevronRight size={18} aria-hidden="true" /></button>
+            <button ref={sigRef} className="btn btn-fill btn-lg grow" onClick={siguiente}>{c.pend === 0 ? 'Ver resultado' : 'Siguiente'}<ChevronRight size={20} aria-hidden="true" /></button>
           ) : (
-            <button className="btn btn-quiet grow" onClick={() => responder(-1)}><CircleHelp size={18} aria-hidden="true" />No lo sé</button>
+            <button className="btn btn-gray btn-lg grow" onClick={() => responder(-1)}><CircleHelp size={18} aria-hidden="true" />No lo sé</button>
           )}
         </div>
       </div>
@@ -268,7 +266,7 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
       <Sheet abierto={hoja} onCerrar={() => setHoja(false)} titulo="Hoja de respuestas">
         <p className="sheet-help">Toca un número para ir a esa pregunta. Llevas {c.r} de {n}.</p>
         <AnswerSheet s={s} idx={idx} corregida={false} onIr={k => { setHoja(false); irA(k); }} />
-        <button className="btn btn-exam btn-block" onClick={() => { setHoja(false); entregarConfirmando(); }}><Flag size={18} aria-hidden="true" />Entregar examen</button>
+        <button className="btn btn-fill btn-lg btn-block" data-mode="examen" onClick={() => { setHoja(false); entregarConfirmando(); }}><Flag size={18} aria-hidden="true" />Entregar examen</button>
       </Sheet>
       <div className="sr-only" aria-live="polite" ref={live} />
     </div>

@@ -1,37 +1,410 @@
 {
   "id": "t2",
   "preguntas": [
-    {"id":"t2-c01","origen":"clase","pregunta":"¿Qué tecnología digital habilitadora simula el funcionamiento de nuestro cerebro?","opciones":["Deep learning.","Machine learning.","Blockchain.","Robótica colaborativa."],"explicacion":"El deep learning usa redes neuronales artificiales de muchas capas, inspiradas en las neuronas del cerebro."},
-    {"id":"t2-c02","origen":"clase","pregunta":"¿Qué representan las tecnologías digitales habilitadoras (TDH)?","opciones":["La transformación digital en la industria.","Herramientas para la industria 3.0.","Tecnologías obsoletas.","Modelos de negocio tradicionales."],"explicacion":"Las TDH (inteligencia artificial, IoT, big data, nube, blockchain, robótica…) son las que hacen posible la transformación digital de la industria."},
-    {"id":"t2-c03","origen":"clase","pregunta":"¿Qué tecnología se usa para el procesamiento masivo de datos en clústeres de computadoras?","opciones":["Apache Hadoop.","Blockchain.","MongoDB.","TensorFlow."],"explicacion":"Hadoop reparte el almacenamiento y el procesamiento de grandes volúmenes de datos entre muchos ordenadores. MongoDB es una base de datos y TensorFlow, una biblioteca de inteligencia artificial."},
-    {"id":"t2-c04","origen":"clase","pregunta":"¿Qué característica destaca del 5G en comparación con el 4G?","opciones":["Aumento de velocidad y menor latencia.","Mayor consumo de energía.","Conectividad exclusiva para smartphones.","Reducción de la velocidad de transferencia."],"explicacion":"El 5G ofrece más velocidad, menos latencia y muchos más dispositivos conectados a la vez, clave para el IoT industrial."},
-    {"id":"t2-c05","origen":"clase","pregunta":"¿Qué es un gemelo virtual?","opciones":["Una réplica virtual de una entidad física existente.","Una herramienta exclusiva de la industria aeroespacial.","Un modelo que se comporta diferente a su contraparte en la vida real.","Una entidad física que aún no está implementada."],"explicacion":"El gemelo virtual o digital reproduce algo real con datos de sus sensores para simular y anticipar su comportamiento."},
-    {"id":"t2-c06","origen":"clase","pregunta":"¿Qué concepto describe el almacenamiento de las transacciones unidas en cadenas de bloques?","opciones":["Blockchain.","Machine learning.","MongoDB.","TensorFlow."],"explicacion":"Blockchain significa cadena de bloques: un registro de transacciones en bloques enlazados y distribuido entre muchos equipos."},
-    {"id":"t2-c07","origen":"clase","pregunta":"¿Cuál es una de las aplicaciones de la robótica colaborativa en la industria automovilística?","opciones":["Tareas repetitivas como atornillado, soldadura y pulido.","Programación manual de brazos automáticos.","Interacción con el entorno mediante IA.","Realización de tareas en espacios grandes."],"explicacion":"Los robots colaborativos trabajan junto a las personas y se encargan de las tareas repetitivas de la línea de montaje."},
-    {"id":"t2-c08","origen":"clase","pregunta":"¿En qué sectores se puede utilizar la realidad inmersiva?","opciones":["En diversos sectores como educación, ocio y manufactura.","Solo en la industria automovilística.","Únicamente en la educación.","Exclusivamente en el ámbito de la robótica."],"explicacion":"Se usa en formación, ocio, sanidad, diseño de producto, mantenimiento industrial y muchos otros campos."},
-    {"id":"t2-c09","origen":"clase","pregunta":"¿Cuál de estas afirmaciones describe mejor el metaverso?","opciones":["Un mundo de realidad virtual accesible con gafas de realidad aumentada.","Un sistema de respuesta táctil.","Un tipo de robot para montar parachoques.","Una tecnología que replica imágenes mediante láser."],"explicacion":"El metaverso es un mundo virtual compartido al que se accede con gafas de realidad virtual o aumentada. La respuesta táctil es la háptica y las imágenes por láser, los hologramas."},
-    {"id":"t2-c10","origen":"clase","pregunta":"¿Cuál es la principal diferencia entre machine learning y deep learning?","opciones":["El machine learning necesita datos previamente estructurados, mientras que el deep learning puede procesar grandes volúmenes de datos sin estructurar.","Machine learning y deep learning son términos intercambiables y se refieren a lo mismo.","El machine learning utiliza hologramas, mientras que el deep learning utiliza tecnología háptica.","El machine learning se emplea en la industria automovilística y el deep learning en la educación."],"explicacion":"El deep learning es un tipo de machine learning que, gracias a sus redes neuronales, extrae por sí mismo las características de imágenes, audio o texto sin estructurar."},
-    {"id":"t2-c11","origen":"clase","pregunta":"¿Cuál es la función principal de la tecnología háptica?","opciones":["Simular respuestas táctiles mediante dispositivos electrónicos.","Generar imágenes ópticas con luz láser.","Programar robots para evitar accidentes.","Reducir los costes en la industria."],"explicacion":"La háptica transmite sensaciones de tacto: vibraciones, presión o resistencia en mandos, guantes o trajes."},
-    {"id":"t2-c12","origen":"clase","pregunta":"¿Qué representa la tecnología háptica en el contexto de las realidades inmersivas?","opciones":["Simula respuestas táctiles mediante dispositivos electrónicos.","Genera imágenes ópticas por láser.","Accede a mundos virtuales a través de gafas de realidad aumentada.","Replicación virtual de entidades físicas."],"explicacion":"En las realidades inmersivas añade el sentido del tacto a lo que se ve y se oye, para que la experiencia sea más realista."},
-    {"id":"t2-c13","origen":"clase","pregunta":"¿Cuál es la función principal del machine learning dentro de la inteligencia artificial?","opciones":["Desarrollo de métodos y algoritmos.","Análisis y lectura repetitiva de imágenes.","Almacenamiento de grandes volúmenes de datos.","Conexión de dispositivos IoT."],"explicacion":"El machine learning desarrolla métodos y algoritmos que permiten a las máquinas aprender de los datos sin programar cada regla."},
-    {"id":"t2-c14","origen":"clase","pregunta":"¿Cuál de estas no es una promesa de la blockchain?","opciones":["Mutable.","Anonimato.","Descentralización.","Tolerancia a fallos."],"explicacion":"Una de sus promesas es justo la inmutabilidad: lo que se registra en la cadena no se puede modificar."},
-    {"id":"t2-c15","origen":"clase","pregunta":"¿Cuál es el propósito de la computación en la nube?","opciones":["Almacenamiento descentralizado.","Reducción de la velocidad de procesamiento.","Manejo de imprecisiones en la información.","Conexión de dispositivos IoT."],"explicacion":"La nube guarda y procesa los datos en servidores remotos, fuera del equipo del usuario. Manejar imprecisiones es propio de la lógica difusa y conectar dispositivos, del IoT."},
-
-    {"id":"t2-a01","origen":"ampliada","pregunta":"¿Qué diferencia hay entre realidad virtual y realidad aumentada?","opciones":["La virtual sumerge en un entorno totalmente digital; la aumentada superpone elementos digitales sobre el mundo real.","La aumentada sumerge en un entorno totalmente digital; la virtual superpone elementos sobre el mundo real.","Son exactamente lo mismo.","La aumentada solo funciona sin conexión a internet."],"explicacion":"Unas gafas de realidad virtual tapan el mundo real. La aumentada lo mantiene y le añade información, como ocurre con muchos filtros del móvil."},
-    {"id":"t2-a02","origen":"ampliada","pregunta":"¿Qué es la realidad mixta?","opciones":["La combinación de mundo real y virtual en la que los objetos digitales interactúan con el entorno físico.","Un entorno virtual sin ningún elemento real.","Una pantalla dividida en dos mitades.","La mezcla de audio y vídeo en una videollamada."],"explicacion":"Va un paso más allá de la aumentada: un objeto virtual puede quedar oculto tras una mesa real o apoyarse en ella."},
-    {"id":"t2-a03","origen":"ampliada","pregunta":"¿Qué es el internet de las cosas (IoT)?","opciones":["La conexión a internet de objetos físicos con sensores para que envíen y reciban datos.","Una red social de objetos de segunda mano.","Un buscador de internet.","Un tipo de cable de red."],"explicacion":"Desde un termostato hasta una máquina industrial: objetos que miden, se comunican y pueden controlarse a distancia."},
-    {"id":"t2-a04","origen":"ampliada","pregunta":"En un sistema IoT, ¿qué hace un actuador?","opciones":["Ejecuta una acción física a partir de una orden, como abrir una válvula.","Mide una magnitud, como la temperatura.","Almacena los datos en la nube.","Muestra los datos en una pantalla."],"explicacion":"El sensor mide y el actuador actúa: motores, relés, válvulas o luces."},
-    {"id":"t2-a05","origen":"ampliada","pregunta":"¿Qué son las «V» del big data?","opciones":["Características como volumen, velocidad, variedad, veracidad y valor.","Versiones de un programa de análisis.","Virus que afectan a las bases de datos.","Vías de conexión a internet."],"explicacion":"Describen por qué esos datos necesitan tecnologías especiales: hay muchísimos, llegan rápido, son de tipos distintos y hay que comprobar su fiabilidad y sacarles valor."},
-    {"id":"t2-a06","origen":"ampliada","pregunta":"¿Qué es el aprendizaje supervisado?","opciones":["Entrenar un modelo con datos etiquetados, de los que ya se conoce la respuesta correcta.","Agrupar datos sin etiquetas buscando parecidos.","Aprender sin utilizar ningún dato.","Un profesor que vigila lo que hace el ordenador."],"explicacion":"Por ejemplo, miles de correos marcados como «spam» o «no spam». Agrupar datos sin etiquetas es aprendizaje no supervisado."},
-    {"id":"t2-a07","origen":"ampliada","pregunta":"¿Qué tipo de base de datos es MongoDB?","opciones":["NoSQL, orientada a documentos.","Relacional, basada en tablas SQL.","Una hoja de cálculo.","Una blockchain pública."],"explicacion":"Guarda la información en documentos flexibles parecidos a JSON, muy útiles cuando los datos no tienen una estructura fija."},
-    {"id":"t2-a08","origen":"ampliada","pregunta":"¿Qué es TensorFlow?","opciones":["Una biblioteca de código abierto de Google para crear modelos de aprendizaje automático.","Una base de datos NoSQL.","Un sistema operativo para robots.","Un estándar de red 5G."],"explicacion":"Se usa para entrenar redes neuronales, por ejemplo de reconocimiento de imágenes o de voz."},
-    {"id":"t2-a09","origen":"ampliada","pregunta":"¿Qué es un contrato inteligente (smart contract)?","opciones":["Un programa guardado en una blockchain que se ejecuta solo cuando se cumplen unas condiciones.","Un contrato firmado con un bolígrafo digital.","Un contrato de trabajo para programadores.","Un PDF con firma electrónica."],"explicacion":"Por ejemplo, liberar un pago de forma automática cuando se confirma la entrega de un pedido."},
-    {"id":"t2-a10","origen":"ampliada","pregunta":"¿Qué es un cobot?","opciones":["Un robot diseñado para trabajar de forma segura junto a las personas.","Un robot que trabaja aislado dentro de una jaula.","Un programa de chat automático.","Un coche autónomo."],"explicacion":"Cobot viene de «robot colaborativo». Detecta a las personas y limita su fuerza y velocidad para no hacer daño."},
-    {"id":"t2-a11","origen":"ampliada","pregunta":"¿Qué es la latencia en una red?","opciones":["El tiempo que tarda un dato en ir de un punto a otro.","La cantidad de datos que caben en un disco.","El número de usuarios conectados.","La potencia de la antena."],"explicacion":"Cuanto menor es la latencia, más inmediata es la respuesta. Es clave en coches conectados, cirugía remota o videojuegos."},
-    {"id":"t2-a12","origen":"ampliada","pregunta":"¿Qué es la visión artificial?","opciones":["La capacidad de un sistema para interpretar imágenes o vídeo, por ejemplo para detectar piezas defectuosas.","Unas gafas de realidad virtual.","Una pantalla de alta resolución.","Una cámara de vigilancia sin grabación."],"explicacion":"Combina cámaras e inteligencia artificial para reconocer objetos, leer matrículas o inspeccionar la calidad de forma automática."},
-    {"id":"t2-a13","origen":"ampliada","pregunta":"¿Qué es el procesamiento del lenguaje natural (PLN)?","opciones":["La rama de la inteligencia artificial que permite a las máquinas entender y generar lenguaje humano.","Un lenguaje de programación.","La traducción manual de textos.","Un tipo de sensor de sonido."],"explicacion":"Está detrás de los asistentes de voz, los traductores automáticos y los chatbots."},
-    {"id":"t2-a14","origen":"ampliada","pregunta":"¿Qué es la lógica difusa?","opciones":["Una técnica que trabaja con valores intermedios entre verdadero y falso para manejar información imprecisa.","Un error de programación.","Una forma de cifrar contraseñas.","Un tipo de pantalla borrosa."],"explicacion":"En lugar de «frío» o «caliente», admite «algo caliente». Se usa en lavadoras, climatizadores o el control de frenos."},
-    {"id":"t2-a15","origen":"ampliada","pregunta":"¿En qué año se publicó el documento que dio origen a Bitcoin, la primera gran aplicación de blockchain?","opciones":["1995.","2008.","2015.","2020."],"correcta":1,"fijo":true,"explicacion":"Lo publicó en 2008 una persona o grupo con el seudónimo Satoshi Nakamoto."},
-    {"id":"t2-a16","origen":"ampliada","pregunta":"¿Para qué se usa un gemelo digital en una fábrica?","opciones":["Para simular y probar cambios en la línea de producción sin parar la real.","Para duplicar el número de trabajadores.","Para fabricar dos productos idénticos a la vez.","Para hacer copias de seguridad del correo."],"explicacion":"Permite ensayar mejoras, prever averías y optimizar procesos en el modelo virtual antes de tocar la planta real."}
+    {
+      "id": "t2-c01",
+      "origen": "clase",
+      "resumen": "TDH que imita al cerebro",
+      "pregunta": "¿Qué tecnología digital habilitadora simula el funcionamiento de nuestro cerebro?",
+      "opciones": [
+        "Deep learning.",
+        "Machine learning.",
+        "Blockchain.",
+        "Robótica colaborativa."
+      ],
+      "explicacion": "El deep learning usa redes neuronales artificiales de muchas capas, inspiradas en las neuronas del cerebro."
+    },
+    {
+      "id": "t2-c02",
+      "origen": "clase",
+      "resumen": "Qué son las tecnologías habilitadoras",
+      "pregunta": "¿Qué representan las tecnologías digitales habilitadoras (TDH)?",
+      "opciones": [
+        "La transformación digital en la industria.",
+        "Herramientas para la industria 3.0.",
+        "Tecnologías obsoletas.",
+        "Modelos de negocio tradicionales."
+      ],
+      "explicacion": "Las TDH (inteligencia artificial, IoT, big data, nube, blockchain, robótica…) son las que hacen posible la transformación digital de la industria."
+    },
+    {
+      "id": "t2-c03",
+      "origen": "clase",
+      "resumen": "Procesar datos masivos en clústeres",
+      "pregunta": "¿Qué tecnología se usa para el procesamiento masivo de datos en clústeres de computadoras?",
+      "opciones": [
+        "Apache Hadoop.",
+        "Blockchain.",
+        "MongoDB.",
+        "TensorFlow."
+      ],
+      "explicacion": "Hadoop reparte el almacenamiento y el procesamiento de grandes volúmenes de datos entre muchos ordenadores. MongoDB es una base de datos y TensorFlow, una biblioteca de inteligencia artificial."
+    },
+    {
+      "id": "t2-c04",
+      "origen": "clase",
+      "resumen": "5G frente a 4G",
+      "pregunta": "¿Qué característica destaca del 5G en comparación con el 4G?",
+      "opciones": [
+        "Aumento de velocidad y menor latencia.",
+        "Mayor consumo de energía.",
+        "Conectividad exclusiva para smartphones.",
+        "Reducción de la velocidad de transferencia."
+      ],
+      "explicacion": "El 5G ofrece más velocidad, menos latencia y muchos más dispositivos conectados a la vez, clave para el IoT industrial."
+    },
+    {
+      "id": "t2-c05",
+      "origen": "clase",
+      "resumen": "Qué es un gemelo virtual",
+      "pregunta": "¿Qué es un gemelo virtual?",
+      "opciones": [
+        "Una réplica virtual de una entidad física existente.",
+        "Una herramienta exclusiva de la industria aeroespacial.",
+        "Un modelo que se comporta diferente a su contraparte en la vida real.",
+        "Una entidad física que aún no está implementada."
+      ],
+      "explicacion": "El gemelo virtual o digital reproduce algo real con datos de sus sensores para simular y anticipar su comportamiento."
+    },
+    {
+      "id": "t2-c06",
+      "origen": "clase",
+      "resumen": "Transacciones en cadenas de bloques",
+      "pregunta": "¿Qué concepto describe el almacenamiento de las transacciones unidas en cadenas de bloques?",
+      "opciones": [
+        "Blockchain.",
+        "Machine learning.",
+        "MongoDB.",
+        "TensorFlow."
+      ],
+      "explicacion": "Blockchain significa cadena de bloques: un registro de transacciones en bloques enlazados y distribuido entre muchos equipos."
+    },
+    {
+      "id": "t2-c07",
+      "origen": "clase",
+      "resumen": "Robots colaborativos en automoción",
+      "pregunta": "¿Cuál es una de las aplicaciones de la robótica colaborativa en la industria automovilística?",
+      "opciones": [
+        "Tareas repetitivas como atornillado, soldadura y pulido.",
+        "Programación manual de brazos automáticos.",
+        "Interacción con el entorno mediante IA.",
+        "Realización de tareas en espacios grandes."
+      ],
+      "explicacion": "Los robots colaborativos trabajan junto a las personas y se encargan de las tareas repetitivas de la línea de montaje."
+    },
+    {
+      "id": "t2-c08",
+      "origen": "clase",
+      "resumen": "Sectores de la realidad inmersiva",
+      "pregunta": "¿En qué sectores se puede utilizar la realidad inmersiva?",
+      "opciones": [
+        "En diversos sectores como educación, ocio y manufactura.",
+        "Solo en la industria automovilística.",
+        "Únicamente en la educación.",
+        "Exclusivamente en el ámbito de la robótica."
+      ],
+      "explicacion": "Se usa en formación, ocio, sanidad, diseño de producto, mantenimiento industrial y muchos otros campos."
+    },
+    {
+      "id": "t2-c09",
+      "origen": "clase",
+      "resumen": "Qué es el metaverso",
+      "pregunta": "¿Cuál de estas afirmaciones describe mejor el metaverso?",
+      "opciones": [
+        "Un mundo de realidad virtual accesible con gafas de realidad aumentada.",
+        "Un sistema de respuesta táctil.",
+        "Un tipo de robot para montar parachoques.",
+        "Una tecnología que replica imágenes mediante láser."
+      ],
+      "explicacion": "El metaverso es un mundo virtual compartido al que se accede con gafas de realidad virtual o aumentada. La respuesta táctil es la háptica y las imágenes por láser, los hologramas."
+    },
+    {
+      "id": "t2-c10",
+      "origen": "clase",
+      "resumen": "Machine learning frente a deep learning",
+      "pregunta": "¿Cuál es la principal diferencia entre machine learning y deep learning?",
+      "opciones": [
+        "El machine learning necesita datos previamente estructurados, mientras que el deep learning puede procesar grandes volúmenes de datos sin estructurar.",
+        "Machine learning y deep learning son términos intercambiables y se refieren a lo mismo.",
+        "El machine learning utiliza hologramas, mientras que el deep learning utiliza tecnología háptica.",
+        "El machine learning se emplea en la industria automovilística y el deep learning en la educación."
+      ],
+      "explicacion": "El deep learning es un tipo de machine learning que, gracias a sus redes neuronales, extrae por sí mismo las características de imágenes, audio o texto sin estructurar."
+    },
+    {
+      "id": "t2-c11",
+      "origen": "clase",
+      "resumen": "Para qué sirve la tecnología háptica",
+      "pregunta": "¿Cuál es la función principal de la tecnología háptica?",
+      "opciones": [
+        "Simular respuestas táctiles mediante dispositivos electrónicos.",
+        "Generar imágenes ópticas con luz láser.",
+        "Programar robots para evitar accidentes.",
+        "Reducir los costes en la industria."
+      ],
+      "explicacion": "La háptica transmite sensaciones de tacto: vibraciones, presión o resistencia en mandos, guantes o trajes."
+    },
+    {
+      "id": "t2-c12",
+      "origen": "clase",
+      "resumen": "La háptica en las realidades inmersivas",
+      "pregunta": "¿Qué representa la tecnología háptica en el contexto de las realidades inmersivas?",
+      "opciones": [
+        "Simula respuestas táctiles mediante dispositivos electrónicos.",
+        "Genera imágenes ópticas por láser.",
+        "Accede a mundos virtuales a través de gafas de realidad aumentada.",
+        "Replicación virtual de entidades físicas."
+      ],
+      "explicacion": "En las realidades inmersivas añade el sentido del tacto a lo que se ve y se oye, para que la experiencia sea más realista."
+    },
+    {
+      "id": "t2-c13",
+      "origen": "clase",
+      "resumen": "Función del machine learning",
+      "pregunta": "¿Cuál es la función principal del machine learning dentro de la inteligencia artificial?",
+      "opciones": [
+        "Desarrollo de métodos y algoritmos.",
+        "Análisis y lectura repetitiva de imágenes.",
+        "Almacenamiento de grandes volúmenes de datos.",
+        "Conexión de dispositivos IoT."
+      ],
+      "explicacion": "El machine learning desarrolla métodos y algoritmos que permiten a las máquinas aprender de los datos sin programar cada regla."
+    },
+    {
+      "id": "t2-c14",
+      "origen": "clase",
+      "resumen": "Lo que no promete la blockchain",
+      "pregunta": "¿Cuál de estas no es una promesa de la blockchain?",
+      "opciones": [
+        "Mutable.",
+        "Anonimato.",
+        "Descentralización.",
+        "Tolerancia a fallos."
+      ],
+      "explicacion": "Una de sus promesas es justo la inmutabilidad: lo que se registra en la cadena no se puede modificar."
+    },
+    {
+      "id": "t2-c15",
+      "origen": "clase",
+      "resumen": "Propósito de la computación en la nube",
+      "pregunta": "¿Cuál es el propósito de la computación en la nube?",
+      "opciones": [
+        "Almacenamiento descentralizado.",
+        "Reducción de la velocidad de procesamiento.",
+        "Manejo de imprecisiones en la información.",
+        "Conexión de dispositivos IoT."
+      ],
+      "explicacion": "La nube guarda y procesa los datos en servidores remotos, fuera del equipo del usuario. Manejar imprecisiones es propio de la lógica difusa y conectar dispositivos, del IoT."
+    },
+    {
+      "id": "t2-a01",
+      "origen": "ampliada",
+      "resumen": "Realidad virtual frente a aumentada",
+      "pregunta": "¿Qué diferencia hay entre realidad virtual y realidad aumentada?",
+      "opciones": [
+        "La virtual sumerge en un entorno totalmente digital; la aumentada superpone elementos digitales sobre el mundo real.",
+        "La aumentada sumerge en un entorno totalmente digital; la virtual superpone elementos sobre el mundo real.",
+        "Son exactamente lo mismo.",
+        "La aumentada solo funciona sin conexión a internet."
+      ],
+      "explicacion": "Unas gafas de realidad virtual tapan el mundo real. La aumentada lo mantiene y le añade información, como ocurre con muchos filtros del móvil."
+    },
+    {
+      "id": "t2-a02",
+      "origen": "ampliada",
+      "resumen": "Qué es la realidad mixta",
+      "pregunta": "¿Qué es la realidad mixta?",
+      "opciones": [
+        "La combinación de mundo real y virtual en la que los objetos digitales interactúan con el entorno físico.",
+        "Un entorno virtual sin ningún elemento real.",
+        "Una pantalla dividida en dos mitades.",
+        "La mezcla de audio y vídeo en una videollamada."
+      ],
+      "explicacion": "Va un paso más allá de la aumentada: un objeto virtual puede quedar oculto tras una mesa real o apoyarse en ella."
+    },
+    {
+      "id": "t2-a03",
+      "origen": "ampliada",
+      "resumen": "Qué es el IoT",
+      "pregunta": "¿Qué es el internet de las cosas (IoT)?",
+      "opciones": [
+        "La conexión a internet de objetos físicos con sensores para que envíen y reciban datos.",
+        "Una red social de objetos de segunda mano.",
+        "Un buscador de internet.",
+        "Un tipo de cable de red."
+      ],
+      "explicacion": "Desde un termostato hasta una máquina industrial: objetos que miden, se comunican y pueden controlarse a distancia."
+    },
+    {
+      "id": "t2-a04",
+      "origen": "ampliada",
+      "resumen": "Qué hace un actuador en IoT",
+      "pregunta": "En un sistema IoT, ¿qué hace un actuador?",
+      "opciones": [
+        "Ejecuta una acción física a partir de una orden, como abrir una válvula.",
+        "Mide una magnitud, como la temperatura.",
+        "Almacena los datos en la nube.",
+        "Muestra los datos en una pantalla."
+      ],
+      "explicacion": "El sensor mide y el actuador actúa: motores, relés, válvulas o luces."
+    },
+    {
+      "id": "t2-a05",
+      "origen": "ampliada",
+      "resumen": "Las «V» del big data",
+      "pregunta": "¿Qué son las «V» del big data?",
+      "opciones": [
+        "Características como volumen, velocidad, variedad, veracidad y valor.",
+        "Versiones de un programa de análisis.",
+        "Virus que afectan a las bases de datos.",
+        "Vías de conexión a internet."
+      ],
+      "explicacion": "Describen por qué esos datos necesitan tecnologías especiales: hay muchísimos, llegan rápido, son de tipos distintos y hay que comprobar su fiabilidad y sacarles valor."
+    },
+    {
+      "id": "t2-a06",
+      "origen": "ampliada",
+      "resumen": "Qué es el aprendizaje supervisado",
+      "pregunta": "¿Qué es el aprendizaje supervisado?",
+      "opciones": [
+        "Entrenar un modelo con datos etiquetados, de los que ya se conoce la respuesta correcta.",
+        "Agrupar datos sin etiquetas buscando parecidos.",
+        "Aprender sin utilizar ningún dato.",
+        "Un profesor que vigila lo que hace el ordenador."
+      ],
+      "explicacion": "Por ejemplo, miles de correos marcados como «spam» o «no spam». Agrupar datos sin etiquetas es aprendizaje no supervisado."
+    },
+    {
+      "id": "t2-a07",
+      "origen": "ampliada",
+      "resumen": "Tipo de base de datos de MongoDB",
+      "pregunta": "¿Qué tipo de base de datos es MongoDB?",
+      "opciones": [
+        "NoSQL, orientada a documentos.",
+        "Relacional, basada en tablas SQL.",
+        "Una hoja de cálculo.",
+        "Una blockchain pública."
+      ],
+      "explicacion": "Guarda la información en documentos flexibles parecidos a JSON, muy útiles cuando los datos no tienen una estructura fija."
+    },
+    {
+      "id": "t2-a08",
+      "origen": "ampliada",
+      "resumen": "Qué es TensorFlow",
+      "pregunta": "¿Qué es TensorFlow?",
+      "opciones": [
+        "Una biblioteca de código abierto de Google para crear modelos de aprendizaje automático.",
+        "Una base de datos NoSQL.",
+        "Un sistema operativo para robots.",
+        "Un estándar de red 5G."
+      ],
+      "explicacion": "Se usa para entrenar redes neuronales, por ejemplo de reconocimiento de imágenes o de voz."
+    },
+    {
+      "id": "t2-a09",
+      "origen": "ampliada",
+      "resumen": "Qué es un smart contract",
+      "pregunta": "¿Qué es un contrato inteligente (smart contract)?",
+      "opciones": [
+        "Un programa guardado en una blockchain que se ejecuta solo cuando se cumplen unas condiciones.",
+        "Un contrato firmado con un bolígrafo digital.",
+        "Un contrato de trabajo para programadores.",
+        "Un PDF con firma electrónica."
+      ],
+      "explicacion": "Por ejemplo, liberar un pago de forma automática cuando se confirma la entrega de un pedido."
+    },
+    {
+      "id": "t2-a10",
+      "origen": "ampliada",
+      "resumen": "Qué es un cobot",
+      "pregunta": "¿Qué es un cobot?",
+      "opciones": [
+        "Un robot diseñado para trabajar de forma segura junto a las personas.",
+        "Un robot que trabaja aislado dentro de una jaula.",
+        "Un programa de chat automático.",
+        "Un coche autónomo."
+      ],
+      "explicacion": "Cobot viene de «robot colaborativo». Detecta a las personas y limita su fuerza y velocidad para no hacer daño."
+    },
+    {
+      "id": "t2-a11",
+      "origen": "ampliada",
+      "resumen": "Qué es la latencia",
+      "pregunta": "¿Qué es la latencia en una red?",
+      "opciones": [
+        "El tiempo que tarda un dato en ir de un punto a otro.",
+        "La cantidad de datos que caben en un disco.",
+        "El número de usuarios conectados.",
+        "La potencia de la antena."
+      ],
+      "explicacion": "Cuanto menor es la latencia, más inmediata es la respuesta. Es clave en coches conectados, cirugía remota o videojuegos."
+    },
+    {
+      "id": "t2-a12",
+      "origen": "ampliada",
+      "resumen": "Qué es la visión artificial",
+      "pregunta": "¿Qué es la visión artificial?",
+      "opciones": [
+        "La capacidad de un sistema para interpretar imágenes o vídeo, por ejemplo para detectar piezas defectuosas.",
+        "Unas gafas de realidad virtual.",
+        "Una pantalla de alta resolución.",
+        "Una cámara de vigilancia sin grabación."
+      ],
+      "explicacion": "Combina cámaras e inteligencia artificial para reconocer objetos, leer matrículas o inspeccionar la calidad de forma automática."
+    },
+    {
+      "id": "t2-a13",
+      "origen": "ampliada",
+      "resumen": "Qué es el PLN",
+      "pregunta": "¿Qué es el procesamiento del lenguaje natural (PLN)?",
+      "opciones": [
+        "La rama de la inteligencia artificial que permite a las máquinas entender y generar lenguaje humano.",
+        "Un lenguaje de programación.",
+        "La traducción manual de textos.",
+        "Un tipo de sensor de sonido."
+      ],
+      "explicacion": "Está detrás de los asistentes de voz, los traductores automáticos y los chatbots."
+    },
+    {
+      "id": "t2-a14",
+      "origen": "ampliada",
+      "resumen": "Qué es la lógica difusa",
+      "pregunta": "¿Qué es la lógica difusa?",
+      "opciones": [
+        "Una técnica que trabaja con valores intermedios entre verdadero y falso para manejar información imprecisa.",
+        "Un error de programación.",
+        "Una forma de cifrar contraseñas.",
+        "Un tipo de pantalla borrosa."
+      ],
+      "explicacion": "En lugar de «frío» o «caliente», admite «algo caliente». Se usa en lavadoras, climatizadores o el control de frenos."
+    },
+    {
+      "id": "t2-a15",
+      "origen": "ampliada",
+      "resumen": "Año del documento de Bitcoin",
+      "pregunta": "¿En qué año se publicó el documento que dio origen a Bitcoin, la primera gran aplicación de blockchain?",
+      "opciones": [
+        "1995.",
+        "2008.",
+        "2015.",
+        "2020."
+      ],
+      "correcta": 1,
+      "fijo": true,
+      "explicacion": "Lo publicó en 2008 una persona o grupo con el seudónimo Satoshi Nakamoto."
+    },
+    {
+      "id": "t2-a16",
+      "origen": "ampliada",
+      "resumen": "Gemelo digital en una fábrica",
+      "pregunta": "¿Para qué se usa un gemelo digital en una fábrica?",
+      "opciones": [
+        "Para simular y probar cambios en la línea de producción sin parar la real.",
+        "Para duplicar el número de trabajadores.",
+        "Para fabricar dos productos idénticos a la vez.",
+        "Para hacer copias de seguridad del correo."
+      ],
+      "explicacion": "Permite ensayar mejoras, prever averías y optimizar procesos en el modelo virtual antes de tocar la planta real."
+    }
   ]
 }

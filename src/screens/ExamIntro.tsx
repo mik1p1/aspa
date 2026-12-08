@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ListChecks, RotateCcw, Timer, TriangleAlert, X } from 'lucide-react';
+import { RotateCcw, Timer, X } from 'lucide-react';
 import { asignatura } from '../lib/data';
 import { useStore, store } from '../lib/store';
 import { empezar, sesionDe } from '../lib/acciones';
@@ -29,47 +29,53 @@ export default function ExamIntro({ asigId, examId }: { asigId?: string; examId?
     empezar(a.id, 'simulacro', e.id);
   };
 
+  const entra = (i: number) => ({ initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.05 + i * 0.06, type: 'spring' as const, stiffness: 260, damping: 26 } });
+
   return (
-    <div className="exam-intro" data-mode="examen">
-      <div className="exam-glow" aria-hidden="true" />
-      <div className="exam-intro-top">
-        <a className="btn-icon" href={href(a.id)} aria-label={`Volver a ${a.nombre}`}><X size={20} aria-hidden="true" /></a>
+    <div className="intro" data-mode="examen">
+      <div className="wrap intro-top">
+        <a className="btn-circle glass" href={href(a.id)} aria-label={`Volver a ${a.nombre}`}><X size={20} aria-hidden="true" /></a>
       </div>
-      <motion.div className="exam-intro-in" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+      <div className="wrap intro-in">
         <motion.img
           className="intro-img"
           src="img/reloj.webp"
           alt=""
-          width="180"
-          height="180"
-          initial={{ scale: 0.92, rotate: -6, opacity: 0 }}
+          width="120"
+          height="120"
+          initial={{ scale: 0.9, rotate: -8, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.05 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 16 }}
         />
-        <span className="mode-pill">Modo examen</span>
-        <h1>Simulacro del {e.titulo.toLowerCase()}</h1>
-        <p className="intro-sub">{a.nombre}</p>
-
-        <ul className="rules">
-          <li><span className="rule-ico"><ListChecks size={19} aria-hidden="true" /></span><span><b>{e.preguntasSimulacro} preguntas</b> al azar de {listaTemas(nums).toLowerCase()}.</span></li>
-          <li><span className="rule-ico"><Timer size={19} aria-hidden="true" /></span>{min > 0 ? <span><b>{min} minutos.</b> Cuando llegue a cero, se entrega solo.</span> : <span><b>Sin límite de tiempo.</b> Puedes activarlo en Ajustes.</span>}</li>
-          <li><span className="rule-ico"><TriangleAlert size={19} aria-hidden="true" /></span><span>Cada fallo <b>resta medio acierto</b>. La corrección llega al entregar.</span></li>
-        </ul>
-
-        {actual ? (
-          <div className="intro-btns">
-            <button className="btn btn-exam btn-lg" onClick={() => ir('test')}>
-              <Timer size={19} aria-hidden="true" />Seguir el examen{queda != null ? ` (${reloj(queda)})` : ''}
-            </button>
-            <button className="btn btn-quiet btn-lg" onClick={deCero}>Empezar de cero</button>
-          </div>
-        ) : (
-          <div className="intro-btns">
-            <button className="btn btn-exam btn-lg" onClick={deCero}><Timer size={19} aria-hidden="true" />Empezar examen</button>
-            <a className="btn btn-quiet btn-lg" href={href(a.id)}>Ahora no</a>
-          </div>
-        )}
-      </motion.div>
+        <motion.span className="pill" {...entra(0)}>Modo examen</motion.span>
+        <motion.h1 className="lt" {...entra(1)}>Simulacro</motion.h1>
+        <motion.p className="lt-sub" {...entra(1)}>{e.titulo} de {a.nombre}, {listaTemas(nums).toLowerCase()}</motion.p>
+        <motion.ul className="facts" {...entra(2)}>
+          <li className="glass"><b className="num">{e.preguntasSimulacro}</b><span>preguntas</span></li>
+          <li className="glass"><b className="num">{min > 0 ? min : '∞'}</b><span>{min > 0 ? 'minutos' : 'sin límite'}</span></li>
+          <li className="glass"><b className="num">−0,5</b><span>por fallo</span></li>
+        </motion.ul>
+        <motion.p className="intro-note" {...entra(3)}>
+          {min > 0 ? 'Si el tiempo llega a cero, se entrega solo. ' : ''}La corrección llega al entregar.
+        </motion.p>
+      </div>
+      <div className="intro-dock">
+        <div className="wrap intro-dock-in">
+          {actual ? (
+            <>
+              <button className="btn btn-fill btn-lg btn-block" onClick={() => ir('test')}>
+                <Timer size={20} aria-hidden="true" />Seguir el examen{queda != null ? ` · ${reloj(queda)}` : ''}
+              </button>
+              <button className="btn btn-plain is-muted" onClick={deCero}>Empezar de cero</button>
+            </>
+          ) : (
+            <>
+              <button className="btn btn-fill btn-lg btn-block" onClick={deCero}><Timer size={20} aria-hidden="true" />Empezar</button>
+              <a className="btn btn-plain is-muted" href={href(a.id)}>Ahora no</a>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

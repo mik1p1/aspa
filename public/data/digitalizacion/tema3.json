@@ -1,67 +1,787 @@
 {
   "id": "t3",
   "preguntas": [
-    {"id":"t3-c01","origen":"clase","pregunta":"¿Qué significan las siglas IaaS, PaaS y SaaS en el contexto de la computación en la nube?","opciones":["Infraestructura, plataforma y software.","Intranet, procesos y servicios.","Identificación, plataforma y software.","Internet, programas y sistemas."],"explicacion":"Infraestructura como servicio, plataforma como servicio y software como servicio: los tres niveles de la nube."},
-    {"id":"t3-c02","origen":"clase","pregunta":"¿Cuál es la función principal de los servidores en los data centers?","opciones":["Gestionar la inmensa cantidad de datos diarios.","Proporcionar ancho de banda.","Mantener la refrigeración de la instalación.","Garantizar la seguridad ante los hackers."],"explicacion":"Los centros de datos están formados por miles de equipos capaces de gestionar una gran cantidad de datos cada día."},
-    {"id":"t3-c03","origen":"clase","pregunta":"¿Qué tipo de computación realiza la mist computing?","opciones":["Computación ligera.","Computación en la nube exclusivamente.","Computación sin reglas predefinidas.","Computación pesada."],"explicacion":"La mist computing procesa datos con reglas predefinidas usando los microcontroladores del propio dispositivo. Su capacidad es menor que la de la fog computing, por eso es computación ligera."},
-    {"id":"t3-c04","origen":"clase","pregunta":"¿Cuál es la principal diferencia entre fog computing y mist computing?","opciones":["La potencia de cálculo integrada en los dispositivos.","La cantidad de dispositivos involucrados.","La ubicación geográfica.","El procesamiento de datos basado en reglas definidas."],"explicacion":"La fog procesa en nodos de la red local, antes de la nube. La mist procesa dentro de los microcontroladores y microchips de los propios dispositivos."},
-    {"id":"t3-c05","origen":"clase","pregunta":"¿Cómo toma decisiones la edge computing cuando los dispositivos no pueden analizar los datos por sí mismos?","opciones":["Dispone de una plataforma analítica ubicada en la misma red local.","Utilizando conexiones 4G.","Enviando los datos a la nube.","Reduciendo el volumen de datos generados."],"explicacion":"La capa perimetral (edge) analiza los datos cerca de donde se generan, sin esperar a la nube, lo que reduce la latencia."},
-    {"id":"t3-c06","origen":"clase","pregunta":"¿Qué ventaja ofrece la nube en cuanto a las actualizaciones de sistemas?","opciones":["Gestiona todas las actualizaciones automáticamente.","Envía las actualizaciones al técnico de sistemas para que las realice.","Agrupa las actualizaciones en paquetes.","Realiza las actualizaciones manualmente."],"explicacion":"Las actualizaciones automáticas, de las que se ocupa el proveedor, son una de las ventajas de usar la nube."},
-    {"id":"t3-c07","origen":"clase","pregunta":"¿Cuál es el propósito principal de la edge computing?","opciones":["Acercar las aplicaciones empresariales al origen de los datos.","Recibir el volumen de datos generados por dispositivos IoT.","Enviar los datos directamente a la nube.","Aumentar la latencia en la transmisión de datos."],"explicacion":"Es una capa intermedia entre la nube y los dispositivos que acerca las aplicaciones al lugar donde se generan los datos."},
-    {"id":"t3-c08","origen":"clase","pregunta":"¿Por qué la localización de los data centers suele ser secreta?","opciones":["Por razones de seguridad.","Para ocultar información confidencial.","Por requerimientos legales.","Para evitar problemas de refrigeración."],"explicacion":"Su ubicación se mantiene en secreto para protegerlos de ataques físicos y accesos no autorizados."},
-    {"id":"t3-c09","origen":"clase","pregunta":"¿Qué ofrece la infraestructura como servicio (IaaS)?","opciones":["Recursos físicos y virtuales para soportar aplicaciones.","Plataformas de desarrollo y ejecución.","Aplicaciones listas para consumir, como el correo electrónico.","Acceso compartido a aplicaciones en red."],"explicacion":"IaaS proporciona servidores, almacenamiento y redes. Las plataformas de desarrollo son PaaS y las aplicaciones listas para usar, SaaS."},
-    {"id":"t3-c10","origen":"clase","pregunta":"¿Qué es la edge computing?","opciones":["Una capa intermedia entre la nube y los dispositivos.","Una infraestructura para el internet de las cosas.","Un servidor remoto para la nube.","Un sistema de almacenamiento en la nube."],"explicacion":"También se llama computación perimetral: se sitúa entre los dispositivos que generan los datos y la nube."},
-
-    {"id":"t3-s01","origen":"temario","pregunta":"¿Qué es la nube o cloud?","opciones":["Un servicio que ofrece almacenamiento masivo, aplicaciones y mantenimiento de equipos fuera de la empresa o ubicación del usuario.","Un disco duro externo conectado al ordenador.","Una red local sin acceso a internet.","Un programa que se instala en cada equipo de la empresa."],"explicacion":"Permite acceder a la información desde cualquier lugar o dispositivo con conexión a internet."},
-    {"id":"t3-s02","origen":"temario","pregunta":"¿Quién gestó en 1960 la idea de que la informática podía venderse como un servicio público?","opciones":["John McCarthy.","Bill Gates.","Steve Jobs.","Tim Berners-Lee."],"explicacion":"John McCarthy, profesor de Stanford, fundó el primer laboratorio de inteligencia artificial y creó el lenguaje LISP."},
-    {"id":"t3-s03","origen":"temario","pregunta":"¿Qué empresa ofreció en 1999 una aplicación a través de internet, iniciando el crecimiento de la computación en la nube?","opciones":["Salesforce.","Amazon.","Google.","Microsoft."],"explicacion":"Salesforce puso en práctica la idea en 1999. Amazon lanzó AWS en 2002 y Google y Microsoft se sumaron hacia 2009."},
-    {"id":"t3-s04","origen":"temario","pregunta":"¿Qué puso en marcha Amazon en 2002 para ofrecer almacenamiento y computación por internet?","opciones":["Amazon Web Services (AWS).","Amazon Prime.","Kindle.","Alexa."],"explicacion":"AWS es hoy uno de los mayores proveedores de nube pública del mundo."},
-    {"id":"t3-s05","origen":"temario","pregunta":"En el cloud computing, ¿cómo pagan las empresas los recursos?","opciones":["Solo pagan por los que utilizan.","Pagan una cantidad fija aunque no los usen.","Compran todos los servidores por adelantado.","Son siempre gratuitos."],"explicacion":"Las empresas no necesitan gestionar sus propios recursos: los reciben al momento por internet y pagan según el uso."},
-    {"id":"t3-s06","origen":"temario","pregunta":"¿Con qué acción se asocia cada nivel de la nube?","opciones":["SaaS: consumir. PaaS: crear. IaaS: migrar.","SaaS: crear. PaaS: migrar. IaaS: consumir.","SaaS: migrar. PaaS: consumir. IaaS: crear.","Los tres niveles sirven solo para consumir."],"explicacion":"Con SaaS consumes aplicaciones, con PaaS creas las tuyas y con IaaS migras tu infraestructura a la nube."},
-    {"id":"t3-s07","origen":"temario","pregunta":"¿Cuál de estos es un ejemplo de SaaS?","opciones":["El correo electrónico.","El caching.","El networking.","El desarrollo de aplicaciones."],"explicacion":"SaaS es software listo para usar: correo, CRM, ERP o herramientas de colaboración. El desarrollo es PaaS; caching y networking, IaaS."},
-    {"id":"t3-s08","origen":"temario","pregunta":"¿A quién se dirige principalmente el nivel PaaS?","opciones":["A los desarrolladores.","A los usuarios finales.","A los administradores de redes.","A los proveedores de energía."],"explicacion":"PaaS ofrece la plataforma para programar aplicaciones. IaaS se dirige a administradores y SaaS al usuario final."},
-    {"id":"t3-s09","origen":"temario","pregunta":"¿Qué nivel de la nube está pensado para el usuario final y requiere menos habilidades técnicas?","opciones":["SaaS.","PaaS.","IaaS.","Edge."],"explicacion":"SaaS consiste en usar aplicaciones empresariales ya hechas, sin preocuparse de la plataforma ni de la infraestructura."},
-    {"id":"t3-s10","origen":"temario","pregunta":"En la nube pública, los recursos informáticos…","opciones":["Se comparten entre varios inquilinos de la red y los administra el proveedor.","Están dedicados a una sola organización.","Se instalan siempre en la empresa cliente.","No requieren conexión a internet."],"explicacion":"El proveedor desarrolla, administra y mantiene los recursos, que comparten varios clientes."},
-    {"id":"t3-s11","origen":"temario","pregunta":"¿Cuál es una desventaja de la nube pública?","opciones":["El aumento exponencial de costes para un uso a gran escala.","Requiere una gran inversión inicial en infraestructura.","No es escalable.","El cliente debe mantener los servidores."],"explicacion":"Sus desventajas son el coste a gran escala, la falta de seguridad y el control técnico mínimo. No requerir inversión y escalar con facilidad son ventajas."},
-    {"id":"t3-s12","origen":"temario","pregunta":"¿Para qué es especialmente adecuada la nube privada?","opciones":["Para industrias altamente reguladas e información delicada.","Para entornos baratos de prueba de software.","Para usuarios que solo necesitan correo electrónico.","Para compartir recursos con otras empresas."],"explicacion":"Al estar dedicada a una sola organización ofrece entornos seguros y una seguridad personalizada."},
-    {"id":"t3-s13","origen":"temario","pregunta":"¿Cuál es una desventaja de la nube privada?","opciones":["Es una solución costosa.","Ofrece poca seguridad.","Se comparte con otros clientes.","No permite personalizar la seguridad."],"explicacion":"También tiene acceso limitado para usuarios móviles y puede no escalar bien ante demandas no previstas."},
-    {"id":"t3-s14","origen":"temario","pregunta":"¿Qué es la nube híbrida?","opciones":["La que combina nube pública y nube privada.","La que solo usa centros de datos submarinos.","Una nube privada sin conexión a internet.","Una nube compartida por dos empresas."],"explicacion":"Permite optimizar la inversión y repartir las cargas según seguridad, rendimiento y coste, a cambio de más complejidad."},
-    {"id":"t3-s15","origen":"temario","pregunta":"¿Qué significa SLA?","opciones":["Service Level Agreement, el acuerdo de nivel de servicio con el proveedor.","Secure Login Access.","Server Local Area.","System Load Average."],"explicacion":"El SLA fija la calidad que el proveedor se compromete a dar: disponibilidad, tiempos de respuesta, soporte…"},
-    {"id":"t3-s16","origen":"temario","pregunta":"¿Cuál es una ventaja de los centros de datos submarinos?","opciones":["La disipación del calor y el ahorro en refrigeración.","Un mantenimiento del software más sencillo.","Una conectividad más barata.","Que no necesitan energía."],"explicacion":"Sus desafíos son justo un mantenimiento más complicado y un alto coste de conectividad. Microsoft probó uno en el fondo del mar."},
-    {"id":"t3-s17","origen":"temario","pregunta":"¿Qué hace posible trabajar en la nube?","opciones":["El trabajo remoto o fuera del horario tradicional, con empleados en cualquier parte del mundo.","Que solo se pueda trabajar desde la oficina.","Que cada empleado necesite su propio servidor.","Que desaparezca la necesidad de internet."],"explicacion":"Es el nuevo paradigma laboral que está modificando los procesos y estándares conocidos."},
-    {"id":"t3-s18","origen":"temario","pregunta":"¿En qué consiste la fog computing?","opciones":["En procesar los datos en nodos previos a la nube, dentro de la misma red donde se originan.","En procesar todos los datos directamente en la nube.","En procesar dentro del microchip de cada sensor.","En guardar los datos en discos externos."],"explicacion":"Los nodos fog analizan los datos cerca de su origen, lo que reduce la latencia. Procesar dentro del microchip es mist computing."},
-    {"id":"t3-s19","origen":"temario","pregunta":"¿Cuál es un caso de aplicación de la fog computing?","opciones":["El control del tráfico en las smart cities con sensores en tiempo real.","Un sensor de temperatura doméstico.","Un centro de datos submarino.","Un programa de contabilidad."],"explicacion":"Otros casos de fog: e-salud con wearables y videovigilancia. El sensor de temperatura doméstico es mist."},
-    {"id":"t3-s20","origen":"temario","pregunta":"¿Cuál es un ejemplo de mist computing?","opciones":["Un sensor de temperatura en casa.","El control del tráfico de una ciudad.","Un centro de datos submarino.","Un CRM en la nube."],"explicacion":"Las cámaras inteligentes son otro ejemplo: el procesamiento ocurre en el propio dispositivo."},
-    {"id":"t3-s21","origen":"temario","pregunta":"¿Pueden convivir la edge, la fog y la mist computing?","opciones":["Sí, pueden funcionar de forma simultánea.","No, son incompatibles entre sí.","Solo la edge y la fog.","Solo si no se usa la nube."],"explicacion":"Cada una procesa a una distancia distinta del dispositivo y se complementan."},
-    {"id":"t3-s22","origen":"temario","pregunta":"¿Qué ejemplo de edge computing corresponde al sector sanitario?","opciones":["La monitorización de pacientes en remoto.","La detección de colisiones en tiempo real.","La colocación de productos en los puntos de venta.","La optimización de redes eléctricas."],"explicacion":"Las colisiones son de la industria automovilística, la colocación de productos del comercio y las redes eléctricas del sector energético."},
-    {"id":"t3-s23","origen":"temario","pregunta":"¿Cuál de estas es una ventaja del uso de la nube?","opciones":["La tarificación por uso.","La dependencia de la conexión a internet.","El poco control sobre la infraestructura.","El riesgo de hackeo si la gestión es deficiente."],"explicacion":"Otras ventajas: ahorro de costes, almacenamiento ilimitado, equipos de última gama, seguridad en red, soporte 24/7 y actualizaciones automáticas."},
-    {"id":"t3-s24","origen":"temario","pregunta":"¿Cuál de estas es una desventaja del uso de la nube?","opciones":["La dependencia de la conexión a internet.","Las actualizaciones automáticas.","El soporte al cliente 24/7.","El almacenamiento ilimitado."],"explicacion":"Si se va internet o la luz, no se puede acceder. Las otras desventajas son los riesgos de seguridad y el poco control sobre la infraestructura."},
-    {"id":"t3-s25","origen":"temario","pregunta":"¿Qué han conseguido las empresas que han migrado sus datos a la nube?","opciones":["Reducir gastos, sobre todo al incorporar el teletrabajo.","Aumentar el gasto en servidores propios.","Que sus trabajadores pierdan competencias digitales.","Reducir su competitividad."],"explicacion":"También han logrado que sus trabajadores ganen competencias digitales y mejorar su competitividad."},
-    {"id":"t3-s26","origen":"temario","pregunta":"¿Cuál de estos es un aporte de la nube a las organizaciones?","opciones":["Eliminar gastos de capital.","Aumentar el coste energético.","Aumentar el coste de personal.","Obligar a pagar por recursos que no se usan."],"explicacion":"La nube aporta más ingresos y márgenes, agilidad, pago por uso, menor coste energético y de personal, y elimina gastos de capital."},
-    {"id":"t3-s27","origen":"temario","pregunta":"¿Cuáles son los objetivos principales de la nube verde?","opciones":["Maximizar la eficiencia energética, promover el reciclaje y minimizar el uso de materiales peligrosos.","Aumentar el número de centros de datos.","Pintar de verde los servidores.","Usar solo energía nuclear."],"explicacion":"La nube verde es un conjunto de prácticas que reducen el consumo de energía y las emisiones de carbono."},
-    {"id":"t3-s28","origen":"temario","pregunta":"¿Para qué año se fija la meta de cero emisiones a la que puede contribuir la nube?","opciones":["2025.","2030.","2050.","2100."],"correcta":2,"fijo":true,"explicacion":"La nube puede acelerar la descarbonización y tener un papel clave para alcanzar cero emisiones en 2050."},
-    {"id":"t3-s29","origen":"temario","pregunta":"¿Por qué usar IaaS supone un compromiso medioambiental?","opciones":["Porque al delegar la gestión de la infraestructura el consumo energético se reduce mucho.","Porque obliga a comprar más servidores.","Porque elimina la necesidad de electricidad.","Porque los servidores se fabrican con materiales reciclados."],"explicacion":"El proveedor aprovecha mejor sus equipos y su energía que si cada empresa mantiene los suyos."},
-    {"id":"t3-s30","origen":"temario","pregunta":"¿Qué técnicas usa la computación en la nube ecológica?","opciones":["Energías renovables, baterías para almacenar la energía e IA para supervisar el consumo.","Generadores de gasóleo permanentes.","Apagar los servidores durante el día.","Aumentar la refrigeración al máximo."],"explicacion":"También recicla la basura electrónica para reducir el impacto de los metales peligrosos."},
-    {"id":"t3-s31","origen":"temario","pregunta":"¿Qué es un ciberataque en la nube?","opciones":["Cualquier acción que vulnera las plataformas que ofrecen almacenamiento, informática o alojamiento en la nube.","Una actualización automática del proveedor.","Un corte de luz en el centro de datos.","Una copia de seguridad programada."],"explicacion":"Las vulnerabilidades se agravan por fallos de los proveedores de servicios en la nube y de los usuarios finales."},
-    {"id":"t3-s32","origen":"temario","pregunta":"¿Qué es la CSP o política de seguridad del contenido?","opciones":["Una capa de seguridad suplementaria que ayuda a prevenir o reducir algunos tipos de ataques.","Un tipo de nube pública.","Un contrato de nivel de servicio.","Un centro de datos secreto."],"explicacion":"Una mala configuración de la CSP es una de las causas de los incidentes de seguridad en la nube."},
-    {"id":"t3-s33","origen":"temario","pregunta":"¿Dónde se encuentra físicamente la nube?","opciones":["En centros de datos formados por miles de equipos.","En satélites en órbita.","En el ordenador de cada usuario.","En la memoria del móvil."],"explicacion":"Los data centers están llenos de armarios rack con servidores, y su ubicación suele ser secreta."},
-    {"id":"t3-s34","origen":"temario","pregunta":"¿En cuántas capas se distribuye la infraestructura de edge computing?","opciones":["Tres: dispositivos con sensores, perímetro y nube o centro de datos.","Una sola: la nube.","Dos: usuario y proveedor.","Cinco capas de seguridad."],"explicacion":"Abajo los sensores recogen datos, el perímetro los procesa cerca y, al final, se almacenan en la nube o el centro de datos."},
-
-    {"id":"t3-a01","origen":"ampliada","pregunta":"¿Qué es una nube comunitaria?","opciones":["Una nube compartida por varias organizaciones con necesidades comunes, como los hospitales de una región.","Una nube gratuita para cualquier persona.","Una red social de una comunidad de vecinos.","Una nube que solo funciona sin internet."],"explicacion":"Es un cuarto modelo de despliegue, entre la privada y la pública: la comparten organizaciones con requisitos parecidos."},
-    {"id":"t3-a02","origen":"ampliada","pregunta":"¿Qué es la elasticidad en la nube?","opciones":["Aumentar o reducir recursos automáticamente según la demanda.","La capacidad de los cables de estirarse.","Cambiar de proveedor cada mes.","Mantener siempre los mismos recursos."],"explicacion":"Una tienda online puede multiplicar sus servidores en el Black Friday y reducirlos después, pagando solo lo que usa."},
-    {"id":"t3-a03","origen":"ampliada","pregunta":"¿Cuál de estos servicios es un ejemplo de IaaS?","opciones":["Amazon EC2, que alquila máquinas virtuales.","Gmail.","Google Docs.","Netflix."],"explicacion":"Con IaaS alquilas la infraestructura (servidores, discos, redes) y tú gestionas lo que instalas encima."},
-    {"id":"t3-a04","origen":"ampliada","pregunta":"¿Cuál de estos servicios es un ejemplo de SaaS?","opciones":["Microsoft 365.","Amazon EC2.","Un servidor físico propio.","Un router doméstico."],"explicacion":"Usas la aplicación desde el navegador o la app y el proveedor se encarga de todo lo demás."},
-    {"id":"t3-a05","origen":"ampliada","pregunta":"¿Qué es la computación serverless o FaaS?","opciones":["Un modelo en el que se suben funciones y el proveedor las ejecuta solo cuando hacen falta, sin gestionar servidores.","Una nube sin ningún servidor físico.","Trabajar sin conexión a internet.","Un ordenador sin disco duro."],"explicacion":"Los servidores siguen existiendo, pero el cliente no los ve ni los gestiona y paga por cada ejecución."},
-    {"id":"t3-a06","origen":"ampliada","pregunta":"¿Qué es la virtualización?","opciones":["Crear varias máquinas virtuales sobre un mismo equipo físico mediante un hipervisor.","Ver la nube con gafas de realidad virtual.","Convertir documentos de papel en PDF.","Conectar varios monitores a un ordenador."],"explicacion":"Es la tecnología que permite a los proveedores repartir un servidor entre muchos clientes."},
-    {"id":"t3-a07","origen":"ampliada","pregunta":"¿Qué establece el modelo de responsabilidad compartida en la nube?","opciones":["El proveedor protege la infraestructura y el cliente es responsable de sus datos, accesos y configuración.","El proveedor es responsable de absolutamente todo.","El cliente es responsable de todo, incluido el centro de datos.","Nadie es responsable de la seguridad."],"explicacion":"Muchos incidentes ocurren por malas configuraciones del cliente, no por fallos del proveedor."},
-    {"id":"t3-a08","origen":"ampliada","pregunta":"¿Qué es un ataque DDoS?","opciones":["Saturar un servicio con muchísimas peticiones desde muchos equipos para dejarlo inaccesible.","Robar una contraseña mirando por encima del hombro.","Enviar un correo falso para engañar al usuario.","Cifrar los datos y pedir un rescate."],"explicacion":"Denegación de servicio distribuida. El correo falso es phishing y el cifrado con rescate, ransomware."},
-    {"id":"t3-a09","origen":"ampliada","pregunta":"¿Qué es el ransomware?","opciones":["Un programa malicioso que cifra los datos y pide un rescate para recuperarlos.","Un antivirus gratuito.","Una copia de seguridad automática.","Un tipo de nube híbrida."],"explicacion":"La mejor defensa son las copias de seguridad aisladas y mantener los sistemas actualizados."},
-    {"id":"t3-a10","origen":"ampliada","pregunta":"¿Qué es la autenticación multifactor (MFA)?","opciones":["Verificar la identidad con dos o más pruebas distintas, como la contraseña y un código en el móvil.","Usar la misma contraseña en varios servicios.","Cambiar la contraseña cada día.","Entrar sin contraseña desde cualquier lugar."],"explicacion":"Aunque roben la contraseña, sin el segundo factor no pueden entrar en la cuenta."},
-    {"id":"t3-a11","origen":"ampliada","pregunta":"¿Qué diferencia hay entre CAPEX y OPEX?","opciones":["CAPEX es inversión en activos, como comprar servidores; OPEX es gasto operativo recurrente, como pagar la nube por uso.","Son dos proveedores de nube.","CAPEX es el gasto en personal y OPEX en publicidad.","Son dos tipos de cifrado."],"explicacion":"Por eso se dice que la nube «elimina gastos de capital»: convierte la inversión inicial en un gasto mensual según el uso."},
-    {"id":"t3-a12","origen":"ampliada","pregunta":"¿Qué es el escalado horizontal?","opciones":["Añadir más servidores para repartir la carga.","Dar más potencia (CPU, memoria) a un mismo servidor.","Colocar los servidores en horizontal.","Reducir el número de usuarios."],"explicacion":"Dar más potencia a un mismo servidor es el escalado vertical."},
-    {"id":"t3-a13","origen":"ampliada","pregunta":"¿Qué es una estrategia multicloud?","opciones":["Usar servicios de varios proveedores de nube a la vez.","Tener muchas carpetas en la misma nube.","Usar solo nubes privadas.","Duplicar todos los archivos en el móvil."],"explicacion":"Reduce la dependencia de un único proveedor y permite elegir el mejor servicio de cada uno."},
-    {"id":"t3-a14","origen":"ampliada","pregunta":"¿Qué norma europea regula la protección de los datos personales, también cuando se guardan en la nube?","opciones":["El RGPD.","La ISO 9001.","El estándar IEEE 802.11.","HTML5."],"explicacion":"El Reglamento General de Protección de Datos obliga a proteger los datos personales y a saber dónde y cómo se tratan."},
-    {"id":"t3-a15","origen":"ampliada","pregunta":"¿Cómo se llama la plataforma de nube pública de Microsoft?","opciones":["Azure.","AWS.","Google Cloud.","iCloud."],"explicacion":"AWS es de Amazon, Google Cloud de Google e iCloud es el servicio de Apple para usuarios."},
-    {"id":"t3-a16","origen":"ampliada","pregunta":"¿En qué consiste la regla de copias de seguridad 3-2-1?","opciones":["Tener 3 copias de los datos, en 2 soportes distintos y 1 fuera de la empresa, por ejemplo en la nube.","Hacer 3 copias al día durante 2 días cada semana.","Guardar 3 archivos, borrar 2 y conservar 1.","Usar 3 contraseñas, 2 correos y 1 móvil."],"explicacion":"Así un incendio, un robo o un ransomware no acaban con todos los datos a la vez."}
+    {
+      "id": "t3-c01",
+      "origen": "clase",
+      "resumen": "Significado de IaaS, PaaS y SaaS",
+      "pregunta": "¿Qué significan las siglas IaaS, PaaS y SaaS en el contexto de la computación en la nube?",
+      "opciones": [
+        "Infraestructura, plataforma y software.",
+        "Intranet, procesos y servicios.",
+        "Identificación, plataforma y software.",
+        "Internet, programas y sistemas."
+      ],
+      "explicacion": "Infraestructura como servicio, plataforma como servicio y software como servicio: los tres niveles de la nube."
+    },
+    {
+      "id": "t3-c02",
+      "origen": "clase",
+      "resumen": "Función de los servidores del data center",
+      "pregunta": "¿Cuál es la función principal de los servidores en los data centers?",
+      "opciones": [
+        "Gestionar la inmensa cantidad de datos diarios.",
+        "Proporcionar ancho de banda.",
+        "Mantener la refrigeración de la instalación.",
+        "Garantizar la seguridad ante los hackers."
+      ],
+      "explicacion": "Los centros de datos están formados por miles de equipos capaces de gestionar una gran cantidad de datos cada día."
+    },
+    {
+      "id": "t3-c03",
+      "origen": "clase",
+      "resumen": "Qué computación hace la mist",
+      "pregunta": "¿Qué tipo de computación realiza la mist computing?",
+      "opciones": [
+        "Computación ligera.",
+        "Computación en la nube exclusivamente.",
+        "Computación sin reglas predefinidas.",
+        "Computación pesada."
+      ],
+      "explicacion": "La mist computing procesa datos con reglas predefinidas usando los microcontroladores del propio dispositivo. Su capacidad es menor que la de la fog computing, por eso es computación ligera."
+    },
+    {
+      "id": "t3-c04",
+      "origen": "clase",
+      "resumen": "Fog frente a mist computing",
+      "pregunta": "¿Cuál es la principal diferencia entre fog computing y mist computing?",
+      "opciones": [
+        "La potencia de cálculo integrada en los dispositivos.",
+        "La cantidad de dispositivos involucrados.",
+        "La ubicación geográfica.",
+        "El procesamiento de datos basado en reglas definidas."
+      ],
+      "explicacion": "La fog procesa en nodos de la red local, antes de la nube. La mist procesa dentro de los microcontroladores y microchips de los propios dispositivos."
+    },
+    {
+      "id": "t3-c05",
+      "origen": "clase",
+      "resumen": "Edge: quién decide si el dispositivo no puede",
+      "pregunta": "¿Cómo toma decisiones la edge computing cuando los dispositivos no pueden analizar los datos por sí mismos?",
+      "opciones": [
+        "Dispone de una plataforma analítica ubicada en la misma red local.",
+        "Utilizando conexiones 4G.",
+        "Enviando los datos a la nube.",
+        "Reduciendo el volumen de datos generados."
+      ],
+      "explicacion": "La capa perimetral (edge) analiza los datos cerca de donde se generan, sin esperar a la nube, lo que reduce la latencia."
+    },
+    {
+      "id": "t3-c06",
+      "origen": "clase",
+      "resumen": "La nube y las actualizaciones",
+      "pregunta": "¿Qué ventaja ofrece la nube en cuanto a las actualizaciones de sistemas?",
+      "opciones": [
+        "Gestiona todas las actualizaciones automáticamente.",
+        "Envía las actualizaciones al técnico de sistemas para que las realice.",
+        "Agrupa las actualizaciones en paquetes.",
+        "Realiza las actualizaciones manualmente."
+      ],
+      "explicacion": "Las actualizaciones automáticas, de las que se ocupa el proveedor, son una de las ventajas de usar la nube."
+    },
+    {
+      "id": "t3-c07",
+      "origen": "clase",
+      "resumen": "Propósito de la edge computing",
+      "pregunta": "¿Cuál es el propósito principal de la edge computing?",
+      "opciones": [
+        "Acercar las aplicaciones empresariales al origen de los datos.",
+        "Recibir el volumen de datos generados por dispositivos IoT.",
+        "Enviar los datos directamente a la nube.",
+        "Aumentar la latencia en la transmisión de datos."
+      ],
+      "explicacion": "Es una capa intermedia entre la nube y los dispositivos que acerca las aplicaciones al lugar donde se generan los datos."
+    },
+    {
+      "id": "t3-c08",
+      "origen": "clase",
+      "resumen": "Por qué se oculta dónde están los data centers",
+      "pregunta": "¿Por qué la localización de los data centers suele ser secreta?",
+      "opciones": [
+        "Por razones de seguridad.",
+        "Para ocultar información confidencial.",
+        "Por requerimientos legales.",
+        "Para evitar problemas de refrigeración."
+      ],
+      "explicacion": "Su ubicación se mantiene en secreto para protegerlos de ataques físicos y accesos no autorizados."
+    },
+    {
+      "id": "t3-c09",
+      "origen": "clase",
+      "resumen": "Qué ofrece IaaS",
+      "pregunta": "¿Qué ofrece la infraestructura como servicio (IaaS)?",
+      "opciones": [
+        "Recursos físicos y virtuales para soportar aplicaciones.",
+        "Plataformas de desarrollo y ejecución.",
+        "Aplicaciones listas para consumir, como el correo electrónico.",
+        "Acceso compartido a aplicaciones en red."
+      ],
+      "explicacion": "IaaS proporciona servidores, almacenamiento y redes. Las plataformas de desarrollo son PaaS y las aplicaciones listas para usar, SaaS."
+    },
+    {
+      "id": "t3-c10",
+      "origen": "clase",
+      "resumen": "Qué es la edge computing",
+      "pregunta": "¿Qué es la edge computing?",
+      "opciones": [
+        "Una capa intermedia entre la nube y los dispositivos.",
+        "Una infraestructura para el internet de las cosas.",
+        "Un servidor remoto para la nube.",
+        "Un sistema de almacenamiento en la nube."
+      ],
+      "explicacion": "También se llama computación perimetral: se sitúa entre los dispositivos que generan los datos y la nube."
+    },
+    {
+      "id": "t3-s01",
+      "origen": "temario",
+      "resumen": "Qué es la nube",
+      "pregunta": "¿Qué es la nube o cloud?",
+      "opciones": [
+        "Un servicio que ofrece almacenamiento masivo, aplicaciones y mantenimiento de equipos fuera de la empresa o ubicación del usuario.",
+        "Un disco duro externo conectado al ordenador.",
+        "Una red local sin acceso a internet.",
+        "Un programa que se instala en cada equipo de la empresa."
+      ],
+      "explicacion": "Permite acceder a la información desde cualquier lugar o dispositivo con conexión a internet."
+    },
+    {
+      "id": "t3-s02",
+      "origen": "temario",
+      "resumen": "Quién ideó la informática como servicio (1960)",
+      "pregunta": "¿Quién gestó en 1960 la idea de que la informática podía venderse como un servicio público?",
+      "opciones": [
+        "John McCarthy.",
+        "Bill Gates.",
+        "Steve Jobs.",
+        "Tim Berners-Lee."
+      ],
+      "explicacion": "John McCarthy, profesor de Stanford, fundó el primer laboratorio de inteligencia artificial y creó el lenguaje LISP."
+    },
+    {
+      "id": "t3-s03",
+      "origen": "temario",
+      "resumen": "Empresa pionera de apps por internet (1999)",
+      "pregunta": "¿Qué empresa ofreció en 1999 una aplicación a través de internet, iniciando el crecimiento de la computación en la nube?",
+      "opciones": [
+        "Salesforce.",
+        "Amazon.",
+        "Google.",
+        "Microsoft."
+      ],
+      "explicacion": "Salesforce puso en práctica la idea en 1999. Amazon lanzó AWS en 2002 y Google y Microsoft se sumaron hacia 2009."
+    },
+    {
+      "id": "t3-s04",
+      "origen": "temario",
+      "resumen": "Lo que lanzó Amazon en 2002",
+      "pregunta": "¿Qué puso en marcha Amazon en 2002 para ofrecer almacenamiento y computación por internet?",
+      "opciones": [
+        "Amazon Web Services (AWS).",
+        "Amazon Prime.",
+        "Kindle.",
+        "Alexa."
+      ],
+      "explicacion": "AWS es hoy uno de los mayores proveedores de nube pública del mundo."
+    },
+    {
+      "id": "t3-s05",
+      "origen": "temario",
+      "resumen": "Cómo se pagan los recursos en la nube",
+      "pregunta": "En el cloud computing, ¿cómo pagan las empresas los recursos?",
+      "opciones": [
+        "Solo pagan por los que utilizan.",
+        "Pagan una cantidad fija aunque no los usen.",
+        "Compran todos los servidores por adelantado.",
+        "Son siempre gratuitos."
+      ],
+      "explicacion": "Las empresas no necesitan gestionar sus propios recursos: los reciben al momento por internet y pagan según el uso."
+    },
+    {
+      "id": "t3-s06",
+      "origen": "temario",
+      "resumen": "Acción de cada nivel de la nube",
+      "pregunta": "¿Con qué acción se asocia cada nivel de la nube?",
+      "opciones": [
+        "SaaS: consumir. PaaS: crear. IaaS: migrar.",
+        "SaaS: crear. PaaS: migrar. IaaS: consumir.",
+        "SaaS: migrar. PaaS: consumir. IaaS: crear.",
+        "Los tres niveles sirven solo para consumir."
+      ],
+      "explicacion": "Con SaaS consumes aplicaciones, con PaaS creas las tuyas y con IaaS migras tu infraestructura a la nube."
+    },
+    {
+      "id": "t3-s07",
+      "origen": "temario",
+      "resumen": "Ejemplo de SaaS",
+      "pregunta": "¿Cuál de estos es un ejemplo de SaaS?",
+      "opciones": [
+        "El correo electrónico.",
+        "El caching.",
+        "El networking.",
+        "El desarrollo de aplicaciones."
+      ],
+      "explicacion": "SaaS es software listo para usar: correo, CRM, ERP o herramientas de colaboración. El desarrollo es PaaS; caching y networking, IaaS."
+    },
+    {
+      "id": "t3-s08",
+      "origen": "temario",
+      "resumen": "A quién se dirige PaaS",
+      "pregunta": "¿A quién se dirige principalmente el nivel PaaS?",
+      "opciones": [
+        "A los desarrolladores.",
+        "A los usuarios finales.",
+        "A los administradores de redes.",
+        "A los proveedores de energía."
+      ],
+      "explicacion": "PaaS ofrece la plataforma para programar aplicaciones. IaaS se dirige a administradores y SaaS al usuario final."
+    },
+    {
+      "id": "t3-s09",
+      "origen": "temario",
+      "resumen": "Nivel de la nube para el usuario final",
+      "pregunta": "¿Qué nivel de la nube está pensado para el usuario final y requiere menos habilidades técnicas?",
+      "opciones": [
+        "SaaS.",
+        "PaaS.",
+        "IaaS.",
+        "Edge."
+      ],
+      "explicacion": "SaaS consiste en usar aplicaciones empresariales ya hechas, sin preocuparse de la plataforma ni de la infraestructura."
+    },
+    {
+      "id": "t3-s10",
+      "origen": "temario",
+      "resumen": "Recursos de la nube pública",
+      "pregunta": "En la nube pública, los recursos informáticos…",
+      "opciones": [
+        "Se comparten entre varios inquilinos de la red y los administra el proveedor.",
+        "Están dedicados a una sola organización.",
+        "Se instalan siempre en la empresa cliente.",
+        "No requieren conexión a internet."
+      ],
+      "explicacion": "El proveedor desarrolla, administra y mantiene los recursos, que comparten varios clientes."
+    },
+    {
+      "id": "t3-s11",
+      "origen": "temario",
+      "resumen": "Desventaja de la nube pública",
+      "pregunta": "¿Cuál es una desventaja de la nube pública?",
+      "opciones": [
+        "El aumento exponencial de costes para un uso a gran escala.",
+        "Requiere una gran inversión inicial en infraestructura.",
+        "No es escalable.",
+        "El cliente debe mantener los servidores."
+      ],
+      "explicacion": "Sus desventajas son el coste a gran escala, la falta de seguridad y el control técnico mínimo. No requerir inversión y escalar con facilidad son ventajas."
+    },
+    {
+      "id": "t3-s12",
+      "origen": "temario",
+      "resumen": "Para qué sirve la nube privada",
+      "pregunta": "¿Para qué es especialmente adecuada la nube privada?",
+      "opciones": [
+        "Para industrias altamente reguladas e información delicada.",
+        "Para entornos baratos de prueba de software.",
+        "Para usuarios que solo necesitan correo electrónico.",
+        "Para compartir recursos con otras empresas."
+      ],
+      "explicacion": "Al estar dedicada a una sola organización ofrece entornos seguros y una seguridad personalizada."
+    },
+    {
+      "id": "t3-s13",
+      "origen": "temario",
+      "resumen": "Desventaja de la nube privada",
+      "pregunta": "¿Cuál es una desventaja de la nube privada?",
+      "opciones": [
+        "Es una solución costosa.",
+        "Ofrece poca seguridad.",
+        "Se comparte con otros clientes.",
+        "No permite personalizar la seguridad."
+      ],
+      "explicacion": "También tiene acceso limitado para usuarios móviles y puede no escalar bien ante demandas no previstas."
+    },
+    {
+      "id": "t3-s14",
+      "origen": "temario",
+      "resumen": "Qué es la nube híbrida",
+      "pregunta": "¿Qué es la nube híbrida?",
+      "opciones": [
+        "La que combina nube pública y nube privada.",
+        "La que solo usa centros de datos submarinos.",
+        "Una nube privada sin conexión a internet.",
+        "Una nube compartida por dos empresas."
+      ],
+      "explicacion": "Permite optimizar la inversión y repartir las cargas según seguridad, rendimiento y coste, a cambio de más complejidad."
+    },
+    {
+      "id": "t3-s15",
+      "origen": "temario",
+      "resumen": "Qué significa SLA",
+      "pregunta": "¿Qué significa SLA?",
+      "opciones": [
+        "Service Level Agreement, el acuerdo de nivel de servicio con el proveedor.",
+        "Secure Login Access.",
+        "Server Local Area.",
+        "System Load Average."
+      ],
+      "explicacion": "El SLA fija la calidad que el proveedor se compromete a dar: disponibilidad, tiempos de respuesta, soporte…"
+    },
+    {
+      "id": "t3-s16",
+      "origen": "temario",
+      "resumen": "Ventaja de los data centers submarinos",
+      "pregunta": "¿Cuál es una ventaja de los centros de datos submarinos?",
+      "opciones": [
+        "La disipación del calor y el ahorro en refrigeración.",
+        "Un mantenimiento del software más sencillo.",
+        "Una conectividad más barata.",
+        "Que no necesitan energía."
+      ],
+      "explicacion": "Sus desafíos son justo un mantenimiento más complicado y un alto coste de conectividad. Microsoft probó uno en el fondo del mar."
+    },
+    {
+      "id": "t3-s17",
+      "origen": "temario",
+      "resumen": "Qué permite trabajar en la nube",
+      "pregunta": "¿Qué hace posible trabajar en la nube?",
+      "opciones": [
+        "El trabajo remoto o fuera del horario tradicional, con empleados en cualquier parte del mundo.",
+        "Que solo se pueda trabajar desde la oficina.",
+        "Que cada empleado necesite su propio servidor.",
+        "Que desaparezca la necesidad de internet."
+      ],
+      "explicacion": "Es el nuevo paradigma laboral que está modificando los procesos y estándares conocidos."
+    },
+    {
+      "id": "t3-s18",
+      "origen": "temario",
+      "resumen": "En qué consiste la fog computing",
+      "pregunta": "¿En qué consiste la fog computing?",
+      "opciones": [
+        "En procesar los datos en nodos previos a la nube, dentro de la misma red donde se originan.",
+        "En procesar todos los datos directamente en la nube.",
+        "En procesar dentro del microchip de cada sensor.",
+        "En guardar los datos en discos externos."
+      ],
+      "explicacion": "Los nodos fog analizan los datos cerca de su origen, lo que reduce la latencia. Procesar dentro del microchip es mist computing."
+    },
+    {
+      "id": "t3-s19",
+      "origen": "temario",
+      "resumen": "Caso de uso de la fog computing",
+      "pregunta": "¿Cuál es un caso de aplicación de la fog computing?",
+      "opciones": [
+        "El control del tráfico en las smart cities con sensores en tiempo real.",
+        "Un sensor de temperatura doméstico.",
+        "Un centro de datos submarino.",
+        "Un programa de contabilidad."
+      ],
+      "explicacion": "Otros casos de fog: e-salud con wearables y videovigilancia. El sensor de temperatura doméstico es mist."
+    },
+    {
+      "id": "t3-s20",
+      "origen": "temario",
+      "resumen": "Ejemplo de mist computing",
+      "pregunta": "¿Cuál es un ejemplo de mist computing?",
+      "opciones": [
+        "Un sensor de temperatura en casa.",
+        "El control del tráfico de una ciudad.",
+        "Un centro de datos submarino.",
+        "Un CRM en la nube."
+      ],
+      "explicacion": "Las cámaras inteligentes son otro ejemplo: el procesamiento ocurre en el propio dispositivo."
+    },
+    {
+      "id": "t3-s21",
+      "origen": "temario",
+      "resumen": "Convivencia de edge, fog y mist",
+      "pregunta": "¿Pueden convivir la edge, la fog y la mist computing?",
+      "opciones": [
+        "Sí, pueden funcionar de forma simultánea.",
+        "No, son incompatibles entre sí.",
+        "Solo la edge y la fog.",
+        "Solo si no se usa la nube."
+      ],
+      "explicacion": "Cada una procesa a una distancia distinta del dispositivo y se complementan."
+    },
+    {
+      "id": "t3-s22",
+      "origen": "temario",
+      "resumen": "Edge computing en sanidad",
+      "pregunta": "¿Qué ejemplo de edge computing corresponde al sector sanitario?",
+      "opciones": [
+        "La monitorización de pacientes en remoto.",
+        "La detección de colisiones en tiempo real.",
+        "La colocación de productos en los puntos de venta.",
+        "La optimización de redes eléctricas."
+      ],
+      "explicacion": "Las colisiones son de la industria automovilística, la colocación de productos del comercio y las redes eléctricas del sector energético."
+    },
+    {
+      "id": "t3-s23",
+      "origen": "temario",
+      "resumen": "Ventaja de usar la nube",
+      "pregunta": "¿Cuál de estas es una ventaja del uso de la nube?",
+      "opciones": [
+        "La tarificación por uso.",
+        "La dependencia de la conexión a internet.",
+        "El poco control sobre la infraestructura.",
+        "El riesgo de hackeo si la gestión es deficiente."
+      ],
+      "explicacion": "Otras ventajas: ahorro de costes, almacenamiento ilimitado, equipos de última gama, seguridad en red, soporte 24/7 y actualizaciones automáticas."
+    },
+    {
+      "id": "t3-s24",
+      "origen": "temario",
+      "resumen": "Desventaja de usar la nube",
+      "pregunta": "¿Cuál de estas es una desventaja del uso de la nube?",
+      "opciones": [
+        "La dependencia de la conexión a internet.",
+        "Las actualizaciones automáticas.",
+        "El soporte al cliente 24/7.",
+        "El almacenamiento ilimitado."
+      ],
+      "explicacion": "Si se va internet o la luz, no se puede acceder. Las otras desventajas son los riesgos de seguridad y el poco control sobre la infraestructura."
+    },
+    {
+      "id": "t3-s25",
+      "origen": "temario",
+      "resumen": "Qué logran las empresas al migrar a la nube",
+      "pregunta": "¿Qué han conseguido las empresas que han migrado sus datos a la nube?",
+      "opciones": [
+        "Reducir gastos, sobre todo al incorporar el teletrabajo.",
+        "Aumentar el gasto en servidores propios.",
+        "Que sus trabajadores pierdan competencias digitales.",
+        "Reducir su competitividad."
+      ],
+      "explicacion": "También han logrado que sus trabajadores ganen competencias digitales y mejorar su competitividad."
+    },
+    {
+      "id": "t3-s26",
+      "origen": "temario",
+      "resumen": "Aporte de la nube a las organizaciones",
+      "pregunta": "¿Cuál de estos es un aporte de la nube a las organizaciones?",
+      "opciones": [
+        "Eliminar gastos de capital.",
+        "Aumentar el coste energético.",
+        "Aumentar el coste de personal.",
+        "Obligar a pagar por recursos que no se usan."
+      ],
+      "explicacion": "La nube aporta más ingresos y márgenes, agilidad, pago por uso, menor coste energético y de personal, y elimina gastos de capital."
+    },
+    {
+      "id": "t3-s27",
+      "origen": "temario",
+      "resumen": "Objetivos de la nube verde",
+      "pregunta": "¿Cuáles son los objetivos principales de la nube verde?",
+      "opciones": [
+        "Maximizar la eficiencia energética, promover el reciclaje y minimizar el uso de materiales peligrosos.",
+        "Aumentar el número de centros de datos.",
+        "Pintar de verde los servidores.",
+        "Usar solo energía nuclear."
+      ],
+      "explicacion": "La nube verde es un conjunto de prácticas que reducen el consumo de energía y las emisiones de carbono."
+    },
+    {
+      "id": "t3-s28",
+      "origen": "temario",
+      "resumen": "Año de la meta de cero emisiones",
+      "pregunta": "¿Para qué año se fija la meta de cero emisiones a la que puede contribuir la nube?",
+      "opciones": [
+        "2025.",
+        "2030.",
+        "2050.",
+        "2100."
+      ],
+      "correcta": 2,
+      "fijo": true,
+      "explicacion": "La nube puede acelerar la descarbonización y tener un papel clave para alcanzar cero emisiones en 2050."
+    },
+    {
+      "id": "t3-s29",
+      "origen": "temario",
+      "resumen": "Por qué IaaS ayuda al medioambiente",
+      "pregunta": "¿Por qué usar IaaS supone un compromiso medioambiental?",
+      "opciones": [
+        "Porque al delegar la gestión de la infraestructura el consumo energético se reduce mucho.",
+        "Porque obliga a comprar más servidores.",
+        "Porque elimina la necesidad de electricidad.",
+        "Porque los servidores se fabrican con materiales reciclados."
+      ],
+      "explicacion": "El proveedor aprovecha mejor sus equipos y su energía que si cada empresa mantiene los suyos."
+    },
+    {
+      "id": "t3-s30",
+      "origen": "temario",
+      "resumen": "Técnicas de la nube ecológica",
+      "pregunta": "¿Qué técnicas usa la computación en la nube ecológica?",
+      "opciones": [
+        "Energías renovables, baterías para almacenar la energía e IA para supervisar el consumo.",
+        "Generadores de gasóleo permanentes.",
+        "Apagar los servidores durante el día.",
+        "Aumentar la refrigeración al máximo."
+      ],
+      "explicacion": "También recicla la basura electrónica para reducir el impacto de los metales peligrosos."
+    },
+    {
+      "id": "t3-s31",
+      "origen": "temario",
+      "resumen": "Qué es un ciberataque en la nube",
+      "pregunta": "¿Qué es un ciberataque en la nube?",
+      "opciones": [
+        "Cualquier acción que vulnera las plataformas que ofrecen almacenamiento, informática o alojamiento en la nube.",
+        "Una actualización automática del proveedor.",
+        "Un corte de luz en el centro de datos.",
+        "Una copia de seguridad programada."
+      ],
+      "explicacion": "Las vulnerabilidades se agravan por fallos de los proveedores de servicios en la nube y de los usuarios finales."
+    },
+    {
+      "id": "t3-s32",
+      "origen": "temario",
+      "resumen": "Qué es la CSP",
+      "pregunta": "¿Qué es la CSP o política de seguridad del contenido?",
+      "opciones": [
+        "Una capa de seguridad suplementaria que ayuda a prevenir o reducir algunos tipos de ataques.",
+        "Un tipo de nube pública.",
+        "Un contrato de nivel de servicio.",
+        "Un centro de datos secreto."
+      ],
+      "explicacion": "Una mala configuración de la CSP es una de las causas de los incidentes de seguridad en la nube."
+    },
+    {
+      "id": "t3-s33",
+      "origen": "temario",
+      "resumen": "Dónde está físicamente la nube",
+      "pregunta": "¿Dónde se encuentra físicamente la nube?",
+      "opciones": [
+        "En centros de datos formados por miles de equipos.",
+        "En satélites en órbita.",
+        "En el ordenador de cada usuario.",
+        "En la memoria del móvil."
+      ],
+      "explicacion": "Los data centers están llenos de armarios rack con servidores, y su ubicación suele ser secreta."
+    },
+    {
+      "id": "t3-s34",
+      "origen": "temario",
+      "resumen": "Capas de la edge computing",
+      "pregunta": "¿En cuántas capas se distribuye la infraestructura de edge computing?",
+      "opciones": [
+        "Tres: dispositivos con sensores, perímetro y nube o centro de datos.",
+        "Una sola: la nube.",
+        "Dos: usuario y proveedor.",
+        "Cinco capas de seguridad."
+      ],
+      "explicacion": "Abajo los sensores recogen datos, el perímetro los procesa cerca y, al final, se almacenan en la nube o el centro de datos."
+    },
+    {
+      "id": "t3-a01",
+      "origen": "ampliada",
+      "resumen": "Qué es una nube comunitaria",
+      "pregunta": "¿Qué es una nube comunitaria?",
+      "opciones": [
+        "Una nube compartida por varias organizaciones con necesidades comunes, como los hospitales de una región.",
+        "Una nube gratuita para cualquier persona.",
+        "Una red social de una comunidad de vecinos.",
+        "Una nube que solo funciona sin internet."
+      ],
+      "explicacion": "Es un cuarto modelo de despliegue, entre la privada y la pública: la comparten organizaciones con requisitos parecidos."
+    },
+    {
+      "id": "t3-a02",
+      "origen": "ampliada",
+      "resumen": "Elasticidad en la nube",
+      "pregunta": "¿Qué es la elasticidad en la nube?",
+      "opciones": [
+        "Aumentar o reducir recursos automáticamente según la demanda.",
+        "La capacidad de los cables de estirarse.",
+        "Cambiar de proveedor cada mes.",
+        "Mantener siempre los mismos recursos."
+      ],
+      "explicacion": "Una tienda online puede multiplicar sus servidores en el Black Friday y reducirlos después, pagando solo lo que usa."
+    },
+    {
+      "id": "t3-a03",
+      "origen": "ampliada",
+      "resumen": "Ejemplo de IaaS",
+      "pregunta": "¿Cuál de estos servicios es un ejemplo de IaaS?",
+      "opciones": [
+        "Amazon EC2, que alquila máquinas virtuales.",
+        "Gmail.",
+        "Google Docs.",
+        "Netflix."
+      ],
+      "explicacion": "Con IaaS alquilas la infraestructura (servidores, discos, redes) y tú gestionas lo que instalas encima."
+    },
+    {
+      "id": "t3-a04",
+      "origen": "ampliada",
+      "resumen": "Ejemplo de SaaS",
+      "pregunta": "¿Cuál de estos servicios es un ejemplo de SaaS?",
+      "opciones": [
+        "Microsoft 365.",
+        "Amazon EC2.",
+        "Un servidor físico propio.",
+        "Un router doméstico."
+      ],
+      "explicacion": "Usas la aplicación desde el navegador o la app y el proveedor se encarga de todo lo demás."
+    },
+    {
+      "id": "t3-a05",
+      "origen": "ampliada",
+      "resumen": "Qué es serverless o FaaS",
+      "pregunta": "¿Qué es la computación serverless o FaaS?",
+      "opciones": [
+        "Un modelo en el que se suben funciones y el proveedor las ejecuta solo cuando hacen falta, sin gestionar servidores.",
+        "Una nube sin ningún servidor físico.",
+        "Trabajar sin conexión a internet.",
+        "Un ordenador sin disco duro."
+      ],
+      "explicacion": "Los servidores siguen existiendo, pero el cliente no los ve ni los gestiona y paga por cada ejecución."
+    },
+    {
+      "id": "t3-a06",
+      "origen": "ampliada",
+      "resumen": "Qué es la virtualización",
+      "pregunta": "¿Qué es la virtualización?",
+      "opciones": [
+        "Crear varias máquinas virtuales sobre un mismo equipo físico mediante un hipervisor.",
+        "Ver la nube con gafas de realidad virtual.",
+        "Convertir documentos de papel en PDF.",
+        "Conectar varios monitores a un ordenador."
+      ],
+      "explicacion": "Es la tecnología que permite a los proveedores repartir un servidor entre muchos clientes."
+    },
+    {
+      "id": "t3-a07",
+      "origen": "ampliada",
+      "resumen": "Modelo de responsabilidad compartida",
+      "pregunta": "¿Qué establece el modelo de responsabilidad compartida en la nube?",
+      "opciones": [
+        "El proveedor protege la infraestructura y el cliente es responsable de sus datos, accesos y configuración.",
+        "El proveedor es responsable de absolutamente todo.",
+        "El cliente es responsable de todo, incluido el centro de datos.",
+        "Nadie es responsable de la seguridad."
+      ],
+      "explicacion": "Muchos incidentes ocurren por malas configuraciones del cliente, no por fallos del proveedor."
+    },
+    {
+      "id": "t3-a08",
+      "origen": "ampliada",
+      "resumen": "Qué es un ataque DDoS",
+      "pregunta": "¿Qué es un ataque DDoS?",
+      "opciones": [
+        "Saturar un servicio con muchísimas peticiones desde muchos equipos para dejarlo inaccesible.",
+        "Robar una contraseña mirando por encima del hombro.",
+        "Enviar un correo falso para engañar al usuario.",
+        "Cifrar los datos y pedir un rescate."
+      ],
+      "explicacion": "Denegación de servicio distribuida. El correo falso es phishing y el cifrado con rescate, ransomware."
+    },
+    {
+      "id": "t3-a09",
+      "origen": "ampliada",
+      "resumen": "Qué es el ransomware",
+      "pregunta": "¿Qué es el ransomware?",
+      "opciones": [
+        "Un programa malicioso que cifra los datos y pide un rescate para recuperarlos.",
+        "Un antivirus gratuito.",
+        "Una copia de seguridad automática.",
+        "Un tipo de nube híbrida."
+      ],
+      "explicacion": "La mejor defensa son las copias de seguridad aisladas y mantener los sistemas actualizados."
+    },
+    {
+      "id": "t3-a10",
+      "origen": "ampliada",
+      "resumen": "Qué es la autenticación multifactor",
+      "pregunta": "¿Qué es la autenticación multifactor (MFA)?",
+      "opciones": [
+        "Verificar la identidad con dos o más pruebas distintas, como la contraseña y un código en el móvil.",
+        "Usar la misma contraseña en varios servicios.",
+        "Cambiar la contraseña cada día.",
+        "Entrar sin contraseña desde cualquier lugar."
+      ],
+      "explicacion": "Aunque roben la contraseña, sin el segundo factor no pueden entrar en la cuenta."
+    },
+    {
+      "id": "t3-a11",
+      "origen": "ampliada",
+      "resumen": "CAPEX frente a OPEX",
+      "pregunta": "¿Qué diferencia hay entre CAPEX y OPEX?",
+      "opciones": [
+        "CAPEX es inversión en activos, como comprar servidores; OPEX es gasto operativo recurrente, como pagar la nube por uso.",
+        "Son dos proveedores de nube.",
+        "CAPEX es el gasto en personal y OPEX en publicidad.",
+        "Son dos tipos de cifrado."
+      ],
+      "explicacion": "Por eso se dice que la nube «elimina gastos de capital»: convierte la inversión inicial en un gasto mensual según el uso."
+    },
+    {
+      "id": "t3-a12",
+      "origen": "ampliada",
+      "resumen": "Qué es el escalado horizontal",
+      "pregunta": "¿Qué es el escalado horizontal?",
+      "opciones": [
+        "Añadir más servidores para repartir la carga.",
+        "Dar más potencia (CPU, memoria) a un mismo servidor.",
+        "Colocar los servidores en horizontal.",
+        "Reducir el número de usuarios."
+      ],
+      "explicacion": "Dar más potencia a un mismo servidor es el escalado vertical."
+    },
+    {
+      "id": "t3-a13",
+      "origen": "ampliada",
+      "resumen": "Qué es una estrategia multicloud",
+      "pregunta": "¿Qué es una estrategia multicloud?",
+      "opciones": [
+        "Usar servicios de varios proveedores de nube a la vez.",
+        "Tener muchas carpetas en la misma nube.",
+        "Usar solo nubes privadas.",
+        "Duplicar todos los archivos en el móvil."
+      ],
+      "explicacion": "Reduce la dependencia de un único proveedor y permite elegir el mejor servicio de cada uno."
+    },
+    {
+      "id": "t3-a14",
+      "origen": "ampliada",
+      "resumen": "Norma europea de datos personales",
+      "pregunta": "¿Qué norma europea regula la protección de los datos personales, también cuando se guardan en la nube?",
+      "opciones": [
+        "El RGPD.",
+        "La ISO 9001.",
+        "El estándar IEEE 802.11.",
+        "HTML5."
+      ],
+      "explicacion": "El Reglamento General de Protección de Datos obliga a proteger los datos personales y a saber dónde y cómo se tratan."
+    },
+    {
+      "id": "t3-a15",
+      "origen": "ampliada",
+      "resumen": "Nube pública de Microsoft",
+      "pregunta": "¿Cómo se llama la plataforma de nube pública de Microsoft?",
+      "opciones": [
+        "Azure.",
+        "AWS.",
+        "Google Cloud.",
+        "iCloud."
+      ],
+      "explicacion": "AWS es de Amazon, Google Cloud de Google e iCloud es el servicio de Apple para usuarios."
+    },
+    {
+      "id": "t3-a16",
+      "origen": "ampliada",
+      "resumen": "Regla de copias 3-2-1",
+      "pregunta": "¿En qué consiste la regla de copias de seguridad 3-2-1?",
+      "opciones": [
+        "Tener 3 copias de los datos, en 2 soportes distintos y 1 fuera de la empresa, por ejemplo en la nube.",
+        "Hacer 3 copias al día durante 2 días cada semana.",
+        "Guardar 3 archivos, borrar 2 y conservar 1.",
+        "Usar 3 contraseñas, 2 correos y 1 móvil."
+      ],
+      "explicacion": "Así un incendio, un robo o un ransomware no acaban con todos los datos a la vez."
+    }
   ]
 }

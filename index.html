@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark" data-accent="fosforito">
+<html lang="es" data-theme="dark" data-fondo="aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aspa: tests de repaso</title>
 <meta name="description" content="Tests tipo examen para preparar el grado, con simulacros cronometrados y corrección al momento.">
-<meta name="theme-color" content="#090B10">
+<meta name="theme-color" content="#05060A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>(function(){try{var a=JSON.parse(localStorage.getItem('aspa.v1.ajustes')||'{}'),t=a.tema||'dark',h=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';h.dataset.theme=t;h.dataset.accent=['fosforito','azul','menta','lila','grafito'].indexOf(a.boli)>-1?a.boli:'fosforito';document.querySelector('meta[name="theme-color"]').content=t==='light'?'#F2F3F6':'#090B10'}catch(e){}})();</script>
+<script>(function(){try{var a=JSON.parse(localStorage.getItem('aspa.v1.ajustes')||'{}'),t=a.tema||'dark',h=document.documentElement;if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';h.dataset.theme=t;h.dataset.fondo=['aurora','oceano','nebulosa','grafito'].indexOf(a.fondo)>-1?a.fondo:'aurora';document.querySelector('meta[name="theme-color"]').content=t==='light'?'#EEEFF4':'#05060A'}catch(e){}})();</script>
 </head>
 <body>
 <div id="root"></div>

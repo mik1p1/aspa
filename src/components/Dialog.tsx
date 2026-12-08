@@ -47,7 +47,7 @@ export function DialogHost() {
     };
   }, [p]);
 
-  const clase = p?.tono === 'peligro' ? 'btn btn-danger-solid' : p?.tono === 'examen' ? 'btn btn-exam' : 'btn btn-primary';
+  const modo = p?.tono === 'peligro' || p?.tono === 'examen' ? 'examen' : 'estudio';
   return (
     <AnimatePresence>
       {p && (
@@ -57,18 +57,18 @@ export function DialogHost() {
             aria-modal="true"
             aria-labelledby="dlg-t"
             aria-describedby={p.texto ? 'dlg-d' : undefined}
-            className="dialog"
+            className="dialog glass"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 34 }}
           >
-            {p.Icono && <span className={`dialog-ico tono-${p.tono || 'normal'}`}><p.Icono size={22} aria-hidden="true" /></span>}
+            {p.Icono && <span className="tile tile-lg is-soft" data-mode={modo}><p.Icono size={22} aria-hidden="true" /></span>}
             <h2 id="dlg-t">{p.titulo}</h2>
             {p.texto && <p id="dlg-d">{p.texto}</p>}
             <div className="dialog-btns">
-              <button ref={noRef} className="btn btn-quiet" onClick={() => cerrar(false)}>{p.no || 'Cancelar'}</button>
-              <button className={clase} onClick={() => cerrar(true)}>{p.si}</button>
+              <button ref={noRef} className="btn btn-gray" onClick={() => cerrar(false)}>{p.no || 'Cancelar'}</button>
+              <button className="btn btn-fill" data-mode={modo} onClick={() => cerrar(true)}>{p.si}</button>
             </div>
           </motion.div>
         </motion.div>
