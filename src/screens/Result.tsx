@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'motion/react';
-import { Check, ChevronDown, CircleHelp, Clock, Grid2x2, Lightbulb, RotateCcw, X } from 'lucide-react';
+import { Check, ChevronDown, Grid2x2, RotateCcw, X } from 'lucide-react';
 import type { Pregunta, Ultimo } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
 import { useStore } from '../lib/store';
 import { LETRAS, MODOS, resultado, posCorrecta, resumenDe } from '../lib/quiz';
 import { empezar } from '../lib/acciones';
-import { duracion, nota } from '../lib/format';
+import { nota } from '../lib/format';
 import { href } from '../lib/router';
 import { AnswerSheet } from '../components/AnswerSheet';
 import { Estado } from '../components/Estado';
@@ -57,25 +57,18 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
     <div className="wrap result">
       <section className="score glass" aria-labelledby="sc-t">
         {aprobado && <motion.img className="score-art" src="img/medalla.webp" alt="" width="96" height="96" initial={{ scale: 0.8, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.15 }} />}
-        <span className="pill" data-mode={modo.tono}>{modo.nombre}</span>
-        <p className="score-ctx">{h.contexto}</p>
+        <p className="score-ctx">{modo.nombre}, {h.contexto}</p>
         <h1 id="sc-t" className="score-main" aria-label={`Nota: ${nota(r.nota)} sobre 10. ${aprobado ? 'Aprobado' : 'Suspenso'}`}>
           <NotaAnimada valor={r.nota} />
           <span className="score-of">/10</span>
         </h1>
-        <p className="score-verdict" data-mode={aprobado ? 'ok' : 'examen'}>{aprobado ? 'Aprobado' : 'Suspenso'}</p>
-        <ul className="tally">
-          <li data-mode="ok"><Check size={15} strokeWidth={2.8} aria-hidden="true" /><b className="num">{r.ok}</b> {r.ok === 1 ? 'acierto' : 'aciertos'}</li>
-          <li data-mode="examen"><X size={15} strokeWidth={2.8} aria-hidden="true" /><b className="num">{r.ko}</b> {r.ko === 1 ? 'fallo' : 'fallos'}</li>
-          <li><b className="num">{r.bl}</b> {solo ? 'sin saber' : 'en blanco'}</li>
-          {h.duracion != null && s.modo === 'simulacro' && <li><Clock size={14} aria-hidden="true" />{duracion(h.duracion)}</li>}
-        </ul>
-        {agotado && <p className="score-note">Se acabó el tiempo y el examen se entregó solo.</p>}
+        <p className="score-verdict" data-mode={aprobado ? 'ok' : 'examen'}>{aprobado ? 'Aprobado' : 'Suspenso'}{agotado && <span className="score-tag">Tiempo agotado</span>}</p>
+        <p className="score-sum"><b className="num">{r.ok}</b> bien · <b className="num">{r.ko}</b> mal · <b className="num">{r.bl}</b> {solo ? 'sin saber' : 'en blanco'}</p>
         <div className="score-acts">
           {repasar.length > 0 ? (
             <>
               <button className="btn btn-fill btn-lg" data-mode="repaso" onClick={() => empezar(s.asig, 'repaso', null, repasar.map(d => d.q.id))}>
-                <RotateCcw size={18} aria-hidden="true" />{repasar.length === 1 ? 'Repasar la que no acertaste' : `Repasar las ${repasar.length} que no acertaste`}
+                <RotateCcw size={18} aria-hidden="true" />{repasar.length === 1 ? 'Repasar 1 pregunta' : `Repasar ${repasar.length} preguntas`}
               </button>
               <button className="btn btn-plain is-muted" onClick={repetir}>Repetir</button>
             </>
@@ -107,16 +100,14 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
               const pc = posCorrecta(d.q, d.it);
               const txt = (p: number) => d.q.opciones[d.it.orden[p]];
               const open = abierta === d.k;
-              const linea = d.est === 'ko' ? `Pusiste la ${LETRAS[d.sel]}, era la ${LETRAS[pc]}` : d.est === 'bl' ? `En blanco, era la ${LETRAS[pc]}` : `Acertaste la ${LETRAS[pc]}`;
               return (
                 <li key={d.k} className={`rv-item is-${d.est}`}>
                   <button className="row" aria-expanded={open} onClick={() => setAbierta(open ? null : d.k)}>
-                    <span className={d.est === 'bl' ? 'tile is-gray rv-ico' : 'tile is-soft rv-ico'} data-mode={d.est === 'ok' ? 'ok' : d.est === 'ko' ? 'examen' : undefined} aria-hidden="true">
-                      {d.est === 'ok' ? <Check size={17} strokeWidth={3} /> : d.est === 'ko' ? <X size={17} strokeWidth={3} /> : <CircleHelp size={17} />}
-                    </span>
-                    <span className="row-t">
-                      <b className="rv-res">{resumenDe(d.q)}</b>
-                      <span><span className="num">{d.k + 1}.</span> {linea}</span>
+                    <span className="row-t"><b className="rv-res">{resumenDe(d.q)}</b></span>
+                    <span className="rv-letras" aria-label={d.est === 'ok' ? `Acertaste la ${LETRAS[pc]}` : d.est === 'ko' ? `Pusiste la ${LETRAS[d.sel]}, era la ${LETRAS[pc]}` : `En blanco, era la ${LETRAS[pc]}`}>
+                      {d.est === 'ko' && <span className="rv-l is-mal" aria-hidden="true">{LETRAS[d.sel]}</span>}
+                      {d.est === 'bl' && <span className="rv-l is-blanco" aria-hidden="true">–</span>}
+                      <span className="rv-l is-bien" aria-hidden="true">{LETRAS[pc]}</span>
                     </span>
                     <motion.span className="row-chev" animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={20} aria-hidden="true" /></motion.span>
                   </button>
@@ -127,7 +118,7 @@ function Vista({ u, idx, filtro }: { u: Ultimo; idx: Map<string, Pregunta>; filt
                           <p className="rv-q">{d.q.pregunta}</p>
                           {d.est === 'ko' && <p className="rv-op" data-mode="examen"><X size={16} strokeWidth={2.8} aria-hidden="true" /><span><b>{LETRAS[d.sel]}.</b> {txt(d.sel)}</span></p>}
                           <p className="rv-op" data-mode="ok"><Check size={16} strokeWidth={2.8} aria-hidden="true" /><span><b>{LETRAS[pc]}.</b> {txt(pc)}</span></p>
-                          <p className="rv-ex"><Lightbulb size={16} aria-hidden="true" /><span>{d.q.explicacion}</span></p>
+                          <p className="rv-ex">{d.q.explicacion}</p>
                         </div>
                       </motion.div>
                     )}

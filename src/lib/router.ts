@@ -21,3 +21,11 @@ export function ir(ruta: string) {
 }
 
 export const href = (ruta: string) => '#/' + ruta.replace(/^\/?/, '');
+
+let pasos = 0;
+addEventListener('hashchange', () => { pasos++; });
+
+export function volver(alternativa: string) {
+  if (pasos > 0) history.back();
+  else ir(alternativa);
+}

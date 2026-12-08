@@ -65,13 +65,20 @@ export function TopBar({ titulo, seccion, atras }: { titulo: string; seccion: Se
   );
 }
 
+const rebote = {
+  on: { scale: [1, 1.24, 0.94, 1], transition: { duration: 0.45, times: [0, 0.35, 0.7, 1] } },
+  off: { scale: 1 }
+};
+
 export function TabBar({ seccion }: { seccion: Seccion }) {
   return (
     <nav className="tabbar glass" aria-label="Secciones">
       {SECCIONES.map(({ id, href, texto, Icono }) => (
         <a key={id} href={href} aria-current={seccion === id ? 'page' : undefined}>
           {seccion === id && <motion.span layoutId="tab-sel" className="tab-sel" transition={{ type: 'spring', stiffness: 480, damping: 34 }} />}
-          <Icono size={23} strokeWidth={seccion === id ? 2.3 : 1.9} aria-hidden="true" />
+          <motion.span className="tab-ico" variants={rebote} animate={seccion === id ? 'on' : 'off'} initial={false}>
+            <Icono size={23} strokeWidth={seccion === id ? 2.3 : 1.9} aria-hidden="true" />
+          </motion.span>
           <span>{texto}</span>
         </a>
       ))}

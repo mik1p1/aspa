@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useRuta } from './lib/router';
-import { useCatalogo } from './lib/data';
-import { useStore } from './lib/store';
+import { asignatura, indice, useCatalogo } from './lib/data';
+import { store, useStore } from './lib/store';
+import { finalizar, restante } from './lib/quiz';
 import { useTemaAplicado } from './lib/tema';
 import { TopBar, TabBar, type Seccion } from './components/Chrome';
 import { DialogHost } from './components/Dialog';
@@ -14,6 +15,7 @@ import Quiz from './screens/Quiz';
 import Result from './screens/Result';
 import Progress from './screens/Progress';
 import Settings from './screens/Settings';
+import { direccion, paginas, type Dir } from './lib/transicion';
 
 type Tono = 'base' | 'examen' | 'neutro';
 
@@ -25,6 +27,32 @@ export default function App() {
   const mainRef = useRef<HTMLElement>(null);
   const [p0, p1, p2] = ruta;
   const clave = ruta.join('/');
+  const pagina = p0 === 'test' || p0 === 'resultado' ? p0 : clave;
+  const sesion = useStore(e => e.sesion);
+  const previa = useRef({ pagina, p0 });
+  const dir = useRef<Dir>('tab');
+  if (previa.current.pagina !== pagina) {
+    dir.current = direccion(previa.current.p0, p0);
+    previa.current = { pagina, p0 };
+  }
+
+  useEffect(() => {
+    if (!catalogo || !sesion || sesion.modo !== 'simulacro' || !sesion.limite || p0 === 'test') return;
+    const id = sesion.id;
+    const cerrar = () => {
+      const s = store.get().sesion;
+      const a = s && s.id === id ? asignatura(s.asig) : null;
+      if (!s || !a) return;
+      indice(a).then(idx => { if (store.get().sesion?.id === id) finalizar(s, idx, true); });
+    };
+    const queda = restante(sesion) ?? 0;
+    if (queda === 0) {
+      cerrar();
+      return;
+    }
+    const t = setTimeout(cerrar, queda + 300);
+    return () => clearTimeout(t);
+  }, [catalogo, sesion?.id, sesion?.limite, p0]);
 
   useEffect(() => {
     scrollTo({ top: 0 });
@@ -33,7 +61,7 @@ export default function App() {
       h.setAttribute('tabindex', '-1');
       h.focus({ preventScroll: true });
     }
-  }, [clave, !!catalogo]);
+  }, [pagina, !!catalogo]);
 
   let pantalla: React.ReactNode;
   let seccion: Seccion | null = 'inicio';
@@ -88,16 +116,18 @@ export default function App() {
         </AnimatePresence>
       </div>
       {cromo && <TopBar titulo={titulo} seccion={seccion} atras={atras} />}
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="popLayout" initial={false} custom={dir.current}>
         <motion.main
-          key={p0 === 'test' ? 'test' : clave}
+          key={pagina}
+          custom={dir.current}
+          variants={paginas}
           id="main"
           ref={mainRef}
           tabIndex={-1}
           className={cromo ? 'main' : 'main main-foco'}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
+          initial="entra"
+          animate="centro"
+          exit="sale"
         >
           {pantalla}
         </motion.main>

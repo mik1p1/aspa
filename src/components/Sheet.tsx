@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useMedia } from '../lib/useMedia';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
@@ -14,14 +15,16 @@ export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolea
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onCerrar(); };
     addEventListener('keydown', k);
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('con-hoja');
     return () => {
       removeEventListener('keydown', k);
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('con-hoja');
       previo?.focus?.();
     };
   }, [abierto, onCerrar]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {abierto && (
         <motion.div className="overlay overlay-sheet" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) onCerrar(); }}>
@@ -45,6 +48,7 @@ export function Sheet({ abierto, onCerrar, titulo, children }: { abierto: boolea
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

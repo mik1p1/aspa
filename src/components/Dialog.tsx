@@ -2,28 +2,35 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
 
+type Respuesta = 'si' | 'alt' | 'no';
+
 interface Peticion {
   titulo: string;
   texto?: string;
   si: string;
+  alt?: string;
   no?: string;
   tono?: 'normal' | 'peligro' | 'examen';
   Icono?: LucideIcon;
-  resolver: (v: boolean) => void;
+  resolver: (v: Respuesta) => void;
 }
 
 let actual: Peticion | null = null;
 const oyentes = new Set<() => void>();
 const emitir = () => oyentes.forEach(f => f());
 
-export function confirmar(p: Omit<Peticion, 'resolver'>): Promise<boolean> {
+export function elegir(p: Omit<Peticion, 'resolver'>): Promise<Respuesta> {
   return new Promise(resolver => {
     actual = { ...p, resolver };
     emitir();
   });
 }
 
-function cerrar(v: boolean) {
+export async function confirmar(p: Omit<Peticion, 'resolver' | 'alt'>): Promise<boolean> {
+  return (await elegir(p)) === 'si';
+}
+
+function cerrar(v: Respuesta) {
   const p = actual;
   actual = null;
   emitir();
@@ -39,7 +46,7 @@ export function DialogHost() {
     if (!p) return;
     previo.current = document.activeElement as HTMLElement;
     noRef.current?.focus();
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrar(false); };
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrar('no'); };
     addEventListener('keydown', k);
     return () => {
       removeEventListener('keydown', k);
@@ -51,25 +58,33 @@ export function DialogHost() {
   return (
     <AnimatePresence>
       {p && (
-        <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) cerrar(false); }}>
+        <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={e => { if (e.target === e.currentTarget) cerrar('no'); }}>
           <motion.div
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="dlg-t"
             aria-describedby={p.texto ? 'dlg-d' : undefined}
             className="dialog glass"
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+            initial={{ opacity: 0, scale: 1.14 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1, transition: { duration: 0.18 } }}
+            transition={{ type: 'spring', stiffness: 520, damping: 34 }}
           >
             {p.Icono && <span className="tile tile-lg is-soft" data-mode={modo}><p.Icono size={22} aria-hidden="true" /></span>}
             <h2 id="dlg-t">{p.titulo}</h2>
             {p.texto && <p id="dlg-d">{p.texto}</p>}
-            <div className="dialog-btns">
-              <button ref={noRef} className="btn btn-gray" onClick={() => cerrar(false)}>{p.no || 'Cancelar'}</button>
-              <button className="btn btn-fill" data-mode={modo} onClick={() => cerrar(true)}>{p.si}</button>
-            </div>
+            {p.alt ? (
+              <div className="dialog-btns is-col">
+                <button className="btn btn-fill" data-mode={modo} onClick={() => cerrar('si')}>{p.si}</button>
+                <button className="btn btn-gray" onClick={() => cerrar('alt')}>{p.alt}</button>
+                <button ref={noRef} className="btn btn-plain is-muted" onClick={() => cerrar('no')}>{p.no || 'Cancelar'}</button>
+              </div>
+            ) : (
+              <div className="dialog-btns">
+                <button ref={noRef} className="btn btn-gray" onClick={() => cerrar('no')}>{p.no || 'Cancelar'}</button>
+                <button className="btn btn-fill" data-mode={modo} onClick={() => cerrar('si')}>{p.si}</button>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

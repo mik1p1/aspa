@@ -5,7 +5,7 @@ import { useStore, store } from '../lib/store';
 import { empezar, sesionDe } from '../lib/acciones';
 import { restante } from '../lib/quiz';
 import { listaTemas, reloj } from '../lib/format';
-import { href, ir } from '../lib/router';
+import { ir, volver } from '../lib/router';
 import { confirmar } from '../components/Dialog';
 import { Estado } from '../components/Estado';
 
@@ -34,7 +34,7 @@ export default function ExamIntro({ asigId, examId }: { asigId?: string; examId?
   return (
     <div className="intro" data-mode="examen">
       <div className="wrap intro-top">
-        <a className="btn-circle glass" href={href(a.id)} aria-label={`Volver a ${a.nombre}`}><X size={20} aria-hidden="true" /></a>
+        <button className="btn-circle glass" onClick={() => volver(a.id)} aria-label="Cerrar"><X size={20} aria-hidden="true" /></button>
       </div>
       <div className="wrap intro-in">
         <motion.img
@@ -71,7 +71,7 @@ export default function ExamIntro({ asigId, examId }: { asigId?: string; examId?
           ) : (
             <>
               <button className="btn btn-fill btn-lg btn-block" onClick={deCero}><Timer size={20} aria-hidden="true" />Empezar</button>
-              <a className="btn btn-plain is-muted" href={href(a.id)}>Ahora no</a>
+              <button className="btn btn-plain is-muted" onClick={() => volver(a.id)}>Ahora no</button>
             </>
           )}
         </div>

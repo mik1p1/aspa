@@ -1,18 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, ChevronLeft, ChevronRight, CircleHelp, Clock, Eraser, Flag, Grid2x2, Lightbulb, Sparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleX, Clock, Eraser, Flag, Sparkles, X } from 'lucide-react';
 import type { Asignatura, Pregunta, Sesion } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
 import { store, useStore } from '../lib/store';
 import { LETRAS, MODOS, contar, estado, finalizar, posCorrecta, restante } from '../lib/quiz';
 import { reloj } from '../lib/format';
-import { ir } from '../lib/router';
-import { confirmar } from '../components/Dialog';
+import { ir, volver } from '../lib/router';
+import { confirmar, elegir } from '../components/Dialog';
 import { Sheet } from '../components/Sheet';
 import { AnswerSheet } from '../components/AnswerSheet';
 import { Estado } from '../components/Estado';
 
 const cache = new Map<string, Map<string, Pregunta>>();
+
+const reaccion = {
+  quieto: { x: 0, scale: 1 },
+  tiembla: { x: [0, -10, 9, -7, 5, -2, 0], transition: { duration: 0.46, ease: 'easeOut' as const } },
+  late: { scale: [1, 1.035, 1], transition: { duration: 0.42, delay: 0.12, ease: 'easeOut' as const } }
+};
 
 export default function Quiz() {
   const s = useStore(e => e.sesion);
@@ -136,17 +142,19 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
     if (ok) entregar();
   };
 
-  const terminar = async () => {
-    const ok = await confirmar({ titulo: '¿Terminar aquí?', texto: `Se corregirán las ${c.r} preguntas que has respondido.`, si: 'Terminar y ver nota', no: 'Seguir', Icono: Flag });
-    if (ok) entregar();
-  };
-
   const salir = async () => {
     if (final && queda != null) {
       const ok = await confirmar({ titulo: '¿Salir del examen?', texto: 'Tus respuestas se guardan, pero el tiempo sigue corriendo.', si: 'Salir', no: 'Quedarme', tono: 'examen', Icono: Clock });
-      if (!ok) return;
+      if (ok) volver(a.id);
+      return;
     }
-    ir(a.id);
+    if (!final && c.r > 0) {
+      const r = await elegir({ titulo: '¿Lo dejas aquí?', texto: `Llevas ${c.r} de ${n}.`, si: 'Ver mi nota', alt: 'Salir y seguir luego', no: 'Seguir aquí' });
+      if (r === 'si') entregar();
+      else if (r === 'alt') volver(a.id);
+      return;
+    }
+    volver(a.id);
   };
 
   useEffect(() => {
@@ -184,7 +192,6 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
           <button className="btn-circle glass" onClick={salir} aria-label="Salir del test"><X size={20} aria-hidden="true" /></button>
           <div className="qbar-mid">
             <span className="qbar-n" aria-label={`Pregunta ${s.i + 1} de ${n}`}><b className="num">{s.i + 1}</b> de {n}</span>
-            <span className="qbar-mode" data-mode={modo.tono}><i aria-hidden="true" />{modo.nombre}</span>
           </div>
           <div className="qbar-right">
             {final && queda != null && (
@@ -193,8 +200,8 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
               </span>
             )}
             {final
-              ? <button className="btn-circle glass" onClick={() => setHoja(true)} aria-label="Hoja de respuestas"><Grid2x2 size={19} aria-hidden="true" /></button>
-              : c.r > 0 && <button className="btn btn-sm btn-gray" onClick={terminar}><Flag size={15} aria-hidden="true" />Terminar</button>}
+              ? <button className="btn btn-sm btn-gray" onClick={() => setHoja(true)}>Hoja</button>
+              : null}
           </div>
         </div>
         <div className="wrap"><div className="qprog" aria-hidden="true"><motion.i initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></div></div>
@@ -219,12 +226,12 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
                 }
                 return (
                   <li key={p}>
-                    <button className={cls} onClick={() => responder(p)} aria-pressed={final ? sel === p : undefined} aria-disabled={!final && est ? true : undefined}>
+                    <motion.button className={cls} onClick={() => responder(p)} aria-pressed={final ? sel === p : undefined} aria-disabled={!final && est ? true : undefined} variants={reaccion} initial={false} animate={!final && est && p === sel && est === 'ko' ? 'tiembla' : !final && est && p === pc ? 'late' : 'quieto'} whileTap={!final && est ? undefined : { scale: 0.98 }}>
                       {final && sel === p && <motion.span layoutId={`sel-${s.id}`} className="opt-sel" transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
                       <span className="opt-k">{LETRAS[p]}</span>
                       <span className="opt-v">{q.opciones[o]}<span className="sr-only">{sr}</span></span>
                       {ico && <span className="opt-st">{ico}</span>}
-                    </button>
+                    </motion.button>
                   </li>
                 );
               })}
@@ -236,9 +243,9 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
             )}
             <AnimatePresence>
               {est && (
-                <motion.section className="fb glass tint" data-mode={est === 'ok' ? 'ok' : est === 'ko' ? 'examen' : 'repaso'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
-                  <p className="fb-st">{est === 'ok' ? '¡Correcto!' : est === 'ko' ? `Incorrecto, era la ${LETRAS[pc]}` : `Era la ${LETRAS[pc]}`}</p>
-                  <p className="fb-tx"><Lightbulb size={17} aria-hidden="true" /><span>{q.explicacion}</span></p>
+                <motion.section className="fb" data-mode={est === 'ok' ? 'ok' : est === 'ko' ? 'examen' : 'repaso'} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} aria-label="Explicación">
+                  <p className="fb-st">{est === 'ok' ? <CircleCheck size={20} aria-hidden="true" /> : est === 'ko' ? <CircleX size={20} aria-hidden="true" /> : <CircleHelp size={20} aria-hidden="true" />}{est === 'ok' ? 'Correcto' : `Era la ${LETRAS[pc]}`}</p>
+                  <p className="fb-tx">{q.explicacion}</p>
                 </motion.section>
               )}
             </AnimatePresence>
