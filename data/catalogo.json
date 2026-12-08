@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "asignaturas": [
+    {
+      "id": "digitalizacion",
+      "nombre": "Digitalización",
+      "nombreCompleto": "Digitalización aplicada a los sectores productivos",
+      "icono": "circuitry",
+      "temas": [
+        {"id": "t1", "numero": 1, "titulo": "Digitalización de los sectores productivos", "archivo": "data/digitalizacion/tema1.json"},
+        {"id": "t2", "numero": 2, "titulo": "Tecnologías digitales habilitadoras", "archivo": "data/digitalizacion/tema2.json"},
+        {"id": "t3", "numero": 3, "titulo": "La nube", "archivo": "data/digitalizacion/tema3.json"}
+      ],
+      "examenes": [
+        {"id": "examen-1", "titulo": "Examen 1", "fecha": "2026-12-09", "temas": ["t1", "t2", "t3"], "preguntasSimulacro": 20}
+      ]
+    }
+  ]
+}
