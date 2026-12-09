@@ -704,7 +704,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Cueva de Altamira",
    "img": "img/rt/altamira-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Cueva de Altamira",
     "Cueva de Lascaux",
@@ -717,7 +717,7 @@
    "id": "t1-donde-altamira",
    "origen": "temario",
    "resumen": "Dónde: Cueva de Altamira",
-   "pregunta": "¿Dónde está o se encontró: Cueva de Altamira?",
+   "pregunta": "¿Dónde está la cueva de Altamira?",
    "opciones": [
     "Santillana del Mar (Cantabria)",
     "Dordoña (Francia)",
@@ -730,7 +730,7 @@
    "id": "t1-cuando-altamira",
    "origen": "temario",
    "resumen": "Cuándo: Cueva de Altamira",
-   "pregunta": "¿A qué época pertenece: Cueva de Altamira?",
+   "pregunta": "¿De qué época son las pinturas de Altamira?",
    "opciones": [
     "Paleolítico",
     "Neolítico",
@@ -744,7 +744,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Cueva de Lascaux",
    "img": "img/rt/lascaux-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Cueva de Lascaux",
     "Manos en negativo",
@@ -757,7 +757,7 @@
    "id": "t1-donde-lascaux",
    "origen": "temario",
    "resumen": "Dónde: Cueva de Lascaux",
-   "pregunta": "¿Dónde está o se encontró: Cueva de Lascaux?",
+   "pregunta": "¿Dónde está la cueva de Lascaux?",
    "opciones": [
     "Dordoña (Francia)",
     "Santillana del Mar (Cantabria)",
@@ -770,7 +770,7 @@
    "id": "t1-cuando-lascaux",
    "origen": "temario",
    "resumen": "Cuándo: Cueva de Lascaux",
-   "pregunta": "¿A qué época pertenece: Cueva de Lascaux?",
+   "pregunta": "¿De qué época son las pinturas de Lascaux?",
    "opciones": [
     "Paleolítico",
     "Neolítico",
@@ -784,7 +784,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Cueva de Pech-Merle",
    "img": "img/rt/pechmerle-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Cueva de Pech-Merle",
     "Cueva de Altamira",
@@ -797,7 +797,7 @@
    "id": "t1-donde-pechmerle",
    "origen": "temario",
    "resumen": "Dónde: Cueva de Pech-Merle",
-   "pregunta": "¿Dónde está o se encontró: Cueva de Pech-Merle?",
+   "pregunta": "¿En qué país está la cueva de Pech-Merle?",
    "opciones": [
     "Francia",
     "Santillana del Mar (Cantabria)",
@@ -810,7 +810,7 @@
    "id": "t1-cuando-pechmerle",
    "origen": "temario",
    "resumen": "Cuándo: Cueva de Pech-Merle",
-   "pregunta": "¿A qué época pertenece: Cueva de Pech-Merle?",
+   "pregunta": "¿De qué época son las pinturas de Pech-Merle?",
    "opciones": [
     "Paleolítico",
     "Neolítico",
@@ -824,7 +824,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Manos en negativo",
    "img": "img/rt/castillo-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Manos en negativo",
     "Cueva de Pech-Merle",
@@ -837,7 +837,7 @@
    "id": "t1-donde-castillo",
    "origen": "temario",
    "resumen": "Dónde: Manos en negativo",
-   "pregunta": "¿Dónde está o se encontró: Manos en negativo?",
+   "pregunta": "¿Dónde se encuentran las manos en negativo?",
    "opciones": [
     "Cuevas franco-cantábricas",
     "Dordoña (Francia)",
@@ -851,7 +851,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Roca dels Moros (El Cogul)",
    "img": "img/rt/cogul-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Roca dels Moros (El Cogul)",
     "Cueva de la Araña",
@@ -864,7 +864,7 @@
    "id": "t1-donde-cogul",
    "origen": "temario",
    "resumen": "Dónde: Roca dels Moros (El Cogul)",
-   "pregunta": "¿Dónde está o se encontró: Roca dels Moros (El Cogul)?",
+   "pregunta": "¿Dónde está la Roca dels Moros?",
    "opciones": [
     "El Cogul (Lleida)",
     "Bicorp (Valencia)",
@@ -877,7 +877,7 @@
    "id": "t1-cuando-cogul",
    "origen": "temario",
    "resumen": "Cuándo: Roca dels Moros (El Cogul)",
-   "pregunta": "¿A qué época pertenece: Roca dels Moros (El Cogul)?",
+   "pregunta": "¿De qué época son las pinturas del Cogul?",
    "opciones": [
     "Neolítico",
     "Paleolítico",
@@ -891,7 +891,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Cueva de la Araña",
    "img": "img/rt/arana-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Cueva de la Araña",
     "Roca dels Moros (El Cogul)",
@@ -904,7 +904,7 @@
    "id": "t1-donde-arana",
    "origen": "temario",
    "resumen": "Dónde: Cueva de la Araña",
-   "pregunta": "¿Dónde está o se encontró: Cueva de la Araña?",
+   "pregunta": "¿Dónde está la Cueva de la Araña?",
    "opciones": [
     "Bicorp (Valencia)",
     "Castellón",
@@ -917,7 +917,7 @@
    "id": "t1-cuando-arana",
    "origen": "temario",
    "resumen": "Cuándo: Cueva de la Araña",
-   "pregunta": "¿A qué época pertenece: Cueva de la Araña?",
+   "pregunta": "¿De qué época son sus pinturas de la recolección de miel?",
    "opciones": [
     "Neolítico",
     "Paleolítico",
@@ -931,7 +931,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Abrigos de Valltorta",
    "img": "img/rt/valltorta-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Abrigos de Valltorta",
     "Cueva de la Araña",
@@ -944,7 +944,7 @@
    "id": "t1-donde-valltorta",
    "origen": "temario",
    "resumen": "Dónde: Abrigos de Valltorta",
-   "pregunta": "¿Dónde está o se encontró: Abrigos de Valltorta?",
+   "pregunta": "¿Dónde están los abrigos de Valltorta?",
    "opciones": [
     "Castellón",
     "El Cogul (Lleida)",
@@ -957,7 +957,7 @@
    "id": "t1-cuando-valltorta",
    "origen": "temario",
    "resumen": "Cuándo: Abrigos de Valltorta",
-   "pregunta": "¿A qué época pertenece: Abrigos de Valltorta?",
+   "pregunta": "¿De qué época son las pinturas de Valltorta?",
    "opciones": [
     "Neolítico",
     "Paleolítico",
@@ -971,7 +971,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Venus de Willendorf",
    "img": "img/rt/willendorf-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Venus de Willendorf",
     "Venus de Laussel",
@@ -984,7 +984,7 @@
    "id": "t1-donde-willendorf",
    "origen": "temario",
    "resumen": "Dónde: Venus de Willendorf",
-   "pregunta": "¿Dónde está o se encontró: Venus de Willendorf?",
+   "pregunta": "¿Dónde se conserva la Venus de Willendorf?",
    "opciones": [
     "Austria (Museo de Historia Natural de Viena)",
     "Dordoña (Francia)",
@@ -997,7 +997,7 @@
    "id": "t1-cuando-willendorf",
    "origen": "temario",
    "resumen": "Cuándo: Venus de Willendorf",
-   "pregunta": "¿A qué época pertenece: Venus de Willendorf?",
+   "pregunta": "¿De qué época es la Venus de Willendorf?",
    "opciones": [
     "Paleolítico",
     "Neolítico",
@@ -1011,7 +1011,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Venus de Laussel",
    "img": "img/rt/laussel-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Venus de Laussel",
     "Venus de Willendorf",
@@ -1024,7 +1024,7 @@
    "id": "t1-donde-laussel",
    "origen": "temario",
    "resumen": "Dónde: Venus de Laussel",
-   "pregunta": "¿Dónde está o se encontró: Venus de Laussel?",
+   "pregunta": "¿Dónde se encontró la Venus de Laussel?",
    "opciones": [
     "Dordoña (Francia)",
     "Austria (Museo de Historia Natural de Viena)",
@@ -1037,7 +1037,7 @@
    "id": "t1-cuando-laussel",
    "origen": "temario",
    "resumen": "Cuándo: Venus de Laussel",
-   "pregunta": "¿A qué época pertenece: Venus de Laussel?",
+   "pregunta": "¿De qué época es la Venus de Laussel?",
    "opciones": [
     "Paleolítico",
     "Neolítico",
@@ -1051,7 +1051,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Propulsor del bisonte",
    "img": "img/rt/propulsor-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Propulsor del bisonte",
     "Abrigos de Valltorta",
@@ -1064,7 +1064,7 @@
    "id": "t1-donde-propulsor",
    "origen": "temario",
    "resumen": "Dónde: Propulsor del bisonte",
-   "pregunta": "¿Dónde está o se encontró: Propulsor del bisonte?",
+   "pregunta": "¿Dónde se encontró el propulsor del bisonte?",
    "opciones": [
     "La Madeleine, Dordoña (Francia)",
     "Santillana del Mar (Cantabria)",
@@ -1077,7 +1077,7 @@
    "id": "t1-cuando-propulsor",
    "origen": "temario",
    "resumen": "Cuándo: Propulsor del bisonte",
-   "pregunta": "¿A qué época pertenece: Propulsor del bisonte?",
+   "pregunta": "¿De qué época es el propulsor del bisonte?",
    "opciones": [
     "Paleolítico",
     "Neolítico",
@@ -1091,7 +1091,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Cerámica cardial",
    "img": "img/rt/cardial-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Cerámica cardial",
     "Vaso campaniforme",
@@ -1104,7 +1104,7 @@
    "id": "t1-donde-cardial",
    "origen": "temario",
    "resumen": "Dónde: Cerámica cardial",
-   "pregunta": "¿Dónde está o se encontró: Cerámica cardial?",
+   "pregunta": "¿Dónde se encontró la cerámica cardial?",
    "opciones": [
     "Cueva de la Sarsa (Valencia)",
     "Península Ibérica",
@@ -1117,7 +1117,7 @@
    "id": "t1-cuando-cardial",
    "origen": "temario",
    "resumen": "Cuándo: Cerámica cardial",
-   "pregunta": "¿A qué época pertenece: Cerámica cardial?",
+   "pregunta": "¿De qué época es la cerámica cardial?",
    "opciones": [
     "Neolítico",
     "Paleolítico",
@@ -1131,7 +1131,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Vaso campaniforme",
    "img": "img/rt/campaniforme-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Vaso campaniforme",
     "Cerámica cardial",
@@ -1144,7 +1144,7 @@
    "id": "t1-donde-campaniforme",
    "origen": "temario",
    "resumen": "Dónde: Vaso campaniforme",
-   "pregunta": "¿Dónde está o se encontró: Vaso campaniforme?",
+   "pregunta": "¿Por dónde se extendió el vaso campaniforme?",
    "opciones": [
     "Península Ibérica",
     "Cueva de la Sarsa (Valencia)",
@@ -1157,7 +1157,7 @@
    "id": "t1-cuando-campaniforme",
    "origen": "temario",
    "resumen": "Cuándo: Vaso campaniforme",
-   "pregunta": "¿A qué época pertenece: Vaso campaniforme?",
+   "pregunta": "¿De qué época es el vaso campaniforme?",
    "opciones": [
     "Edad de los Metales",
     "Paleolítico",
@@ -1171,7 +1171,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Los Millares",
    "img": "img/rt/millares-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Los Millares",
     "Castros",
@@ -1184,7 +1184,7 @@
    "id": "t1-donde-millares",
    "origen": "temario",
    "resumen": "Dónde: Los Millares",
-   "pregunta": "¿Dónde está o se encontró: Los Millares?",
+   "pregunta": "¿Dónde está el poblado de Los Millares?",
    "opciones": [
     "Santa Fe de Mondújar (Almería)",
     "Noroeste peninsular (ej.: Santa Tecla, Pontevedra)",
@@ -1197,7 +1197,7 @@
    "id": "t1-cuando-millares",
    "origen": "temario",
    "resumen": "Cuándo: Los Millares",
-   "pregunta": "¿A qué época pertenece: Los Millares?",
+   "pregunta": "¿De qué época es Los Millares?",
    "opciones": [
     "Edad de los Metales",
     "Paleolítico",
@@ -1211,7 +1211,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Castros",
    "img": "img/rt/castro-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Castros",
     "Los Millares",
@@ -1224,7 +1224,7 @@
    "id": "t1-donde-castro",
    "origen": "temario",
    "resumen": "Dónde: Castros",
-   "pregunta": "¿Dónde está o se encontró: Castros?",
+   "pregunta": "¿En qué zona de la Península están los castros?",
    "opciones": [
     "Noroeste peninsular (ej.: Santa Tecla, Pontevedra)",
     "Santa Fe de Mondújar (Almería)",
@@ -1237,7 +1237,7 @@
    "id": "t1-cuando-castro",
    "origen": "temario",
    "resumen": "Cuándo: Castros",
-   "pregunta": "¿A qué época pertenece: Castros?",
+   "pregunta": "¿De qué época son los castros?",
    "opciones": [
     "Edad de los Metales",
     "Paleolítico",
@@ -1251,7 +1251,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Toros de Guisando",
    "img": "img/rt/verracos-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Toros de Guisando",
     "Bicha de Balazote",
@@ -1264,7 +1264,7 @@
    "id": "t1-donde-verracos",
    "origen": "temario",
    "resumen": "Dónde: Toros de Guisando",
-   "pregunta": "¿Dónde está o se encontró: Toros de Guisando?",
+   "pregunta": "¿Dónde están los Toros de Guisando?",
    "opciones": [
     "El Tiemblo (Ávila)",
     "Balazote (Albacete)",
@@ -1277,7 +1277,7 @@
    "id": "t1-cuando-verracos",
    "origen": "temario",
    "resumen": "Cuándo: Toros de Guisando",
-   "pregunta": "¿A qué época pertenece: Toros de Guisando?",
+   "pregunta": "¿De qué época son los Toros de Guisando?",
    "opciones": [
     "Edad de los Metales",
     "Paleolítico",
@@ -1291,7 +1291,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Dama de Elche",
    "img": "img/rt/elche-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Dama de Elche",
     "Gran Dama Oferente",
@@ -1304,7 +1304,7 @@
    "id": "t1-donde-elche",
    "origen": "temario",
    "resumen": "Dónde: Dama de Elche",
-   "pregunta": "¿Dónde está o se encontró: Dama de Elche?",
+   "pregunta": "¿Dónde se encontró la Dama de Elche?",
    "opciones": [
     "La Alcudia (Elche). Hoy en el Museo Arqueológico Nacional",
     "Baza (Granada). Hoy en el Museo Arqueológico Nacional",
@@ -1317,7 +1317,7 @@
    "id": "t1-cuando-elche",
    "origen": "temario",
    "resumen": "Cuándo: Dama de Elche",
-   "pregunta": "¿A qué época pertenece: Dama de Elche?",
+   "pregunta": "¿De qué época es la Dama de Elche?",
    "opciones": [
     "Íberos",
     "Paleolítico",
@@ -1331,7 +1331,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Dama de Baza",
    "img": "img/rt/baza-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Dama de Baza",
     "Gran Dama Oferente",
@@ -1344,7 +1344,7 @@
    "id": "t1-donde-baza",
    "origen": "temario",
    "resumen": "Dónde: Dama de Baza",
-   "pregunta": "¿Dónde está o se encontró: Dama de Baza?",
+   "pregunta": "¿Dónde se encontró la Dama de Baza?",
    "opciones": [
     "Baza (Granada). Hoy en el Museo Arqueológico Nacional",
     "Cerro de los Santos (Albacete). Hoy en el Museo Arqueológico Nacional",
@@ -1357,7 +1357,7 @@
    "id": "t1-cuando-baza",
    "origen": "temario",
    "resumen": "Cuándo: Dama de Baza",
-   "pregunta": "¿A qué época pertenece: Dama de Baza?",
+   "pregunta": "¿De qué época es la Dama de Baza?",
    "opciones": [
     "Íberos",
     "Paleolítico",
@@ -1371,7 +1371,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Gran Dama Oferente",
    "img": "img/rt/oferente-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Gran Dama Oferente",
     "Dama de Baza",
@@ -1384,7 +1384,7 @@
    "id": "t1-donde-oferente",
    "origen": "temario",
    "resumen": "Dónde: Gran Dama Oferente",
-   "pregunta": "¿Dónde está o se encontró: Gran Dama Oferente?",
+   "pregunta": "¿Dónde se encontró la Gran Dama Oferente?",
    "opciones": [
     "Cerro de los Santos (Albacete). Hoy en el Museo Arqueológico Nacional",
     "La Alcudia (Elche). Hoy en el Museo Arqueológico Nacional",
@@ -1397,7 +1397,7 @@
    "id": "t1-cuando-oferente",
    "origen": "temario",
    "resumen": "Cuándo: Gran Dama Oferente",
-   "pregunta": "¿A qué época pertenece: Gran Dama Oferente?",
+   "pregunta": "¿De qué época es la Gran Dama Oferente?",
    "opciones": [
     "Íberos",
     "Paleolítico",
@@ -1411,7 +1411,7 @@
    "origen": "temario",
    "resumen": "Reconocer: Bicha de Balazote",
    "img": "img/rt/bicha-1.webp",
-   "pregunta": "¿Qué aparece en la imagen?",
+   "pregunta": "¿Qué obra es esta?",
    "opciones": [
     "Bicha de Balazote",
     "Toros de Guisando",
@@ -1424,7 +1424,7 @@
    "id": "t1-donde-bicha",
    "origen": "temario",
    "resumen": "Dónde: Bicha de Balazote",
-   "pregunta": "¿Dónde está o se encontró: Bicha de Balazote?",
+   "pregunta": "¿Dónde se encontró la Bicha de Balazote?",
    "opciones": [
     "Balazote (Albacete)",
     "El Tiemblo (Ávila)",
@@ -1437,7 +1437,7 @@
    "id": "t1-cuando-bicha",
    "origen": "temario",
    "resumen": "Cuándo: Bicha de Balazote",
-   "pregunta": "¿A qué época pertenece: Bicha de Balazote?",
+   "pregunta": "¿De qué época es la Bicha de Balazote?",
    "opciones": [
     "Íberos",
     "Paleolítico",
@@ -1449,8 +1449,8 @@
   {
    "id": "t1-hueco-prehistoria",
    "origen": "temario",
-   "resumen": "La Prehistoria termina con la invención de la ….",
-   "pregunta": "Completa: La Prehistoria termina con la invención de la ___.",
+   "resumen": "La Prehistoria termina con la invención de la…",
+   "pregunta": "¿Con qué invento termina la Prehistoria?",
    "opciones": [
     "escritura",
     "agricultura",
@@ -1461,8 +1461,8 @@
   {
    "id": "t1-hueco-nombres",
    "origen": "temario",
-   "resumen": "Neolítico significa «piedra …».",
-   "pregunta": "Completa: Neolítico significa «piedra ___».",
+   "resumen": "Neolítico significa «piedra…».",
+   "pregunta": "¿Qué significa «Neolítico»?",
    "opciones": [
     "nueva",
     "antigua",
@@ -1473,7 +1473,7 @@
   {
    "id": "t1-vf-nomadas",
    "origen": "temario",
-   "resumen": "En el Paleolítico se vivía de la caza y la recolección, de f",
+   "resumen": "En el Paleolítico se vivía de la caza y la recolección…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "En el Paleolítico se vivía de la caza y la recolección, de forma nómada.",
@@ -1485,8 +1485,8 @@
   {
    "id": "t1-hueco-neolitico",
    "origen": "temario",
-   "resumen": "La agricultura y la ganadería aparecen en el ….",
-   "pregunta": "Completa: La agricultura y la ganadería aparecen en el ___.",
+   "resumen": "La agricultura y la ganadería aparecen en el…",
+   "pregunta": "¿En qué época aparecen la agricultura y la ganadería?",
    "opciones": [
     "Neolítico",
     "Paleolítico",
@@ -1497,8 +1497,8 @@
   {
    "id": "t1-hueco-pigmentos",
    "origen": "temario",
-   "resumen": "El color negro se hacía con ….",
-   "pregunta": "Completa: El color negro se hacía con ___.",
+   "resumen": "El color negro se hacía con…",
+   "pregunta": "¿Con qué conseguían el color negro?",
    "opciones": [
     "carbón vegetal",
     "ocre",
@@ -1509,8 +1509,8 @@
   {
    "id": "t1-hueco-aglutinante",
    "origen": "temario",
-   "resumen": "Los pigmentos se mezclaban con ….",
-   "pregunta": "Completa: Los pigmentos se mezclaban con ___.",
+   "resumen": "Los pigmentos se mezclaban con…",
+   "pregunta": "¿Con qué mezclaban los pigmentos para que agarraran?",
    "opciones": [
     "grasa animal",
     "agua de mar",
@@ -1521,8 +1521,8 @@
   {
    "id": "t1-hueco-fc-animales",
    "origen": "temario",
-   "resumen": "Los protagonistas de la pintura franco-cantábrica son ….",
-   "pregunta": "Completa: Los protagonistas de la pintura franco-cantábrica son ___.",
+   "resumen": "Los protagonistas de la pintura franco-cantábrica son…",
+   "pregunta": "¿Quiénes son los protagonistas de la pintura franco-cantábrica?",
    "opciones": [
     "los animales",
     "las personas",
@@ -1533,8 +1533,8 @@
   {
    "id": "t1-hueco-fc-volumen",
    "origen": "temario",
-   "resumen": "Para dar volumen aprovechaban los … de la roca.",
-   "pregunta": "Completa: Para dar volumen aprovechaban los ___ de la roca.",
+   "resumen": "Para dar volumen aprovechaban los… de la roca.",
+   "pregunta": "¿Qué aprovechaban de la roca para dar volumen a las figuras?",
    "opciones": [
     "relieves",
     "agujeros",
@@ -1545,7 +1545,7 @@
   {
    "id": "t1-vf-fc-perfil",
    "origen": "temario",
-   "resumen": "Los animales se pintan de perfil y casi siempre sueltos (yux",
+   "resumen": "Los animales se pintan de perfil y casi siempre sueltos…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "Los animales se pintan de perfil y casi siempre sueltos (yuxtapuestos).",
@@ -1557,8 +1557,8 @@
   {
    "id": "t1-hueco-lugares",
    "origen": "temario",
-   "resumen": "La pintura levantina está en ….",
-   "pregunta": "Completa: La pintura levantina está en ___.",
+   "resumen": "La pintura levantina está en…",
+   "pregunta": "¿En qué sitios se pinta el arte levantino?",
    "opciones": [
     "abrigos rocosos",
     "el fondo de las cuevas",
@@ -1569,8 +1569,8 @@
   {
    "id": "t1-hueco-lev-humano",
    "origen": "temario",
-   "resumen": "El protagonista de la pintura levantina es ….",
-   "pregunta": "Completa: El protagonista de la pintura levantina es ___.",
+   "resumen": "El protagonista de la pintura levantina es…",
+   "pregunta": "¿Quién es el protagonista de la pintura levantina?",
    "opciones": [
     "la figura humana",
     "el bisonte",
@@ -1581,20 +1581,20 @@
   {
    "id": "t1-vf-lev-mono",
    "origen": "temario",
-   "resumen": "La pintura levantina es monocroma (rojo o negro) y las figur",
+   "resumen": "La pintura levantina es monocroma (rojo o negro)…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "La pintura levantina es monocroma (rojo o negro) y las figuras son esquemáticas.",
-    "La pintura levantina es policroma y muy realista.",
-    "En el Paleolítico ya había agricultura y pueblos estables."
+    "La pintura levantina es policroma y muy realista, con figuras de gran tamaño.",
+    "En el Paleolítico ya había agricultura y pueblos estables junto a los ríos."
    ],
    "explicacion": "La pintura levantina es monocroma (rojo o negro) y las figuras son esquemáticas."
   },
   {
    "id": "t1-hueco-magia",
    "origen": "temario",
-   "resumen": "Se cree que las pinturas paleolíticas eran magia para asegurar la ….",
-   "pregunta": "Completa: Se cree que las pinturas paleolíticas eran magia para asegurar la ___.",
+   "resumen": "Se cree que las pinturas paleolíticas eran magia para…",
+   "pregunta": "¿Para asegurar qué se cree que se pintaban las cuevas paleolíticas?",
    "opciones": [
     "caza",
     "lluvia",
@@ -1605,8 +1605,8 @@
   {
    "id": "t1-hueco-altamira-1879",
    "origen": "temario",
-   "resumen": "La cueva de Altamira se descubrió en ….",
-   "pregunta": "Completa: La cueva de Altamira se descubrió en ___.",
+   "resumen": "La cueva de Altamira se descubrió en…",
+   "pregunta": "¿En qué año se descubrió la cueva de Altamira?",
    "opciones": [
     "1879",
     "1902",
@@ -1617,20 +1617,20 @@
   {
    "id": "t1-vf-venus-sentido",
    "origen": "temario",
-   "resumen": "Las Venus se interpretan como ídolos de la fecundidad o de l",
+   "resumen": "Las Venus se interpretan como ídolos de la fecundidad…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "Las Venus se interpretan como ídolos de la fecundidad o de la Gran Madre.",
-    "Las Venus eran retratos de reinas paleolíticas.",
-    "Las Venus se fundían en bronce."
+    "Las Venus eran retratos de reinas paleolíticas hechos por encargo.",
+    "Las Venus se fundían en bronce en talleres del norte de Europa."
    ],
    "explicacion": "Las Venus se interpretan como ídolos de la fecundidad o de la Gran Madre."
   },
   {
    "id": "t1-hueco-venus-material",
    "origen": "temario",
-   "resumen": "Las Venus se hacían en marfil, piedra o ….",
-   "pregunta": "Completa: Las Venus se hacían en marfil, piedra o ___.",
+   "resumen": "Las Venus se hacían en marfil, piedra o…",
+   "pregunta": "Además de marfil y piedra, ¿en qué material se hacían las Venus?",
    "opciones": [
     "arcilla",
     "bronce",
@@ -1641,8 +1641,8 @@
   {
    "id": "t1-hueco-mueble",
    "origen": "temario",
-   "resumen": "Los objetos decorados que se pueden transportar son ….",
-   "pregunta": "Completa: Los objetos decorados que se pueden transportar son ___.",
+   "resumen": "Los objetos decorados que se pueden transportar son…",
+   "pregunta": "¿Cómo se llama el arte hecho sobre objetos que se pueden transportar?",
    "opciones": [
     "arte mueble",
     "arte parietal",
@@ -1653,8 +1653,8 @@
   {
    "id": "t1-hueco-parietal",
    "origen": "temario",
-   "resumen": "Las pinturas en las paredes de las cuevas son arte ….",
-   "pregunta": "Completa: Las pinturas en las paredes de las cuevas son arte ___.",
+   "resumen": "Las pinturas en las paredes de las cuevas son arte…",
+   "pregunta": "¿Cómo se llama el arte pintado en las paredes de las cuevas?",
    "opciones": [
     "parietal",
     "mueble",
@@ -1665,7 +1665,7 @@
   {
    "id": "t1-vf-ceramica",
    "origen": "temario",
-   "resumen": "En el Neolítico la cerámica sirve para guardar los excedente",
+   "resumen": "En el Neolítico la cerámica sirve para guardar…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "En el Neolítico la cerámica sirve para guardar los excedentes de comida.",
@@ -1677,8 +1677,8 @@
   {
    "id": "t1-hueco-museo",
    "origen": "temario",
-   "resumen": "La Dama de Elche se guarda en el ….",
-   "pregunta": "Completa: La Dama de Elche se guarda en el ___.",
+   "resumen": "La Dama de Elche se guarda en el…",
+   "pregunta": "¿En qué museo se guarda la Dama de Elche?",
    "opciones": [
     "Museo Arqueológico Nacional",
     "Museo del Prado",
@@ -1689,36 +1689,36 @@
   {
    "id": "t1-vf-elche-sentido",
    "origen": "temario",
-   "resumen": "La Dama de Elche parece una divinidad con sentido funerario;",
+   "resumen": "La Dama de Elche parece una divinidad con sentido…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "La Dama de Elche parece una divinidad con sentido funerario; quizá era parte de una estatua de cuerpo entero.",
-    "La Dama de Elche es el retrato de una reina romana.",
-    "La agricultura aparece en el Paleolítico."
+    "La Dama de Elche es el retrato de una reina romana que gobernó la zona de Alicante.",
+    "La agricultura aparece en el Paleolítico, cuando los grupos todavía eran nómadas."
    ],
    "explicacion": "La Dama de Elche parece una divinidad con sentido funerario; quizá era parte de una estatua de cuerpo entero."
   },
   {
    "id": "t1-vf-baza-urna",
    "origen": "temario",
-   "resumen": "La Dama de Baza se encontró dentro de una tumba y servía de ",
+   "resumen": "La Dama de Baza se encontró dentro de una tumba y servía…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "La Dama de Baza se encontró dentro de una tumba y servía de urna para cenizas.",
-    "La Dama de Baza decoraba la entrada de un templo.",
-    "El arte parietal son pequeñas figuras talladas."
+    "La Dama de Baza decoraba la entrada de un templo íbero dedicado a la diosa.",
+    "El arte parietal son las pequeñas figuras talladas que se podían transportar."
    ],
    "explicacion": "La Dama de Baza se encontró dentro de una tumba y servía de urna para cenizas."
   },
   {
    "id": "t1-vf-millares-metales",
    "origen": "temario",
-   "resumen": "La cultura de Los Millares es de la Edad de los Metales y ti",
+   "resumen": "La cultura de Los Millares es de la Edad de los Metales…",
    "pregunta": "¿Qué afirmación es correcta?",
    "opciones": [
     "La cultura de Los Millares es de la Edad de los Metales y tiene construcciones fortificadas.",
-    "Los Millares es un poblado paleolítico de cazadores.",
-    "En la pintura franco-cantábrica abundan las escenas con muchas personas."
+    "Los Millares es un poblado paleolítico de cazadores nómadas, sin murallas ni metalurgia.",
+    "En la pintura franco-cantábrica abundan las escenas con muchas personas cazando."
    ],
    "explicacion": "La cultura de Los Millares es de la Edad de los Metales y tiene construcciones fortificadas."
   }
