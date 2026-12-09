@@ -9,6 +9,7 @@ export interface Pregunta {
   fijo?: boolean;
   explicacion: string;
   resumen?: string;
+  img?: string;
   tema: string;
 }
 
@@ -23,7 +24,7 @@ export interface Tema {
 export interface Examen {
   id: string;
   titulo: string;
-  fecha: string;
+  fecha?: string;
   temas: string[];
   preguntasSimulacro: number;
 }
@@ -35,6 +36,7 @@ export interface Asignatura {
   logo: string;
   tono: string;
   proximamente?: boolean;
+  aprender?: boolean;
   temas: Tema[];
   examenes: Examen[];
 }

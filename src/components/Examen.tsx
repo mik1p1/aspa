@@ -1,4 +1,4 @@
-import { BookOpen, Sparkles, Timer } from 'lucide-react';
+import { BookOpen, CalendarClock, Sparkles, Timer } from 'lucide-react';
 import type { Asignatura, Examen } from '../lib/types';
 import { useStore } from '../lib/store';
 import { empezar, sesionDe } from '../lib/acciones';
@@ -10,8 +10,8 @@ export function ExamenCard({ a, e }: { a: Asignatura; e: Examen }) {
   useStore(s => s.sesion);
   useStore(s => s.historial);
   const nums = e.temas.map(t => a.temas.find(x => x.id === t)?.numero).filter((n): n is number => !!n);
-  const cerca = diasHasta(e.fecha) <= 3;
-  const c = chip(e.fecha);
+  const cerca = !!e.fecha && diasHasta(e.fecha) <= 3;
+  const c = e.fecha ? chip(e.fecha) : null;
   const sim = sesionDe(a.id, 'simulacro', e.id);
   const queda = sim ? restante(sim) : null;
   const best = mejor(a.id, 'simulacro', e.id);
@@ -19,11 +19,11 @@ export function ExamenCard({ a, e }: { a: Asignatura; e: Examen }) {
   return (
     <section className="exam glass" aria-labelledby={`ex-${e.id}`}>
       <div className="exam-cab">
-        <span className="exam-chip" aria-hidden="true"><span>{c.m}</span><b className="num">{c.d}</b></span>
+        <span className="exam-chip" aria-hidden="true">{c ? <><span>{c.m}</span><b className="num">{c.d}</b></> : <CalendarClock size={26} className="exam-chip-ico" />}</span>
         <div className="exam-tt">
           <h2 id={`ex-${e.id}`}>{e.titulo}</h2>
-          <p>{diaSemana(e.fecha)}, {listaTemas(nums).toLowerCase()}</p>
-          <span className={cerca ? 'pill' : 'pill is-gray'} data-mode={cerca ? 'repaso' : undefined}>{relativo(e.fecha)}</span>
+          <p>{e.fecha ? `${diaSemana(e.fecha)}, ${listaTemas(nums).toLowerCase()}` : listaTemas(nums)}</p>
+          <span className={cerca ? 'pill' : 'pill is-gray'} data-mode={cerca ? 'repaso' : undefined}>{e.fecha ? relativo(e.fecha) : 'Fecha por confirmar'}</span>
         </div>
       </div>
       <div className="exam-acts">

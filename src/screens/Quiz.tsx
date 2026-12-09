@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
-import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleX, Clock, Eraser, Flag, Sparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleHelp, CircleX, Clock, Eraser, EyeOff, Flag, Sparkles, Undo2, X } from 'lucide-react';
 import type { Asignatura, Pregunta, Sesion } from '../lib/types';
 import { asignatura, indice } from '../lib/data';
 import { store, useStore } from '../lib/store';
@@ -116,6 +116,33 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
     requestAnimationFrame(() => sigRef.current?.focus({ preventScroll: true }));
   };
 
+  const [oculta, setOculta] = useState<{ id: string; s: Pick<Sesion, 'items' | 'resp' | 'i'> } | null>(null);
+  useEffect(() => {
+    if (!oculta) return;
+    const t = setTimeout(() => setOculta(null), 5000);
+    return () => clearTimeout(t);
+  }, [oculta]);
+  const deshacer = () => {
+    if (!oculta) return;
+    store.ocultar(s.asig, 'q:' + oculta.id, false);
+    guardar(oculta.s);
+    setOculta(null);
+  };
+
+  const noMeInteresa = () => {
+    store.ocultar(s.asig, 'q:' + q.id, true);
+    setOculta({ id: q.id, s: { items: s.items, resp: s.resp, i: s.i } });
+    const items = s.items.filter((_, k) => k !== s.i);
+    const resp = s.resp.filter((_, k) => k !== s.i);
+    if (!items.length) {
+      store.setSesion(null);
+      volver(a.id);
+      return;
+    }
+    guardar({ items, resp, i: Math.min(s.i, items.length - 1) });
+    anunciar('Pregunta ocultada.');
+  };
+
   const irA = (k: number) => {
     if (k < 0 || k >= n) return;
     guardar({ i: k });
@@ -212,6 +239,7 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
           <m.div key={s.i} className="qwrap" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20, transition: { duration: 0.12 } }}>
             {q.origen === 'ampliada' && <span className="pill" data-mode="extra"><Sparkles size={13} aria-hidden="true" />Pregunta extra</span>}
             <h1 className="q" id="q" ref={qRef} tabIndex={-1}>{q.pregunta}</h1>
+            {q.img && <img className="q-img" src={q.img} alt="Imagen de la pregunta" decoding="async" />}
             <ul className="opts" role="list" aria-labelledby="q">
               {it.orden.map((o, p) => {
                 let cls = 'opt glass';
@@ -236,6 +264,11 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
                 );
               })}
             </ul>
+            {!final && (
+              <button className="btn btn-plain is-muted blank" onClick={noMeInteresa}>
+                <EyeOff size={16} aria-hidden="true" />No me interesa
+              </button>
+            )}
             {final && sel != null && (
               <button className="btn btn-plain is-muted blank" onClick={() => { const resp = s.resp.slice(); resp[s.i] = null; guardar({ resp }); anunciar('Pregunta en blanco.'); }}>
                 <Eraser size={16} aria-hidden="true" />Dejar en blanco
@@ -275,6 +308,14 @@ function Vista({ s, a, idx }: { s: Sesion; a: Asignatura; idx: Map<string, Pregu
         <AnswerSheet s={s} idx={idx} corregida={false} onIr={k => { setHoja(false); irA(k); }} />
         <button className="btn btn-fill btn-lg btn-block" data-mode="examen" onClick={() => { setHoja(false); entregarConfirmando(); }}><Flag size={18} aria-hidden="true" />Entregar examen</button>
       </Sheet>
+      <AnimatePresence>
+        {oculta && (
+          <m.div className="deshacer glass" role="status" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }} transition={{ duration: 0.18 }}>
+            <EyeOff size={16} aria-hidden="true" /><span>Oculta. Está en Ajustes.</span>
+            <button className="btn btn-sm btn-tint" onClick={deshacer}><Undo2 size={15} aria-hidden="true" />Deshacer</button>
+          </m.div>
+        )}
+      </AnimatePresence>
       <div className="sr-only" aria-live="polite" ref={live} />
     </div>
   );

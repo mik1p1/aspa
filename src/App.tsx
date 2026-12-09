@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
+import { esModo } from './lib/aprender/modos';
 import { AnimatePresence, LazyMotion, MotionConfig, m } from 'motion/react';
 import { useRuta } from './lib/router';
 import { asignatura, cargarCatalogo, indice, useCatalogo } from './lib/data';
@@ -15,7 +16,9 @@ const cargas = {
   Quiz: () => import('./screens/Quiz'),
   Result: () => import('./screens/Result'),
   Progress: () => import('./screens/Progress'),
-  Settings: () => import('./screens/Settings')
+  Settings: () => import('./screens/Settings'),
+  Aprender: () => import('./screens/Aprender'),
+  Museo: () => import('./screens/Museo')
 };
 const Subject = lazy(cargas.Subject);
 const ExamIntro = lazy(cargas.ExamIntro);
@@ -23,6 +26,8 @@ const Quiz = lazy(cargas.Quiz);
 const Result = lazy(cargas.Result);
 const Progress = lazy(cargas.Progress);
 const Settings = lazy(cargas.Settings);
+const Aprender = lazy(cargas.Aprender);
+const Museo = lazy(cargas.Museo);
 const animaciones = () => import('./lib/animaciones').then(r => r.default);
 
 function enReposo(f: () => void) {
@@ -43,6 +48,7 @@ export default function App() {
   const [p0, p1, p2] = ruta;
   const clave = ruta.join('/');
   const pagina = p0 === 'test' || p0 === 'resultado' ? p0 : clave;
+  const asigDe = (id?: string) => catalogo?.asignaturas.find(x => x.id === id && !x.proximamente) ?? null;
   const sesion = useStore(e => e.sesion);
 
   useEffect(() => {
@@ -114,6 +120,15 @@ export default function App() {
     cromo = false;
     tono = 'neutro';
     pantalla = <Quiz />;
+  } else if (p0 === 'aprender') {
+    cromo = false;
+    tono = 'neutro';
+    pantalla = esModo(p2) ? <Aprender asigId={p1} modoId={p2} temaId={ruta[3]} /> : <Aprender asigId={p1} temaId={p2} />;
+  } else if (p0 === 'museo') {
+    const a = asigDe(p1);
+    titulo = 'Mi museo';
+    atras = { href: a ? `#/${a.id}` : '#/', texto: a?.nombre ?? 'Inicio' };
+    pantalla = a?.aprender ? <Museo asig={a} /> : <Estado titulo="Este museo no existe" texto="Vuelve al inicio y elige una asignatura." accion={{ texto: 'Ir al inicio', href: '#/' }} />;
   } else if (p0 === 'resultado') {
     titulo = 'Resultado';
     pantalla = <Result filtro={p1} />;

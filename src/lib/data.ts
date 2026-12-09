@@ -61,11 +61,14 @@ export function fecha(iso: string) {
   return new Date(y, m - 1, d);
 }
 
-export function proximoExamen(cat: Catalogo, hoy = new Date()): { a: Asignatura; e: Examen } | null {
+export type ExamenFechado = Examen & { fecha: string };
+const conFecha = (e: Examen): e is ExamenFechado => !!e.fecha;
+
+export function proximoExamen(cat: Catalogo, hoy = new Date()): { a: Asignatura; e: ExamenFechado } | null {
   const h = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime();
-  let mejor: { a: Asignatura; e: Examen; t: number } | null = null;
+  let mejor: { a: Asignatura; e: ExamenFechado; t: number } | null = null;
   for (const a of cat.asignaturas) {
-    for (const e of a.examenes) {
+    for (const e of a.examenes.filter(conFecha)) {
       const t = fecha(e.fecha).getTime();
       if (t >= h && (!mejor || t < mejor.t)) mejor = { a, e, t };
     }
@@ -103,7 +106,7 @@ export function usePreguntas(a: Asignatura | null) {
 export function proximasFechas(cat: Catalogo, hoy = new Date()) {
   const h = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime();
   return cat.asignaturas
-    .flatMap(a => a.examenes.map(e => ({ a, e, t: fecha(e.fecha).getTime() })))
+    .flatMap(a => a.examenes.filter(conFecha).map(e => ({ a, e, t: fecha(e.fecha).getTime() })))
     .filter(x => x.t >= h)
     .sort((x, y) => x.t - y.t);
 }

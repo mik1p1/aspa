@@ -8,6 +8,7 @@ import { esBase, mejor } from '../lib/quiz';
 import { empezar, sesionDe } from '../lib/acciones';
 import { nota, plural } from '../lib/format';
 import { ExamenCard } from '../components/Examen';
+import { AprenderCard } from '../components/AprenderCard';
 
 export default function Subject({ asig }: { asig: Asignatura }) {
   const qs = usePreguntas(asig);
@@ -31,6 +32,7 @@ export default function Subject({ asig }: { asig: Asignatura }) {
 
       <div className="subject-grid">
         <div className="subject-main">
+          {asig.aprender && <AprenderCard a={asig} />}
           {asig.examenes.map(e => <ExamenCard key={e.id} a={asig} e={e} />)}
         </div>
 

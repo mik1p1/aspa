@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
-import { Accessibility, ChevronDown, Image, Layers, Monitor, Moon, Palette, Smartphone, Sun, Timer, Trash2, Waves } from 'lucide-react';
+import { Accessibility, ChevronDown, ChevronRight, EyeOff, Image, Images, Layers, Monitor, Moon, Palette, Smartphone, Sun, Timer, Trash2, Waves } from 'lucide-react';
 import type { Estilo, Fondo, Paleta, TemaVisual } from '../lib/types';
 import { store, useStore } from '../lib/store';
 import { confirmar } from '../components/Dialog';
+import { Sheet } from '../components/Sheet';
+import { Creditos, ListaOcultas } from '../components/Ocultas';
 
 const FONDOS: { id: Fondo; n: string }[] = [
   { id: 'aurora', n: 'Aurora' },
@@ -48,6 +50,8 @@ function Segmentado<T extends string | number>({ nombre, valor, opciones, onCamb
 export default function Settings() {
   const aj = useStore(e => e.ajustes);
   const [instalar, setInstalar] = useState(false);
+  const [hoja, setHoja] = useState<'ocultas' | 'creditos' | null>(null);
+  const nOcultas = useStore(e => Object.values(e.ocultas).reduce((t, l) => t + l.length, 0));
   const cristal = aj.estilo === 'liquid' || aj.estilo === 'glass';
 
   const borrar = async () => {
@@ -159,6 +163,26 @@ export default function Settings() {
         </ul>
       </section>
 
+      <section aria-labelledby="g-es">
+        <div className="sec-h"><h2 id="g-es">Estudio</h2></div>
+        <ul className="list glass">
+          <li>
+            <button className="row" onClick={() => setHoja('ocultas')}>
+              <span className="tile is-gray"><EyeOff size={17} aria-hidden="true" /></span>
+              <span className="row-t"><b>Preguntas que no te interesan</b><span>{nOcultas ? `${nOcultas} ocultas, puedes recuperarlas` : 'Ninguna oculta'}</span></span>
+              <ChevronRight size={20} className="row-chev" aria-hidden="true" />
+            </button>
+          </li>
+          <li>
+            <button className="row" onClick={() => setHoja('creditos')}>
+              <span className="tile is-gray"><Images size={17} aria-hidden="true" /></span>
+              <span className="row-t"><b>Créditos de las imágenes</b></span>
+              <ChevronRight size={20} className="row-chev" aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+      </section>
+
       <section aria-labelledby="g-ot">
         <div className="sec-h"><h2 id="g-ot">Otros</h2></div>
         <ul className="list glass">
@@ -199,6 +223,12 @@ export default function Settings() {
         </ul>
         <p className="set-note">Tu progreso se guarda solo en este dispositivo. Nadie más puede verlo.</p>
       </section>
+      <Sheet abierto={hoja === 'ocultas'} onCerrar={() => setHoja(null)} titulo="No me interesan">
+        <ListaOcultas />
+      </Sheet>
+      <Sheet abierto={hoja === 'creditos'} onCerrar={() => setHoja(null)} titulo="Créditos de las imágenes">
+        <Creditos />
+      </Sheet>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { Ajustes, Estilo, Fondo, Historial, Paleta, Sesion, Ultimo } from './types';
+import type { Tarjeta } from './aprender/tipos';
 
 const P = 'aspa.v1.';
 const FONDOS: Fondo[] = ['aurora', 'oceano', 'nebulosa', 'grafito'];
@@ -30,6 +31,9 @@ interface Estado {
   ultimo: Ultimo | null;
   historial: Historial[];
   falladas: Record<string, Record<string, number>>;
+  memoria: Record<string, Record<string, Tarjeta>>;
+  ocultas: Record<string, string[]>;
+  dias: string[];
 }
 
 function normalizarAjustes(a: Partial<Ajustes>): Ajustes {
@@ -50,7 +54,10 @@ function cargar(): Estado {
     sesion: read<Sesion | null>('sesion', null),
     ultimo: read<Ultimo | null>('ultimo', null),
     historial: read<Historial[]>('historial', []),
-    falladas: read<Record<string, Record<string, number>>>('falladas', {})
+    falladas: read<Record<string, Record<string, number>>>('falladas', {}),
+    memoria: read<Record<string, Record<string, Tarjeta>>>('memoria', {}),
+    ocultas: read<Record<string, string[]>>('ocultas', {}),
+    dias: read<string[]>('dias', [])
   };
 }
 
@@ -98,9 +105,19 @@ export const store = {
     else f[id] = Date.now();
     set('falladas', { ...estado.falladas, [asig]: f });
   },
+  setTarjeta(asig: string, clave: string, t: Tarjeta) {
+    set('memoria', { ...estado.memoria, [asig]: { ...(estado.memoria[asig] || {}), [clave]: t } });
+  },
+  ocultar(asig: string, clave: string, si: boolean) {
+    const l = (estado.ocultas[asig] || []).filter(x => x !== clave);
+    set('ocultas', { ...estado.ocultas, [asig]: si ? [...l, clave] : l });
+  },
+  marcarDia(iso: string) {
+    if (estado.dias[0] !== iso) set('dias', [iso, ...estado.dias.filter(d => d !== iso)].slice(0, 60));
+  },
   borrarTodo() {
-    for (const k of ['sesion', 'ultimo', 'historial', 'falladas'] as const) write(k, null);
-    estado = { ...cargar(), sesion: null, ultimo: null, historial: [], falladas: {} };
+    for (const k of ['sesion', 'ultimo', 'historial', 'falladas', 'memoria', 'dias'] as const) write(k, null);
+    estado = { ...cargar(), sesion: null, ultimo: null, historial: [], falladas: {}, memoria: {}, dias: [] };
     emitir();
   }
 };

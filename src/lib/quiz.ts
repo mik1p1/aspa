@@ -30,6 +30,11 @@ function item(q: Pregunta): Item {
 }
 
 export const correcta = (q: Pregunta) => q.correcta ?? 0;
+
+export function visibles(asig: string, qs: Pregunta[]) {
+  const ocultas = new Set(store.get().ocultas[asig] || []);
+  return qs.filter(q => !ocultas.has('q:' + q.id));
+}
 export const posCorrecta = (q: Pregunta, it: Item) => it.orden.indexOf(correcta(q));
 
 export async function crear(a: Asignatura, modo: Modo, ref: string | null, ids?: string[] | null): Promise<Sesion> {
@@ -39,12 +44,13 @@ export async function crear(a: Asignatura, modo: Modo, ref: string | null, ids?:
   if (modo === 'simulacro' || modo === 'estudio' || modo === 'ampliado') {
     const ex = a.examenes.find(e => e.id === ref)!;
     contexto = `${ex.titulo} de ${a.nombre}`;
-    const todas = await preguntasDe(a, ex.temas);
+    const temas = ex.temas.filter(t => a.temas.some(x => x.id === t && x.archivo && !x.proximamente));
+    const todas = visibles(a.id, await preguntasDe(a, temas));
     if (modo === 'simulacro') {
       const n = ex.preguntasSimulacro || 20;
-      const porTema = ex.temas.map(t => barajar(todas.filter(q => q.tema === t && esBase(q))));
-      const cupo = ex.temas.map(() => Math.floor(n / ex.temas.length));
-      barajar(ex.temas.map((_, i) => i)).slice(0, n % ex.temas.length).forEach(i => { cupo[i]++; });
+      const porTema = temas.map(t => barajar(todas.filter(q => q.tema === t && esBase(q))));
+      const cupo = temas.map(() => Math.floor(n / temas.length));
+      barajar(temas.map((_, i) => i)).slice(0, n % temas.length).forEach(i => { cupo[i]++; });
       qs = porTema.flatMap((l, i) => l.slice(0, cupo[i]));
       const min = store.get().ajustes.minutos;
       if (min > 0) limite = min * 60000;
@@ -54,7 +60,7 @@ export async function crear(a: Asignatura, modo: Modo, ref: string | null, ids?:
   } else if (modo === 'tema' || modo === 'tema-ampliado') {
     const t = a.temas.find(x => x.id === ref)!;
     contexto = `Tema ${t.numero}: ${t.titulo}`;
-    const todas = await preguntasDe(a, [t.id]);
+    const todas = visibles(a.id, await preguntasDe(a, [t.id]));
     qs = modo === 'tema' ? todas.filter(esBase) : todas;
   } else {
     const idx = await indice(a);

@@ -1,4 +1,4 @@
-const CACHE = 'aspa-v5';
+const CACHE = 'aspa-v6';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'data/catalogo.json', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

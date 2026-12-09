@@ -2,8 +2,8 @@ import type { Transition, Variants } from 'motion/react';
 
 export type Dir = 'tab' | 'push' | 'pop' | 'up' | 'down';
 
-const nivel = (p0?: string) => (!p0 || p0 === 'progreso' || p0 === 'ajustes' ? 0 : p0 === 'resultado' ? 2 : p0 === 'simulacro' ? 3 : p0 === 'test' ? 4 : 1);
-const modal = (p0?: string) => p0 === 'simulacro' || p0 === 'test';
+const nivel = (p0?: string) => (!p0 || p0 === 'progreso' || p0 === 'ajustes' ? 0 : p0 === 'resultado' || p0 === 'museo' ? 2 : p0 === 'simulacro' ? 3 : p0 === 'test' || p0 === 'aprender' ? 4 : 1);
+const modal = (p0?: string) => p0 === 'simulacro' || p0 === 'test' || p0 === 'aprender';
 
 export function direccion(antes: string | undefined, ahora: string | undefined): Dir {
   if (!modal(antes) && modal(ahora)) return 'up';

@@ -1,7 +1,7 @@
 import { m } from 'motion/react';
 import { CalendarDays, CalendarRange, ChevronRight, Play, RotateCcw, Trash2 } from 'lucide-react';
-import type { Asignatura, Catalogo, Examen } from '../lib/types';
-import { asignatura, proximasFechas, proximoExamen } from '../lib/data';
+import type { Asignatura, Catalogo } from '../lib/types';
+import { asignatura, proximasFechas, proximoExamen, type ExamenFechado } from '../lib/data';
 import { useStore, store } from '../lib/store';
 import { MODOS } from '../lib/quiz';
 import { empezar, sesionDe } from '../lib/acciones';
@@ -71,7 +71,7 @@ export default function Home({ catalogo }: { catalogo: Catalogo }) {
   );
 }
 
-function ExamenWidget({ a, e }: { a: Asignatura; e: Examen }) {
+function ExamenWidget({ a, e }: { a: Asignatura; e: ExamenFechado }) {
   useStore(s => s.sesion);
   const sim = sesionDe(a.id, 'simulacro', e.id);
   return (

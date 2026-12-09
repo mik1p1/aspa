@@ -1,0 +1,1136 @@
+{
+ "id": "t2",
+ "grupos": {
+  "piedras": "Menhires y sus conjuntos",
+  "sepulcros": "Sepulcros megalíticos",
+  "talayotica": "Cultura talayótica (Baleares)",
+  "templos": "Templos megalíticos"
+ },
+ "fichas": [
+  {
+   "id": "menhir",
+   "nombre": "Menhir",
+   "grupo": "piedras",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/menhir-1.webp",
+    "img/rt/menhir-2.webp",
+    "img/rt/menhir-3.webp"
+   ],
+   "que": "Una gran piedra clavada en vertical",
+   "donde": "Europa atlántica (Bretaña, Galicia…)",
+   "cuando": "Neolítico",
+   "anio": -4500,
+   "clave": "**Una sola piedra** larga **hincada** en el suelo. Señalaba lugares de **culto** u **observación astronómica**."
+  },
+  {
+   "id": "alineamiento",
+   "nombre": "Alineamiento de Carnac",
+   "grupo": "piedras",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/alineamiento-1.webp",
+    "img/rt/alineamiento-2.webp",
+    "img/rt/alineamiento-3.webp"
+   ],
+   "que": "Menhires puestos en filas",
+   "donde": "Carnac (Bretaña, Francia)",
+   "cuando": "Neolítico",
+   "anio": -4500,
+   "clave": "Cientos de menhires colocados **en filas**. Carnac es el alineamiento **más importante**."
+  },
+  {
+   "id": "cromlech",
+   "nombre": "Crómlech de Stonehenge",
+   "grupo": "piedras",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/cromlech-1.webp",
+    "img/rt/cromlech-2.webp",
+    "img/rt/cromlech-3.webp"
+   ],
+   "que": "Menhires puestos en círculo",
+   "donde": "Salisbury (Inglaterra)",
+   "cuando": "Neolítico, desde 3.000 a. C.",
+   "anio": -3000,
+   "clave": "Menhires **en círculo**. Stonehenge, con sus **dinteles**, servía de **observatorio** ligado al calendario agrícola."
+  },
+  {
+   "id": "locmariaquer",
+   "nombre": "Gran Menhir de Locmariaquer",
+   "grupo": "piedras",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/locmariaquer-1.webp",
+    "img/rt/locmariaquer-2.webp"
+   ],
+   "que": "Menhir gigante, hoy partido",
+   "donde": "Bretaña (Francia)",
+   "cuando": "Neolítico",
+   "anio": -4500,
+   "clave": "Medía **21 metros** y se veía desde muchos sitios. Hoy está **roto en el suelo**."
+  },
+  {
+   "id": "dolmen",
+   "nombre": "Dolmen",
+   "grupo": "sepulcros",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/dolmen-1.webp",
+    "img/rt/dolmen-2.webp",
+    "img/rt/dolmen-3.webp"
+   ],
+   "que": "Tumba de grandes losas",
+   "donde": "Ej.: Pedra Gentil (Vallgorguina, Barcelona)",
+   "cuando": "Neolítico",
+   "anio": -4000,
+   "clave": "**Losas de pie** y una **losa encima**: una **cámara** sin corredor. Era una **tumba colectiva**, tapada con un **túmulo**.",
+   "zona": {
+    "foto": 0,
+    "texto": "la losa de cubierta",
+    "puntos": [
+     {
+      "x": 40,
+      "y": 30,
+      "r": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "corredor",
+   "nombre": "Sepulcro de corredor",
+   "grupo": "sepulcros",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/corredor-1.webp",
+    "img/rt/corredor-2.webp",
+    "img/rt/corredor-3.webp"
+   ],
+   "que": "Tumba con pasillo y cámara",
+   "donde": "Ej.: Cueva de Menga (Antequera, Málaga)",
+   "cuando": "Neolítico, hacia 3.700 a. C.",
+   "anio": -3700,
+   "clave": "Un **pasillo (corredor)** lleva hasta la **cámara** funeraria."
+  },
+  {
+   "id": "tholos",
+   "nombre": "Tholos",
+   "grupo": "sepulcros",
+   "periodo": "metales",
+   "fotos": [
+    "img/rt/tholos-1.webp",
+    "img/rt/tholos-2.webp"
+   ],
+   "que": "Tumba de falsa cúpula",
+   "donde": "Ej.: El Romeral (Antequera) y Los Millares",
+   "cuando": "Edad del Cobre",
+   "anio": -2500,
+   "clave": "Cámara **redonda** cubierta con **hiladas de piedra** que se van cerrando: una **falsa cúpula**."
+  },
+  {
+   "id": "talayot",
+   "nombre": "Talayot",
+   "grupo": "talayotica",
+   "periodo": "metales",
+   "fotos": [
+    "img/rt/talayot-1.webp",
+    "img/rt/talayot-2.webp",
+    "img/rt/talayot-3.webp"
+   ],
+   "que": "Torre de piedra",
+   "donde": "Menorca y Mallorca (ej.: Talatí de Dalt)",
+   "cuando": "Edad de los Metales",
+   "anio": -1000,
+   "clave": "**Torre** de piedra con forma de **tronco de pirámide o cono**. Función **defensiva**."
+  },
+  {
+   "id": "naveta",
+   "nombre": "Naveta des Tudons",
+   "grupo": "talayotica",
+   "periodo": "metales",
+   "fotos": [
+    "img/rt/naveta-1.webp",
+    "img/rt/naveta-2.webp"
+   ],
+   "que": "Tumba con forma de barco",
+   "donde": "Ciutadella (Menorca)",
+   "cuando": "Edad del Bronce",
+   "anio": -1200,
+   "clave": "**Tumba colectiva** con forma de **barco boca abajo** (nave invertida).",
+   "zona": {
+    "foto": 0,
+    "texto": "la entrada",
+    "puntos": [
+     {
+      "x": 37,
+      "y": 72,
+      "r": 9
+     }
+    ]
+   }
+  },
+  {
+   "id": "taula",
+   "nombre": "Taula de Torralba",
+   "grupo": "talayotica",
+   "periodo": "metales",
+   "fotos": [
+    "img/rt/taula-1.webp",
+    "img/rt/taula-2.webp",
+    "img/rt/taula-3.webp"
+   ],
+   "que": "Dos losas en forma de T",
+   "donde": "Alaior (Menorca)",
+   "cuando": "Edad de los Metales",
+   "anio": -800,
+   "clave": "Una **losa horizontal** sobre otra **vertical**: forma de **T**, como una **mesa**. Uso **ritual**.",
+   "zona": {
+    "foto": 0,
+    "texto": "la losa horizontal",
+    "puntos": [
+     {
+      "x": 50,
+      "y": 16,
+      "r": 14
+     }
+    ]
+   }
+  },
+  {
+   "id": "malta",
+   "nombre": "Templos de Malta",
+   "grupo": "templos",
+   "periodo": "neolitico",
+   "fotos": [
+    "img/rt/malta-1.webp",
+    "img/rt/malta-2.webp"
+   ],
+   "que": "Templo megalítico",
+   "donde": "Malta (Mnajdra, Hagar Qim)",
+   "cuando": "Neolítico",
+   "anio": -3400,
+   "clave": "**Templos megalíticos**: centros de **culto** con ritos de fertilidad, del más allá y de los astros."
+  }
+ ],
+ "hechos": [
+  {
+   "id": "megalito",
+   "texto": "**Megalito** viene del griego: *mega* = **grande** y *lithos* = **piedra**.",
+   "falso": "Megalito significa «piedra de los muertos».",
+   "hueco": {
+    "texto": "Megalito significa «piedra ___».",
+    "ok": "grande",
+    "malas": [
+     "sagrada",
+     "antigua"
+    ]
+   }
+  },
+  {
+   "id": "fenomeno",
+   "texto": "El megalitismo es un **fenómeno constructivo**: construir con grandes piedras. No es una moda.",
+   "falso": "El megalitismo fue una moda que duró un solo siglo."
+  },
+  {
+   "id": "fines",
+   "texto": "Los megalitos tenían fines **funerarios**, de **culto** o **rituales**.",
+   "falso": "Los megalitos eran casas para vivir."
+  },
+  {
+   "id": "cronologia",
+   "texto": "Se construyeron del **V milenio** al **II milenio a. C.**",
+   "falso": "Los megalitos se construyeron en época romana.",
+   "hueco": {
+    "texto": "Los primeros megalitos son del ___ milenio a. C.",
+    "ok": "V",
+    "malas": [
+     "II",
+     "X"
+    ]
+   }
+  },
+  {
+   "id": "neolitico",
+   "texto": "En Europa el megalitismo empieza en el **Neolítico**.",
+   "falso": "En Europa el megalitismo empieza en la Edad del Hierro.",
+   "hueco": {
+    "texto": "El megalitismo empieza en Europa en el ___.",
+    "ok": "Neolítico",
+    "malas": [
+     "Paleolítico",
+     "Edad del Hierro"
+    ]
+   }
+  },
+  {
+   "id": "colectivas",
+   "texto": "La mayoría son **tumbas colectivas**: se enterraba a muchas personas, con su **ajuar**, a lo largo del tiempo.",
+   "falso": "En cada megalito se enterraba a una sola persona.",
+   "hueco": {
+    "texto": "Los sepulcros megalíticos eran tumbas ___.",
+    "ok": "colectivas",
+    "malas": [
+     "individuales",
+     "de reyes"
+    ]
+   }
+  },
+  {
+   "id": "tumulo",
+   "texto": "Casi siempre la tumba estaba tapada con un **túmulo** de tierra y piedras.",
+   "falso": "Los sepulcros siempre quedaban al aire libre.",
+   "hueco": {
+    "texto": "El montón de tierra que tapa el sepulcro es el ___.",
+    "ok": "túmulo",
+    "malas": [
+     "peristalito",
+     "menhir"
+    ]
+   }
+  },
+  {
+   "id": "peristalito",
+   "texto": "El **peristalito** es un círculo de **piedras pequeñas** que rodea y señala la tumba.",
+   "falso": "El peristalito es la losa que hace de techo.",
+   "hueco": {
+    "texto": "El círculo de piedras pequeñas alrededor de la tumba es el ___.",
+    "ok": "peristalito",
+    "malas": [
+     "túmulo",
+     "dintel"
+    ]
+   }
+  },
+  {
+   "id": "artajona",
+   "texto": "Algunos sepulcros tenían **ventanas** para seguir metiendo ajuares (Artajona, Navarra).",
+   "falso": "Los sepulcros se cerraban para siempre tras el primer entierro."
+  },
+  {
+   "id": "menga",
+   "texto": "La **Cueva de Menga** (Antequera) es un ejemplo de **sepulcro de corredor**.",
+   "falso": "La Cueva de Menga es una pintura paleolítica.",
+   "hueco": {
+    "texto": "La Cueva de Menga está en ___.",
+    "ok": "Antequera (Málaga)",
+    "malas": [
+     "Santillana del Mar",
+     "Menorca"
+    ]
+   },
+   "ficha": "corredor"
+  },
+  {
+   "id": "teorias",
+   "texto": "Sobre su origen hay tesis **orientalistas** (vino de Oriente) y **occidentalistas** (nació en el Atlántico).",
+   "falso": "Todos los expertos creen que el megalitismo nació en Egipto.",
+   "hueco": {
+    "texto": "Las tesis que dicen que nació en el Atlántico son las ___.",
+    "ok": "occidentalistas",
+    "malas": [
+     "orientalistas",
+     "mediterráneas"
+    ]
+   }
+  },
+  {
+   "id": "atlantico",
+   "texto": "Los megalitos **más antiguos** están en la **costa atlántica** (Portugal, Bretaña), desde el **4.800 a. C.**",
+   "falso": "Los megalitos más antiguos están en Egipto.",
+   "hueco": {
+    "texto": "Los megalitos más antiguos están en ___.",
+    "ok": "la costa atlántica",
+    "malas": [
+     "Egipto",
+     "Grecia"
+    ]
+   }
+  },
+  {
+   "id": "galicia",
+   "texto": "En la Península, las fechas más antiguas están en **Galicia** y en la **fachada atlántica**.",
+   "falso": "En la Península los megalitos más antiguos están en Baleares."
+  },
+  {
+   "id": "fin",
+   "texto": "Hacia el **2.500 a. C.** se dejan de construir, por la llegada de la **metalurgia** y los jefes individuales.",
+   "falso": "Se dejaron de construir porque se acabó la piedra.",
+   "hueco": {
+    "texto": "Se dejan de construir megalitos por la llegada de la ___.",
+    "ok": "metalurgia",
+    "malas": [
+     "agricultura",
+     "escritura"
+    ]
+   }
+  },
+  {
+   "id": "visibles",
+   "texto": "Los megalitos se hacían para **verse**: en fronteras, rutas de trashumancia, cimas o junto a ríos.",
+   "falso": "Los megalitos se escondían en lugares ocultos."
+  },
+  {
+   "id": "territorio",
+   "texto": "Se interpretan como símbolo de **unión del grupo** y de **posesión del territorio**.",
+   "falso": "Los megalitos demostraban el poder de un rey."
+  },
+  {
+   "id": "talayotica",
+   "texto": "La cultura **talayótica** es de las **Islas Baleares**, en la Edad de los Metales.",
+   "falso": "La cultura talayótica es de Galicia.",
+   "hueco": {
+    "texto": "La cultura talayótica es de ___.",
+    "ok": "las Islas Baleares",
+    "malas": [
+     "Galicia",
+     "Canarias"
+    ]
+   }
+  },
+  {
+   "id": "henge",
+   "texto": "Un **henge** es un gran **recinto ritual** marcado por un círculo de menhires.",
+   "falso": "Un henge es una tumba con corredor."
+  }
+ ],
+ "secuencias": [
+  {
+   "id": "fases",
+   "titulo": "Ordena las fases para construir un megalito",
+   "pasos": [
+    "Elegir el lugar",
+    "Preparar el terreno con el arado",
+    "Encender la hoguera fundacional",
+    "Construir la cámara funeraria",
+    "Cubrirlo con el túmulo",
+    "Señalizarlo con menhir o peristalito",
+    "Reutilizar la tumba"
+   ]
+  }
+ ],
+ "gemelos": [
+  {
+   "a": "dolmen",
+   "b": "corredor",
+   "diferencia": "El dolmen es **solo una cámara**. El sepulcro de corredor tiene además un **pasillo** de entrada."
+  },
+  {
+   "a": "alineamiento",
+   "b": "cromlech",
+   "diferencia": "En el alineamiento los menhires van **en filas**. En el crómlech van **en círculo**."
+  },
+  {
+   "a": "menhir",
+   "b": "taula",
+   "diferencia": "El menhir es **una sola piedra** de pie. La taula son **dos piedras en forma de T**."
+  },
+  {
+   "a": "talayot",
+   "b": "naveta",
+   "diferencia": "El talayot es una **torre defensiva**. La naveta es una **tumba** con forma de **barco boca abajo**."
+  },
+  {
+   "a": "tholos",
+   "b": "corredor",
+   "diferencia": "El tholos tiene una cámara **redonda con falsa cúpula** de piedras pequeñas. El sepulcro de corredor se cubre con **grandes losas**."
+  }
+ ],
+ "clasificaciones": [
+  {
+   "id": "piedra-sepulcro",
+   "pregunta": "¿Piedras de pie o sepulcro?",
+   "cajas": [
+    {
+     "nombre": "Menhires",
+     "grupos": [
+      "piedras"
+     ]
+    },
+    {
+     "nombre": "Sepulcros",
+     "grupos": [
+      "sepulcros"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "europa-baleares",
+   "pregunta": "¿Megalitismo europeo o talayótico?",
+   "cajas": [
+    {
+     "nombre": "Europa",
+     "grupos": [
+      "piedras",
+      "sepulcros"
+     ]
+    },
+    {
+     "nombre": "Baleares",
+     "grupos": [
+      "talayotica"
+     ]
+    }
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "t2-img-menhir",
+   "origen": "temario",
+   "resumen": "Reconocer: Menhir",
+   "img": "img/rt/menhir-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Menhir",
+    "Alineamiento de Carnac",
+    "Gran Menhir de Locmariaquer",
+    "Crómlech de Stonehenge"
+   ],
+   "explicacion": "Una sola piedra larga hincada en el suelo. Señalaba lugares de culto u observación astronómica."
+  },
+  {
+   "id": "t2-donde-menhir",
+   "origen": "temario",
+   "resumen": "Dónde: Menhir",
+   "pregunta": "¿Dónde está o se encontró: Menhir?",
+   "opciones": [
+    "Europa atlántica (Bretaña, Galicia…)",
+    "Salisbury (Inglaterra)",
+    "Carnac (Bretaña, Francia)",
+    "Bretaña (Francia)"
+   ],
+   "explicacion": "Menhir: Europa atlántica (Bretaña, Galicia…). Una sola piedra larga hincada en el suelo. Señalaba lugares de culto u observación astronómica."
+  },
+  {
+   "id": "t2-cuando-menhir",
+   "origen": "temario",
+   "resumen": "Cuándo: Menhir",
+   "pregunta": "¿A qué época pertenece: Menhir?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Menhir: Neolítico."
+  },
+  {
+   "id": "t2-img-alineamiento",
+   "origen": "temario",
+   "resumen": "Reconocer: Alineamiento de Carnac",
+   "img": "img/rt/alineamiento-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Alineamiento de Carnac",
+    "Gran Menhir de Locmariaquer",
+    "Menhir",
+    "Crómlech de Stonehenge"
+   ],
+   "explicacion": "Cientos de menhires colocados en filas. Carnac es el alineamiento más importante."
+  },
+  {
+   "id": "t2-donde-alineamiento",
+   "origen": "temario",
+   "resumen": "Dónde: Alineamiento de Carnac",
+   "pregunta": "¿Dónde está o se encontró: Alineamiento de Carnac?",
+   "opciones": [
+    "Carnac (Bretaña, Francia)",
+    "Salisbury (Inglaterra)",
+    "Bretaña (Francia)",
+    "Europa atlántica (Bretaña, Galicia…)"
+   ],
+   "explicacion": "Alineamiento de Carnac: Carnac (Bretaña, Francia). Cientos de menhires colocados en filas. Carnac es el alineamiento más importante."
+  },
+  {
+   "id": "t2-cuando-alineamiento",
+   "origen": "temario",
+   "resumen": "Cuándo: Alineamiento de Carnac",
+   "pregunta": "¿A qué época pertenece: Alineamiento de Carnac?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Alineamiento de Carnac: Neolítico."
+  },
+  {
+   "id": "t2-img-cromlech",
+   "origen": "temario",
+   "resumen": "Reconocer: Crómlech de Stonehenge",
+   "img": "img/rt/cromlech-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Crómlech de Stonehenge",
+    "Menhir",
+    "Alineamiento de Carnac",
+    "Gran Menhir de Locmariaquer"
+   ],
+   "explicacion": "Menhires en círculo. Stonehenge, con sus dinteles, servía de observatorio ligado al calendario agrícola."
+  },
+  {
+   "id": "t2-donde-cromlech",
+   "origen": "temario",
+   "resumen": "Dónde: Crómlech de Stonehenge",
+   "pregunta": "¿Dónde está o se encontró: Crómlech de Stonehenge?",
+   "opciones": [
+    "Salisbury (Inglaterra)",
+    "Europa atlántica (Bretaña, Galicia…)",
+    "Bretaña (Francia)",
+    "Carnac (Bretaña, Francia)"
+   ],
+   "explicacion": "Crómlech de Stonehenge: Salisbury (Inglaterra). Menhires en círculo. Stonehenge, con sus dinteles, servía de observatorio ligado al calendario agrícola."
+  },
+  {
+   "id": "t2-cuando-cromlech",
+   "origen": "temario",
+   "resumen": "Cuándo: Crómlech de Stonehenge",
+   "pregunta": "¿A qué época pertenece: Crómlech de Stonehenge?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Crómlech de Stonehenge: Neolítico, desde 3.000 a. C.."
+  },
+  {
+   "id": "t2-img-locmariaquer",
+   "origen": "temario",
+   "resumen": "Reconocer: Gran Menhir de Locmariaquer",
+   "img": "img/rt/locmariaquer-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Gran Menhir de Locmariaquer",
+    "Alineamiento de Carnac",
+    "Crómlech de Stonehenge",
+    "Menhir"
+   ],
+   "explicacion": "Medía 21 metros y se veía desde muchos sitios. Hoy está roto en el suelo."
+  },
+  {
+   "id": "t2-donde-locmariaquer",
+   "origen": "temario",
+   "resumen": "Dónde: Gran Menhir de Locmariaquer",
+   "pregunta": "¿Dónde está o se encontró: Gran Menhir de Locmariaquer?",
+   "opciones": [
+    "Bretaña (Francia)",
+    "Carnac (Bretaña, Francia)",
+    "Salisbury (Inglaterra)",
+    "Europa atlántica (Bretaña, Galicia…)"
+   ],
+   "explicacion": "Gran Menhir de Locmariaquer: Bretaña (Francia). Medía 21 metros y se veía desde muchos sitios. Hoy está roto en el suelo."
+  },
+  {
+   "id": "t2-cuando-locmariaquer",
+   "origen": "temario",
+   "resumen": "Cuándo: Gran Menhir de Locmariaquer",
+   "pregunta": "¿A qué época pertenece: Gran Menhir de Locmariaquer?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Gran Menhir de Locmariaquer: Neolítico."
+  },
+  {
+   "id": "t2-img-dolmen",
+   "origen": "temario",
+   "resumen": "Reconocer: Dolmen",
+   "img": "img/rt/dolmen-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Dolmen",
+    "Tholos",
+    "Sepulcro de corredor",
+    "Talayot"
+   ],
+   "explicacion": "Losas de pie y una losa encima: una cámara sin corredor. Era una tumba colectiva, tapada con un túmulo."
+  },
+  {
+   "id": "t2-donde-dolmen",
+   "origen": "temario",
+   "resumen": "Dónde: Dolmen",
+   "pregunta": "¿Dónde está o se encontró: Dolmen?",
+   "opciones": [
+    "Ej.: Pedra Gentil (Vallgorguina, Barcelona)",
+    "Ej.: Cueva de Menga (Antequera, Málaga)",
+    "Ej.: El Romeral (Antequera) y Los Millares",
+    "Salisbury (Inglaterra)"
+   ],
+   "explicacion": "Dolmen: Ej.: Pedra Gentil (Vallgorguina, Barcelona). Losas de pie y una losa encima: una cámara sin corredor. Era una tumba colectiva, tapada con un túmulo."
+  },
+  {
+   "id": "t2-cuando-dolmen",
+   "origen": "temario",
+   "resumen": "Cuándo: Dolmen",
+   "pregunta": "¿A qué época pertenece: Dolmen?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Dolmen: Neolítico."
+  },
+  {
+   "id": "t2-img-corredor",
+   "origen": "temario",
+   "resumen": "Reconocer: Sepulcro de corredor",
+   "img": "img/rt/corredor-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Sepulcro de corredor",
+    "Tholos",
+    "Dolmen",
+    "Taula de Torralba"
+   ],
+   "explicacion": "Un pasillo (corredor) lleva hasta la cámara funeraria."
+  },
+  {
+   "id": "t2-donde-corredor",
+   "origen": "temario",
+   "resumen": "Dónde: Sepulcro de corredor",
+   "pregunta": "¿Dónde está o se encontró: Sepulcro de corredor?",
+   "opciones": [
+    "Ej.: Cueva de Menga (Antequera, Málaga)",
+    "Ej.: Pedra Gentil (Vallgorguina, Barcelona)",
+    "Ej.: El Romeral (Antequera) y Los Millares",
+    "Carnac (Bretaña, Francia)"
+   ],
+   "explicacion": "Sepulcro de corredor: Ej.: Cueva de Menga (Antequera, Málaga). Un pasillo (corredor) lleva hasta la cámara funeraria."
+  },
+  {
+   "id": "t2-cuando-corredor",
+   "origen": "temario",
+   "resumen": "Cuándo: Sepulcro de corredor",
+   "pregunta": "¿A qué época pertenece: Sepulcro de corredor?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Sepulcro de corredor: Neolítico, hacia 3.700 a. C.."
+  },
+  {
+   "id": "t2-img-tholos",
+   "origen": "temario",
+   "resumen": "Reconocer: Tholos",
+   "img": "img/rt/tholos-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Tholos",
+    "Dolmen",
+    "Sepulcro de corredor",
+    "Taula de Torralba"
+   ],
+   "explicacion": "Cámara redonda cubierta con hiladas de piedra que se van cerrando: una falsa cúpula."
+  },
+  {
+   "id": "t2-donde-tholos",
+   "origen": "temario",
+   "resumen": "Dónde: Tholos",
+   "pregunta": "¿Dónde está o se encontró: Tholos?",
+   "opciones": [
+    "Ej.: El Romeral (Antequera) y Los Millares",
+    "Ej.: Cueva de Menga (Antequera, Málaga)",
+    "Ej.: Pedra Gentil (Vallgorguina, Barcelona)",
+    "Ciutadella (Menorca)"
+   ],
+   "explicacion": "Tholos: Ej.: El Romeral (Antequera) y Los Millares. Cámara redonda cubierta con hiladas de piedra que se van cerrando: una falsa cúpula."
+  },
+  {
+   "id": "t2-cuando-tholos",
+   "origen": "temario",
+   "resumen": "Cuándo: Tholos",
+   "pregunta": "¿A qué época pertenece: Tholos?",
+   "opciones": [
+    "Edad de los Metales",
+    "Paleolítico",
+    "Neolítico",
+    "Íberos"
+   ],
+   "explicacion": "Tholos: Edad del Cobre."
+  },
+  {
+   "id": "t2-img-talayot",
+   "origen": "temario",
+   "resumen": "Reconocer: Talayot",
+   "img": "img/rt/talayot-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Talayot",
+    "Taula de Torralba",
+    "Naveta des Tudons",
+    "Sepulcro de corredor"
+   ],
+   "explicacion": "Torre de piedra con forma de tronco de pirámide o cono. Función defensiva."
+  },
+  {
+   "id": "t2-donde-talayot",
+   "origen": "temario",
+   "resumen": "Dónde: Talayot",
+   "pregunta": "¿Dónde está o se encontró: Talayot?",
+   "opciones": [
+    "Menorca y Mallorca (ej.: Talatí de Dalt)",
+    "Ciutadella (Menorca)",
+    "Alaior (Menorca)",
+    "Malta (Mnajdra, Hagar Qim)"
+   ],
+   "explicacion": "Talayot: Menorca y Mallorca (ej.: Talatí de Dalt). Torre de piedra con forma de tronco de pirámide o cono. Función defensiva."
+  },
+  {
+   "id": "t2-cuando-talayot",
+   "origen": "temario",
+   "resumen": "Cuándo: Talayot",
+   "pregunta": "¿A qué época pertenece: Talayot?",
+   "opciones": [
+    "Edad de los Metales",
+    "Paleolítico",
+    "Neolítico",
+    "Íberos"
+   ],
+   "explicacion": "Talayot: Edad de los Metales."
+  },
+  {
+   "id": "t2-img-naveta",
+   "origen": "temario",
+   "resumen": "Reconocer: Naveta des Tudons",
+   "img": "img/rt/naveta-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Naveta des Tudons",
+    "Talayot",
+    "Taula de Torralba",
+    "Dolmen"
+   ],
+   "explicacion": "Tumba colectiva con forma de barco boca abajo (nave invertida)."
+  },
+  {
+   "id": "t2-donde-naveta",
+   "origen": "temario",
+   "resumen": "Dónde: Naveta des Tudons",
+   "pregunta": "¿Dónde está o se encontró: Naveta des Tudons?",
+   "opciones": [
+    "Ciutadella (Menorca)",
+    "Menorca y Mallorca (ej.: Talatí de Dalt)",
+    "Alaior (Menorca)",
+    "Carnac (Bretaña, Francia)"
+   ],
+   "explicacion": "Naveta des Tudons: Ciutadella (Menorca). Tumba colectiva con forma de barco boca abajo (nave invertida)."
+  },
+  {
+   "id": "t2-cuando-naveta",
+   "origen": "temario",
+   "resumen": "Cuándo: Naveta des Tudons",
+   "pregunta": "¿A qué época pertenece: Naveta des Tudons?",
+   "opciones": [
+    "Edad de los Metales",
+    "Paleolítico",
+    "Neolítico",
+    "Íberos"
+   ],
+   "explicacion": "Naveta des Tudons: Edad del Bronce."
+  },
+  {
+   "id": "t2-img-taula",
+   "origen": "temario",
+   "resumen": "Reconocer: Taula de Torralba",
+   "img": "img/rt/taula-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Taula de Torralba",
+    "Naveta des Tudons",
+    "Talayot",
+    "Menhir"
+   ],
+   "explicacion": "Una losa horizontal sobre otra vertical: forma de T, como una mesa. Uso ritual."
+  },
+  {
+   "id": "t2-donde-taula",
+   "origen": "temario",
+   "resumen": "Dónde: Taula de Torralba",
+   "pregunta": "¿Dónde está o se encontró: Taula de Torralba?",
+   "opciones": [
+    "Alaior (Menorca)",
+    "Menorca y Mallorca (ej.: Talatí de Dalt)",
+    "Ciutadella (Menorca)",
+    "Europa atlántica (Bretaña, Galicia…)"
+   ],
+   "explicacion": "Taula de Torralba: Alaior (Menorca). Una losa horizontal sobre otra vertical: forma de T, como una mesa. Uso ritual."
+  },
+  {
+   "id": "t2-cuando-taula",
+   "origen": "temario",
+   "resumen": "Cuándo: Taula de Torralba",
+   "pregunta": "¿A qué época pertenece: Taula de Torralba?",
+   "opciones": [
+    "Edad de los Metales",
+    "Paleolítico",
+    "Neolítico",
+    "Íberos"
+   ],
+   "explicacion": "Taula de Torralba: Edad de los Metales."
+  },
+  {
+   "id": "t2-img-malta",
+   "origen": "temario",
+   "resumen": "Reconocer: Templos de Malta",
+   "img": "img/rt/malta-1.webp",
+   "pregunta": "¿Qué aparece en la imagen?",
+   "opciones": [
+    "Templos de Malta",
+    "Sepulcro de corredor",
+    "Menhir",
+    "Tholos"
+   ],
+   "explicacion": "Templos megalíticos: centros de culto con ritos de fertilidad, del más allá y de los astros."
+  },
+  {
+   "id": "t2-donde-malta",
+   "origen": "temario",
+   "resumen": "Dónde: Templos de Malta",
+   "pregunta": "¿Dónde está o se encontró: Templos de Malta?",
+   "opciones": [
+    "Malta (Mnajdra, Hagar Qim)",
+    "Carnac (Bretaña, Francia)",
+    "Menorca y Mallorca (ej.: Talatí de Dalt)",
+    "Bretaña (Francia)"
+   ],
+   "explicacion": "Templos de Malta: Malta (Mnajdra, Hagar Qim). Templos megalíticos: centros de culto con ritos de fertilidad, del más allá y de los astros."
+  },
+  {
+   "id": "t2-cuando-malta",
+   "origen": "temario",
+   "resumen": "Cuándo: Templos de Malta",
+   "pregunta": "¿A qué época pertenece: Templos de Malta?",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad de los Metales",
+    "Íberos"
+   ],
+   "explicacion": "Templos de Malta: Neolítico."
+  },
+  {
+   "id": "t2-hueco-megalito",
+   "origen": "temario",
+   "resumen": "Megalito significa «piedra …».",
+   "pregunta": "Completa: Megalito significa «piedra ___».",
+   "opciones": [
+    "grande",
+    "sagrada",
+    "antigua"
+   ],
+   "explicacion": "Megalito viene del griego: mega = grande y lithos = piedra."
+  },
+  {
+   "id": "t2-vf-fenomeno",
+   "origen": "temario",
+   "resumen": "El megalitismo es un fenómeno constructivo: construir con gr",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "El megalitismo es un fenómeno constructivo: construir con grandes piedras. No es una moda.",
+    "El megalitismo fue una moda que duró un solo siglo.",
+    "En Europa el megalitismo empieza en la Edad del Hierro."
+   ],
+   "explicacion": "El megalitismo es un fenómeno constructivo: construir con grandes piedras. No es una moda."
+  },
+  {
+   "id": "t2-vf-fines",
+   "origen": "temario",
+   "resumen": "Los megalitos tenían fines funerarios, de culto o rituales.",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "Los megalitos tenían fines funerarios, de culto o rituales.",
+    "Los megalitos eran casas para vivir.",
+    "El megalitismo fue una moda que duró un solo siglo."
+   ],
+   "explicacion": "Los megalitos tenían fines funerarios, de culto o rituales."
+  },
+  {
+   "id": "t2-hueco-cronologia",
+   "origen": "temario",
+   "resumen": "Los primeros megalitos son del … milenio a. C.",
+   "pregunta": "Completa: Los primeros megalitos son del ___ milenio a. C.",
+   "opciones": [
+    "V",
+    "II",
+    "X"
+   ],
+   "explicacion": "Se construyeron del V milenio al II milenio a. C."
+  },
+  {
+   "id": "t2-hueco-neolitico",
+   "origen": "temario",
+   "resumen": "El megalitismo empieza en Europa en el ….",
+   "pregunta": "Completa: El megalitismo empieza en Europa en el ___.",
+   "opciones": [
+    "Neolítico",
+    "Paleolítico",
+    "Edad del Hierro"
+   ],
+   "explicacion": "En Europa el megalitismo empieza en el Neolítico."
+  },
+  {
+   "id": "t2-hueco-colectivas",
+   "origen": "temario",
+   "resumen": "Los sepulcros megalíticos eran tumbas ….",
+   "pregunta": "Completa: Los sepulcros megalíticos eran tumbas ___.",
+   "opciones": [
+    "colectivas",
+    "individuales",
+    "de reyes"
+   ],
+   "explicacion": "La mayoría son tumbas colectivas: se enterraba a muchas personas, con su ajuar, a lo largo del tiempo."
+  },
+  {
+   "id": "t2-hueco-tumulo",
+   "origen": "temario",
+   "resumen": "El montón de tierra que tapa el sepulcro es el ….",
+   "pregunta": "Completa: El montón de tierra que tapa el sepulcro es el ___.",
+   "opciones": [
+    "túmulo",
+    "peristalito",
+    "menhir"
+   ],
+   "explicacion": "Casi siempre la tumba estaba tapada con un túmulo de tierra y piedras."
+  },
+  {
+   "id": "t2-hueco-peristalito",
+   "origen": "temario",
+   "resumen": "El círculo de piedras pequeñas alrededor de la tumba es el ….",
+   "pregunta": "Completa: El círculo de piedras pequeñas alrededor de la tumba es el ___.",
+   "opciones": [
+    "peristalito",
+    "túmulo",
+    "dintel"
+   ],
+   "explicacion": "El peristalito es un círculo de piedras pequeñas que rodea y señala la tumba."
+  },
+  {
+   "id": "t2-vf-artajona",
+   "origen": "temario",
+   "resumen": "Algunos sepulcros tenían ventanas para seguir metiendo ajuar",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "Algunos sepulcros tenían ventanas para seguir metiendo ajuares (Artajona, Navarra).",
+    "Los sepulcros se cerraban para siempre tras el primer entierro.",
+    "La Cueva de Menga es una pintura paleolítica."
+   ],
+   "explicacion": "Algunos sepulcros tenían ventanas para seguir metiendo ajuares (Artajona, Navarra)."
+  },
+  {
+   "id": "t2-hueco-menga",
+   "origen": "temario",
+   "resumen": "La Cueva de Menga está en ….",
+   "pregunta": "Completa: La Cueva de Menga está en ___.",
+   "opciones": [
+    "Antequera (Málaga)",
+    "Santillana del Mar",
+    "Menorca"
+   ],
+   "explicacion": "La Cueva de Menga (Antequera) es un ejemplo de sepulcro de corredor."
+  },
+  {
+   "id": "t2-hueco-teorias",
+   "origen": "temario",
+   "resumen": "Las tesis que dicen que nació en el Atlántico son las ….",
+   "pregunta": "Completa: Las tesis que dicen que nació en el Atlántico son las ___.",
+   "opciones": [
+    "occidentalistas",
+    "orientalistas",
+    "mediterráneas"
+   ],
+   "explicacion": "Sobre su origen hay tesis orientalistas (vino de Oriente) y occidentalistas (nació en el Atlántico)."
+  },
+  {
+   "id": "t2-hueco-atlantico",
+   "origen": "temario",
+   "resumen": "Los megalitos más antiguos están en ….",
+   "pregunta": "Completa: Los megalitos más antiguos están en ___.",
+   "opciones": [
+    "la costa atlántica",
+    "Egipto",
+    "Grecia"
+   ],
+   "explicacion": "Los megalitos más antiguos están en la costa atlántica (Portugal, Bretaña), desde el 4.800 a. C."
+  },
+  {
+   "id": "t2-vf-galicia",
+   "origen": "temario",
+   "resumen": "En la Península, las fechas más antiguas están en Galicia y ",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "En la Península, las fechas más antiguas están en Galicia y en la fachada atlántica.",
+    "En la Península los megalitos más antiguos están en Baleares.",
+    "Megalito significa «piedra de los muertos»."
+   ],
+   "explicacion": "En la Península, las fechas más antiguas están en Galicia y en la fachada atlántica."
+  },
+  {
+   "id": "t2-hueco-fin",
+   "origen": "temario",
+   "resumen": "Se dejan de construir megalitos por la llegada de la ….",
+   "pregunta": "Completa: Se dejan de construir megalitos por la llegada de la ___.",
+   "opciones": [
+    "metalurgia",
+    "agricultura",
+    "escritura"
+   ],
+   "explicacion": "Hacia el 2.500 a. C. se dejan de construir, por la llegada de la metalurgia y los jefes individuales."
+  },
+  {
+   "id": "t2-vf-visibles",
+   "origen": "temario",
+   "resumen": "Los megalitos se hacían para verse: en fronteras, rutas de t",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "Los megalitos se hacían para verse: en fronteras, rutas de trashumancia, cimas o junto a ríos.",
+    "Los megalitos se escondían en lugares ocultos.",
+    "La Cueva de Menga es una pintura paleolítica."
+   ],
+   "explicacion": "Los megalitos se hacían para verse: en fronteras, rutas de trashumancia, cimas o junto a ríos."
+  },
+  {
+   "id": "t2-vf-territorio",
+   "origen": "temario",
+   "resumen": "Se interpretan como símbolo de unión del grupo y de posesión",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "Se interpretan como símbolo de unión del grupo y de posesión del territorio.",
+    "Los megalitos demostraban el poder de un rey.",
+    "Se dejaron de construir porque se acabó la piedra."
+   ],
+   "explicacion": "Se interpretan como símbolo de unión del grupo y de posesión del territorio."
+  },
+  {
+   "id": "t2-hueco-talayotica",
+   "origen": "temario",
+   "resumen": "La cultura talayótica es de ….",
+   "pregunta": "Completa: La cultura talayótica es de ___.",
+   "opciones": [
+    "las Islas Baleares",
+    "Galicia",
+    "Canarias"
+   ],
+   "explicacion": "La cultura talayótica es de las Islas Baleares, en la Edad de los Metales."
+  },
+  {
+   "id": "t2-vf-henge",
+   "origen": "temario",
+   "resumen": "Un henge es un gran recinto ritual marcado por un círculo de",
+   "pregunta": "¿Qué afirmación es correcta?",
+   "opciones": [
+    "Un henge es un gran recinto ritual marcado por un círculo de menhires.",
+    "Un henge es una tumba con corredor.",
+    "Megalito significa «piedra de los muertos»."
+   ],
+   "explicacion": "Un henge es un gran recinto ritual marcado por un círculo de menhires."
+  }
+ ]
+}

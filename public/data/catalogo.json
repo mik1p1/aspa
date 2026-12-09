@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "asignaturas": [
     {
       "id": "digitalizacion",
@@ -8,14 +8,95 @@
       "logo": "img/logo-digitalizacion.webp",
       "tono": "#4FD1E8",
       "temas": [
-        {"id": "t1", "numero": 1, "titulo": "Digitalización de los sectores productivos", "archivo": "data/digitalizacion/tema1.json"},
-        {"id": "t2", "numero": 2, "titulo": "Tecnologías digitales habilitadoras", "archivo": "data/digitalizacion/tema2.json"},
-        {"id": "t3", "numero": 3, "titulo": "La nube", "archivo": "data/digitalizacion/tema3.json"},
-        {"id": "t4", "numero": 4, "titulo": "Próximo tema", "proximamente": true},
-        {"id": "t5", "numero": 5, "titulo": "Próximo tema", "proximamente": true}
+        {
+          "id": "t1",
+          "numero": 1,
+          "titulo": "Digitalización de los sectores productivos",
+          "archivo": "data/digitalizacion/tema1.json"
+        },
+        {
+          "id": "t2",
+          "numero": 2,
+          "titulo": "Tecnologías digitales habilitadoras",
+          "archivo": "data/digitalizacion/tema2.json"
+        },
+        {
+          "id": "t3",
+          "numero": 3,
+          "titulo": "La nube",
+          "archivo": "data/digitalizacion/tema3.json"
+        },
+        {
+          "id": "t4",
+          "numero": 4,
+          "titulo": "Próximo tema",
+          "proximamente": true
+        },
+        {
+          "id": "t5",
+          "numero": 5,
+          "titulo": "Próximo tema",
+          "proximamente": true
+        }
       ],
       "examenes": [
-        {"id": "examen-1", "titulo": "Examen 1", "fecha": "2026-12-09", "temas": ["t1", "t2", "t3"], "preguntasSimulacro": 20}
+        {
+          "id": "examen-1",
+          "titulo": "Examen 1",
+          "fecha": "2026-12-09",
+          "temas": [
+            "t1",
+            "t2",
+            "t3"
+          ],
+          "preguntasSimulacro": 20
+        }
+      ]
+    },
+    {
+      "id": "recursos-turisticos",
+      "nombre": "Recursos turísticos",
+      "logo": "img/logo-recursos.svg",
+      "tono": "#F09A54",
+      "aprender": true,
+      "temas": [
+        {
+          "id": "t1",
+          "numero": 1,
+          "titulo": "La Prehistoria",
+          "archivo": "data/recursos/tema1.json"
+        },
+        {
+          "id": "t2",
+          "numero": 2,
+          "titulo": "El Megalitismo",
+          "archivo": "data/recursos/tema2.json"
+        },
+        {
+          "id": "t3",
+          "numero": 3,
+          "titulo": "Próximo tema",
+          "proximamente": true
+        },
+        {
+          "id": "t4",
+          "numero": 4,
+          "titulo": "Próximo tema",
+          "proximamente": true
+        }
+      ],
+      "examenes": [
+        {
+          "id": "examen-1",
+          "titulo": "Examen 1",
+          "temas": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "preguntasSimulacro": 20
+        }
       ]
     },
     {

@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/components.css';
 import './styles/screens.css';
 import './styles/estilos.css';
+import './styles/aprender.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(
