@@ -13,7 +13,7 @@ import type { Contenido } from '../lib/aprender/tipos';
 import { Estado } from '../components/Estado';
 import { Claves, Foto, Negrita, sinMarcas, type Resultado } from '../components/ej/comun';
 import { Antes, Cual, Gemelos, Hueco, Intruso, QueEs, VerdaderoFalso, Zoom } from '../components/ej/Elegir';
-import { Conoce, Senala, Tarjeta } from '../components/ej/Tarjetas';
+import { Conoce, Lamina, Senala, Tarjeta } from '../components/ej/Tarjetas';
 import { Clasificar, Linea, Memory, Parejas, Secuencia } from '../components/ej/Juegos';
 import { Asocia, Caza, Letras, Relampago } from '../components/ej/Mas';
 
@@ -222,6 +222,7 @@ function Ejercicio({ p, rendido, onFin }: { p: Paso; rendido: boolean; onFin: (r
     case 'cual': return <Cual ej={ej} {...comun} />;
     case 'zoom': return <Zoom ej={ej} {...comun} />;
     case 'senala': return <Senala ej={ej} {...comun} />;
+    case 'mapa': return <Lamina ej={ej} {...comun} />;
     case 'intruso': return <Intruso ej={ej} {...comun} />;
     case 'gemelos': return <Gemelos ej={ej} {...comun} />;
     case 'antes': return <Antes ej={ej} {...comun} />;
@@ -260,7 +261,7 @@ function Retro({ p }: { p: Paso }) {
     const corta = sinMarcas(ej.h.texto).split(/\s+/).length <= 11;
     cuerpo = corta ? <p className="fb-tx"><Negrita texto={ej.h.texto} /></p> : <><p className="fb-tx">Lo correcto:</p><Claves texto={ej.h.texto} /></>;
   }
-  else if (ej.tipo === 'quees' || ej.tipo === 'zoom' || ej.tipo === 'senala' || ej.tipo === 'cual') cuerpo = <><p className="fb-tx">Es <b>{ej.f.nombre}</b></p><Claves texto={ej.f.clave} /></>;
+  else if (ej.tipo === 'quees' || ej.tipo === 'zoom' || ej.tipo === 'senala' || ej.tipo === 'mapa' || ej.tipo === 'cual') cuerpo = <><p className="fb-tx">Es <b>{ej.f.nombre}</b></p><Claves texto={ej.f.clave} /></>;
   else if (ej.tipo === 'intruso') cuerpo = <p className="fb-tx">El intruso: <b>{ej.f.nombre}</b></p>;
   return (
     <m.section className="fb" data-mode="repaso" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }} aria-label="Corrección">

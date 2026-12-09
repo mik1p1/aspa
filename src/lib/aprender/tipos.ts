@@ -1,4 +1,20 @@
-export type Periodo = 'paleolitico' | 'neolitico' | 'metales' | 'iberico';
+export type Periodo = 'paleolitico' | 'neolitico' | 'metales' | 'iberico' | 'romano' | 'visigodo' | 'islamico' | 'gotico' | 'moderno';
+
+/** Una lámina muda: varias figuras sin nombre sobre la misma imagen. */
+export interface MapaZona {
+  ficha: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface Mapa {
+  id: string;
+  titulo: string;
+  imagen: string;
+  zonas: MapaZona[];
+}
 
 export interface Zona {
   foto: number;
@@ -18,6 +34,8 @@ export interface Ficha {
   anio?: number;
   clave: string;
   zona?: Zona;
+  /** Id de la lámina muda en la que se puede localizar. */
+  mapa?: string;
   tema: string;
 }
 
@@ -56,6 +74,7 @@ export interface Contenido {
   secuencias: Secuencia[];
   gemelos: Gemelos[];
   clasificaciones: Clasificacion[];
+  mapas: Mapa[];
 }
 
 export interface Tarjeta {
@@ -78,6 +97,7 @@ export type Ejercicio =
   | { tipo: 'cual'; f: Ficha; ops: { f: Ficha; foto: string }[] }
   | { tipo: 'zoom'; f: Ficha; foto: string; ops: Ficha[]; ox: number; oy: number }
   | { tipo: 'senala'; f: Ficha }
+  | { tipo: 'mapa'; f: Ficha; m: Mapa; z: MapaZona }
   | { tipo: 'intruso'; f: Ficha; grupo: string; ops: { f: Ficha; foto: string }[] }
   | { tipo: 'gemelos'; f: Ficha; otro: Ficha; diferencia: string; izq: boolean; contraste: { f: Ficha; claves: string[] }[] }
   | { tipo: 'antes'; f: Ficha; otro: Ficha }
@@ -98,5 +118,10 @@ export const PERIODOS: Record<Periodo, { nombre: string; color: string }> = {
   paleolitico: { nombre: 'Paleolítico', color: '#E8A24A' },
   neolitico: { nombre: 'Neolítico', color: '#4CC38A' },
   metales: { nombre: 'Edad de los Metales', color: '#5B9CF0' },
-  iberico: { nombre: 'Íberos', color: '#D172E0' }
+  iberico: { nombre: 'Íberos', color: '#D172E0' },
+  romano: { nombre: 'Roma', color: '#E06C6C' },
+  visigodo: { nombre: 'Visigodo', color: '#C08A3E' },
+  islamico: { nombre: 'Al-Ándalus', color: '#2FB3A0' },
+  gotico: { nombre: 'Gótico', color: '#7E7BE8' },
+  moderno: { nombre: 'Edad Moderna', color: '#9AA0A6' }
 };

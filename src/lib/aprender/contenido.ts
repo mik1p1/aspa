@@ -19,7 +19,7 @@ export function cargarContenido(a: Asignatura): Promise<Contenido> {
         return r.json() as Promise<Archivo>;
       }).then(d => ({ t: t.id, d })))
     ).then(l => {
-      const c: Contenido = { grupos: {}, fichas: [], hechos: [], secuencias: [], gemelos: [], clasificaciones: [] };
+      const c: Contenido = { grupos: {}, fichas: [], hechos: [], secuencias: [], gemelos: [], clasificaciones: [], mapas: [] };
       for (const { t, d } of l) {
         Object.assign(c.grupos, d.grupos || {});
         c.fichas.push(...(d.fichas || []).map(f => ({ ...f, tema: t })));
@@ -27,6 +27,7 @@ export function cargarContenido(a: Asignatura): Promise<Contenido> {
         c.secuencias.push(...(d.secuencias || []).map(s => ({ ...s, tema: t })));
         c.gemelos.push(...(d.gemelos || []));
         c.clasificaciones.push(...(d.clasificaciones || []));
+        c.mapas.push(...(d.mapas || []));
       }
       return c;
     }).catch(e => {

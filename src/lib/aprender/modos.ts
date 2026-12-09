@@ -18,7 +18,7 @@ const S = (...t: Tipo[]) => new Set<Tipo>(t);
 
 export const MODOS: Modo[] = [
   { id: 'combinado', nombre: 'Combinado', desc: 'Un poco de todo, según lo que más necesitas', tipos: null },
-  { id: 'obras', nombre: 'Reconocer obras', desc: '¿Qué es?, ¿cuál es?, zoom y señala', tipos: S('quees', 'cual', 'zoom', 'senala', 'intruso', 'gemelos'), obras: true },
+  { id: 'obras', nombre: 'Reconocer obras', desc: '¿Qué es?, ¿cuál es?, zoom, señala y láminas', tipos: S('quees', 'cual', 'zoom', 'senala', 'mapa', 'intruso', 'gemelos'), obras: true },
   { id: 'asocia', nombre: 'Asocia', desc: 'Obra → época → lugar, parejas y clasificar', tipos: S('asocia', 'parejas', 'clasificar'), obras: true },
   { id: 'juegos', nombre: 'Juegos rápidos', desc: 'Caza, relámpago, letras y memory', tipos: S('caza', 'relampago', 'letras', 'memory'), obras: true },
   { id: 'tarjetas', nombre: 'Tarjetas', desc: 'Piensa, dale la vuelta y puntúate', tipos: S('tarjeta') },

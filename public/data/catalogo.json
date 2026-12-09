@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "asignaturas": [
     {
       "id": "digitalizacion",
@@ -75,8 +75,8 @@
         {
           "id": "t3",
           "numero": 3,
-          "titulo": "Próximo tema",
-          "proximamente": true
+          "titulo": "Los arcos",
+          "archivo": "data/recursos/tema3.json"
         },
         {
           "id": "t4",

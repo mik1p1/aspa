@@ -1,0 +1,1014 @@
+{
+ "id": "t3",
+ "grupos": {
+  "arcos-redondos": "Arcos redondos",
+  "arcos-apuntados": "Arcos apuntados",
+  "arcos-herradura": "Arcos de herradura",
+  "arcos-lobulados": "Arcos lobulados"
+ },
+ "mapas": [
+  {
+   "id": "arcos",
+   "titulo": "Lámina con doce tipos de arco sin nombres",
+   "imagen": "img/rt/arcos/lamina.svg",
+   "zonas": [
+    {
+     "ficha": "medio-punto",
+     "x": 12.97,
+     "y": 17.25,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "peraltado",
+     "x": 37.66,
+     "y": 17.25,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "escarzano",
+     "x": 62.34,
+     "y": 17.25,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "apuntado",
+     "x": 87.03,
+     "y": 17.25,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "herradura",
+     "x": 12.97,
+     "y": 50,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "herradura-apuntado",
+     "x": 37.66,
+     "y": 50,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "carpanel",
+     "x": 62.34,
+     "y": 50,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "conopial",
+     "x": 87.03,
+     "y": 50,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "trilobulado",
+     "x": 12.97,
+     "y": 82.75,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "polilobulado",
+     "x": 37.66,
+     "y": 82.75,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "angrelado",
+     "x": 62.34,
+     "y": 82.75,
+     "w": 20.92,
+     "h": 29.26
+    },
+    {
+     "ficha": "parabolico",
+     "x": 87.03,
+     "y": 82.75,
+     "w": 20.92,
+     "h": 29.26
+    }
+   ]
+  }
+ ],
+ "fichas": [
+  {
+   "id": "medio-punto",
+   "nombre": "Arco de medio punto",
+   "grupo": "arcos-redondos",
+   "periodo": "romano",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/medio-punto.svg"
+   ],
+   "que": "Media circunferencia exacta",
+   "donde": "Roma y toda la arquitectura románica",
+   "cuando": "Roma; se repite en el Románico",
+   "anio": 100,
+   "clave": "**Media circunferencia**: la flecha mide **la mitad de la luz**. Es el arco **romano** y **románico**."
+  },
+  {
+   "id": "peraltado",
+   "nombre": "Arco peraltado",
+   "grupo": "arcos-redondos",
+   "periodo": "visigodo",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/peraltado.svg"
+   ],
+   "que": "Medio punto subido sobre la imposta",
+   "donde": "Arquitectura visigoda y mozárabe",
+   "cuando": "Siglos VI-X",
+   "anio": 650,
+   "clave": "El semicírculo **arranca más arriba** de la imposta: hay un **tramo recto** antes de curvarse. Queda **más alto que ancho**."
+  },
+  {
+   "id": "escarzano",
+   "nombre": "Arco escarzano",
+   "grupo": "arcos-redondos",
+   "periodo": "moderno",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/escarzano.svg"
+   ],
+   "que": "Un trozo de circunferencia, muy bajo (rebajado)",
+   "donde": "Puentes y ventanas desde el Renacimiento",
+   "cuando": "Desde el siglo XV",
+   "anio": 1500,
+   "clave": "Abarca **menos de media** circunferencia: queda **rebajado** y **achatado**. Su centro está **por debajo** de la imposta."
+  },
+  {
+   "id": "carpanel",
+   "nombre": "Arco carpanel",
+   "grupo": "arcos-redondos",
+   "periodo": "moderno",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/carpanel.svg"
+   ],
+   "que": "Tres centros: riñones curvos y clave casi plana",
+   "donde": "Gótico tardío y Renacimiento",
+   "cuando": "Siglos XV-XVI",
+   "anio": 1480,
+   "clave": "Se traza con **tres centros**: los **riñones** se curvan mucho y la **clave queda casi plana**. Parece un **asa de cesta**."
+  },
+  {
+   "id": "apuntado",
+   "nombre": "Arco apuntado",
+   "grupo": "arcos-apuntados",
+   "periodo": "gotico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/apuntado.svg"
+   ],
+   "que": "Dos arcos que se cortan en punta (ojival)",
+   "donde": "Catedrales góticas",
+   "cuando": "Siglos XII-XV",
+   "anio": 1200,
+   "clave": "**Dos centros** y dos curvas que se cortan en **punta**. Lleva el empuje **hacia abajo**: es el arco del **Gótico**."
+  },
+  {
+   "id": "conopial",
+   "nombre": "Arco conopial",
+   "grupo": "arcos-apuntados",
+   "periodo": "gotico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/conopial.svg"
+   ],
+   "que": "Curva y contracurva que acaban en punta",
+   "donde": "Gótico flamígero e isabelino",
+   "cuando": "Siglos XIV-XVI",
+   "anio": 1450,
+   "clave": "**Curva y contracurva**: convexo abajo, **cóncavo** arriba y **punta** en la clave. Forma de **quilla de barco**."
+  },
+  {
+   "id": "parabolico",
+   "nombre": "Arco parabólico",
+   "grupo": "arcos-apuntados",
+   "periodo": "moderno",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/parabolico.svg"
+   ],
+   "que": "Curva de parábola, sin aristas",
+   "donde": "Modernismo catalán (Gaudí)",
+   "cuando": "Siglos XIX-XX",
+   "anio": 1900,
+   "clave": "Sigue una **parábola** y sube **sin arista** hasta la clave. Es el más **estable** y lo usa **Gaudí**."
+  },
+  {
+   "id": "herradura",
+   "nombre": "Arco de herradura",
+   "grupo": "arcos-herradura",
+   "periodo": "islamico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/herradura.svg"
+   ],
+   "que": "Más de media circunferencia",
+   "donde": "Visigodos y mezquita de Córdoba",
+   "cuando": "Siglos VI-X",
+   "anio": 785,
+   "clave": "Pasa de **media circunferencia**: se **cierra por abajo** y la base es **más estrecha** que el centro. Visigodo y **califal**."
+  },
+  {
+   "id": "herradura-apuntado",
+   "nombre": "Arco de herradura apuntado",
+   "grupo": "arcos-herradura",
+   "periodo": "islamico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/herradura-apuntado.svg"
+   ],
+   "que": "Herradura acabada en punta",
+   "donde": "Arte almorávide y almohade",
+   "cuando": "Siglos XI-XIII",
+   "anio": 1150,
+   "clave": "Se **cierra por abajo** como la herradura, pero la clave acaba **en punta**. Es **almohade**, no califal."
+  },
+  {
+   "id": "trilobulado",
+   "nombre": "Arco trilobulado",
+   "grupo": "arcos-lobulados",
+   "periodo": "islamico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/trilobulado.svg"
+   ],
+   "que": "Tres lóbulos en el intradós",
+   "donde": "Al-Ándalus y Gótico",
+   "cuando": "Siglos XI-XV",
+   "anio": 1100,
+   "clave": "**Tres lóbulos** redondeados. Es **decorativo**: casi nunca aguanta peso."
+  },
+  {
+   "id": "polilobulado",
+   "nombre": "Arco polilobulado",
+   "grupo": "arcos-lobulados",
+   "periodo": "islamico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/polilobulado.svg"
+   ],
+   "que": "Muchos lóbulos seguidos",
+   "donde": "Medina Azahara y la Aljafería",
+   "cuando": "Siglos X-XI",
+   "anio": 960,
+   "clave": "**Más de tres lóbulos**, a veces entrelazados. Es **califal** y de **taifas**, puramente **decorativo**."
+  },
+  {
+   "id": "angrelado",
+   "nombre": "Arco angrelado",
+   "grupo": "arcos-lobulados",
+   "periodo": "islamico",
+   "mapa": "arcos",
+   "fotos": [
+    "img/rt/arcos/angrelado.svg"
+   ],
+   "que": "Lóbulos acabados en punta",
+   "donde": "Arte almorávide (Aljafería de Zaragoza)",
+   "cuando": "Siglos XI-XII",
+   "anio": 1130,
+   "clave": "Como el lobulado pero con los lóbulos **en punta**: el intradós queda **dentado**."
+  }
+ ],
+ "hechos": [
+  {
+   "id": "a-mediopunto",
+   "ficha": "medio-punto",
+   "texto": "El arco de **medio punto** tiene una flecha igual a **la mitad de la luz**.",
+   "falso": "El arco de **medio punto** tiene una flecha igual a **la luz entera**."
+  },
+  {
+   "id": "a-herradura",
+   "ficha": "herradura",
+   "texto": "El arco de **herradura** abarca **más** de media circunferencia.",
+   "falso": "El arco de **herradura** abarca **menos** de media circunferencia."
+  },
+  {
+   "id": "a-apuntado",
+   "ficha": "apuntado",
+   "texto": "El arco **apuntado** es el característico del **Gótico**.",
+   "falso": "El arco **apuntado** es el característico del **Románico**."
+  },
+  {
+   "id": "a-escarzano",
+   "ficha": "escarzano",
+   "texto": "El arco **escarzano** está **rebajado**: abarca menos de media circunferencia.",
+   "falso": "El arco **escarzano** está **peraltado**: abarca más de media circunferencia."
+  },
+  {
+   "id": "a-carpanel",
+   "ficha": "carpanel",
+   "texto": "El arco **carpanel** se traza con **tres centros**.",
+   "falso": "El arco **carpanel** se traza con **un solo centro**."
+  },
+  {
+   "id": "a-polilobulado",
+   "ficha": "polilobulado",
+   "texto": "El arco **polilobulado** es propio del arte **califal** y de **taifas**.",
+   "falso": "El arco **polilobulado** es propio de la arquitectura **romana**."
+  },
+  {
+   "id": "a-parabolico",
+   "ficha": "parabolico",
+   "texto": "El arco **parabólico** lo usó **Gaudí** en el Modernismo.",
+   "falso": "El arco **parabólico** lo usaron los **romanos** en sus acueductos."
+  },
+  {
+   "id": "a-peraltado",
+   "ficha": "peraltado",
+   "texto": "El arco **peraltado** sube un tramo **recto** antes de curvarse.",
+   "falso": "El arco **peraltado** queda **rebajado** por debajo de la imposta."
+  },
+  {
+   "id": "a-conopial",
+   "ficha": "conopial",
+   "texto": "El arco conopial combina curva y contracurva y acaba en punta.",
+   "hueco": {
+    "texto": "El arco conopial combina curva y ___ y acaba en punta.",
+    "ok": "contracurva",
+    "malas": [
+     "herradura",
+     "imposta",
+     "dovela"
+    ]
+   }
+  },
+  {
+   "id": "a-clave",
+   "texto": "La dovela central del arco, la más alta, se llama clave.",
+   "hueco": {
+    "texto": "La dovela central del arco, la más alta, se llama ___.",
+    "ok": "clave",
+    "malas": [
+     "salmer",
+     "imposta",
+     "jamba"
+    ]
+   }
+  },
+  {
+   "id": "a-dovela",
+   "texto": "Cada piedra en forma de cuña que forma el arco es una dovela.",
+   "hueco": {
+    "texto": "Cada piedra en forma de cuña que forma el arco es una ___.",
+    "ok": "dovela",
+    "malas": [
+     "clave",
+     "rosca",
+     "enjuta"
+    ]
+   }
+  },
+  {
+   "id": "a-luz",
+   "texto": "La distancia entre los dos apoyos del arco se llama luz.",
+   "hueco": {
+    "texto": "La distancia entre los dos apoyos del arco se llama ___.",
+    "ok": "luz",
+    "malas": [
+     "flecha",
+     "clave",
+     "imposta"
+    ]
+   }
+  },
+  {
+   "id": "a-flecha",
+   "texto": "La altura desde la línea de imposta hasta la clave se llama flecha.",
+   "hueco": {
+    "texto": "La altura desde la línea de imposta hasta la clave se llama ___.",
+    "ok": "flecha",
+    "malas": [
+     "luz",
+     "rosca",
+     "jamba"
+    ]
+   }
+  }
+ ],
+ "secuencias": [
+  {
+   "id": "arcos-crono",
+   "titulo": "Ordena los arcos según cuándo aparecen",
+   "pasos": [
+    "Arco de medio punto (Roma)",
+    "Arco de herradura (visigodo y califal)",
+    "Arco polilobulado (califal y taifas)",
+    "Arco apuntado (Gótico)",
+    "Arco conopial (Gótico tardío)",
+    "Arco parabólico (Modernismo)"
+   ]
+  }
+ ],
+ "gemelos": [
+  {
+   "a": "medio-punto",
+   "b": "peraltado",
+   "diferencia": "El **medio punto** arranca justo en la **imposta**. El **peraltado** sube un **tramo recto** antes de curvarse."
+  },
+  {
+   "a": "escarzano",
+   "b": "carpanel",
+   "diferencia": "El **escarzano** es un **solo arco** de circunferencia. El **carpanel** tiene **tres centros** y riñones muy curvos."
+  },
+  {
+   "a": "herradura",
+   "b": "herradura-apuntado",
+   "diferencia": "La **herradura** cierra con la clave **redonda**. La **herradura apuntada** acaba en **punta**."
+  },
+  {
+   "a": "apuntado",
+   "b": "parabolico",
+   "diferencia": "El **apuntado** son **dos arcos** que hacen **arista** en la clave. El **parabólico** sube **sin arista**."
+  },
+  {
+   "a": "polilobulado",
+   "b": "angrelado",
+   "diferencia": "El **polilobulado** tiene los lóbulos **redondeados**. El **angrelado** los tiene **en punta**."
+  }
+ ],
+ "clasificaciones": [
+  {
+   "id": "arcos-familias",
+   "pregunta": "¿A qué familia pertenece cada arco?",
+   "cajas": [
+    {
+     "nombre": "Redondos",
+     "grupos": [
+      "arcos-redondos"
+     ]
+    },
+    {
+     "nombre": "Apuntados",
+     "grupos": [
+      "arcos-apuntados"
+     ]
+    },
+    {
+     "nombre": "Lobulados",
+     "grupos": [
+      "arcos-lobulados"
+     ]
+    }
+   ]
+  }
+ ],
+ "preguntas": [
+  {
+   "id": "t3-img-medio-punto",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco de medio punto",
+   "img": "img/rt/arcos/medio-punto.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco de medio punto",
+    "Arco peraltado",
+    "Arco escarzano",
+    "Arco carpanel"
+   ],
+   "explicacion": "Media circunferencia: la flecha mide la mitad de la luz. Es el arco romano y románico."
+  },
+  {
+   "id": "t3-cuando-medio-punto",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco de medio punto",
+   "pregunta": "¿De qué época es el arco de medio punto?",
+   "opciones": [
+    "Roma",
+    "Época visigoda",
+    "Al-Ándalus",
+    "Gótico"
+   ],
+   "explicacion": "Arco de medio punto: Roma; se repite en el Románico. Roma y toda la arquitectura románica."
+  },
+  {
+   "id": "t3-img-peraltado",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco peraltado",
+   "img": "img/rt/arcos/peraltado.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco peraltado",
+    "Arco de medio punto",
+    "Arco escarzano",
+    "Arco carpanel"
+   ],
+   "explicacion": "El semicírculo arranca más arriba de la imposta: hay un tramo recto antes de curvarse. Queda más alto que ancho."
+  },
+  {
+   "id": "t3-cuando-peraltado",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco peraltado",
+   "pregunta": "¿De qué época es el arco peraltado?",
+   "opciones": [
+    "Época visigoda",
+    "Roma",
+    "Al-Ándalus",
+    "Gótico"
+   ],
+   "explicacion": "Arco peraltado: Siglos VI-X. Arquitectura visigoda y mozárabe."
+  },
+  {
+   "id": "t3-img-escarzano",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco escarzano",
+   "img": "img/rt/arcos/escarzano.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco escarzano",
+    "Arco de medio punto",
+    "Arco peraltado",
+    "Arco carpanel"
+   ],
+   "explicacion": "Abarca menos de media circunferencia: queda rebajado y achatado. Su centro está por debajo de la imposta."
+  },
+  {
+   "id": "t3-cuando-escarzano",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco escarzano",
+   "pregunta": "¿De qué época es el arco escarzano?",
+   "opciones": [
+    "Edad Moderna",
+    "Roma",
+    "Época visigoda",
+    "Al-Ándalus"
+   ],
+   "explicacion": "Arco escarzano: Desde el siglo XV. Puentes y ventanas desde el Renacimiento."
+  },
+  {
+   "id": "t3-img-carpanel",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco carpanel",
+   "img": "img/rt/arcos/carpanel.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco carpanel",
+    "Arco de medio punto",
+    "Arco peraltado",
+    "Arco escarzano"
+   ],
+   "explicacion": "Se traza con tres centros: los riñones se curvan mucho y la clave queda casi plana. Parece un asa de cesta."
+  },
+  {
+   "id": "t3-cuando-carpanel",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco carpanel",
+   "pregunta": "¿De qué época es el arco carpanel?",
+   "opciones": [
+    "Edad Moderna",
+    "Roma",
+    "Época visigoda",
+    "Al-Ándalus"
+   ],
+   "explicacion": "Arco carpanel: Siglos XV-XVI. Gótico tardío y Renacimiento."
+  },
+  {
+   "id": "t3-img-apuntado",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco apuntado",
+   "img": "img/rt/arcos/apuntado.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco apuntado",
+    "Arco conopial",
+    "Arco parabólico",
+    "Arco de medio punto"
+   ],
+   "explicacion": "Dos centros y dos curvas que se cortan en punta. Lleva el empuje hacia abajo: es el arco del Gótico."
+  },
+  {
+   "id": "t3-cuando-apuntado",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco apuntado",
+   "pregunta": "¿De qué época es el arco apuntado?",
+   "opciones": [
+    "Gótico",
+    "Roma",
+    "Época visigoda",
+    "Al-Ándalus"
+   ],
+   "explicacion": "Arco apuntado: Siglos XII-XV. Catedrales góticas."
+  },
+  {
+   "id": "t3-img-conopial",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco conopial",
+   "img": "img/rt/arcos/conopial.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco conopial",
+    "Arco apuntado",
+    "Arco parabólico",
+    "Arco de medio punto"
+   ],
+   "explicacion": "Curva y contracurva: convexo abajo, cóncavo arriba y punta en la clave. Forma de quilla de barco."
+  },
+  {
+   "id": "t3-cuando-conopial",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco conopial",
+   "pregunta": "¿De qué época es el arco conopial?",
+   "opciones": [
+    "Gótico",
+    "Roma",
+    "Época visigoda",
+    "Al-Ándalus"
+   ],
+   "explicacion": "Arco conopial: Siglos XIV-XVI. Gótico flamígero e isabelino."
+  },
+  {
+   "id": "t3-img-parabolico",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco parabólico",
+   "img": "img/rt/arcos/parabolico.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco parabólico",
+    "Arco apuntado",
+    "Arco conopial",
+    "Arco de medio punto"
+   ],
+   "explicacion": "Sigue una parábola y sube sin arista hasta la clave. Es el más estable y lo usa Gaudí."
+  },
+  {
+   "id": "t3-cuando-parabolico",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco parabólico",
+   "pregunta": "¿De qué época es el arco parabólico?",
+   "opciones": [
+    "Edad Moderna",
+    "Roma",
+    "Época visigoda",
+    "Al-Ándalus"
+   ],
+   "explicacion": "Arco parabólico: Siglos XIX-XX. Modernismo catalán (Gaudí)."
+  },
+  {
+   "id": "t3-img-herradura",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco de herradura",
+   "img": "img/rt/arcos/herradura.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco de herradura",
+    "Arco de herradura apuntado",
+    "Arco de medio punto",
+    "Arco peraltado"
+   ],
+   "explicacion": "Pasa de media circunferencia: se cierra por abajo y la base es más estrecha que el centro. Visigodo y califal."
+  },
+  {
+   "id": "t3-cuando-herradura",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco de herradura",
+   "pregunta": "¿De qué época es el arco de herradura?",
+   "opciones": [
+    "Al-Ándalus",
+    "Roma",
+    "Época visigoda",
+    "Gótico"
+   ],
+   "explicacion": "Arco de herradura: Siglos VI-X. Visigodos y mezquita de Córdoba."
+  },
+  {
+   "id": "t3-img-herradura-apuntado",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco de herradura apuntado",
+   "img": "img/rt/arcos/herradura-apuntado.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco de herradura apuntado",
+    "Arco de herradura",
+    "Arco de medio punto",
+    "Arco peraltado"
+   ],
+   "explicacion": "Se cierra por abajo como la herradura, pero la clave acaba en punta. Es almohade, no califal."
+  },
+  {
+   "id": "t3-cuando-herradura-apuntado",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco de herradura apuntado",
+   "pregunta": "¿De qué época es el arco de herradura apuntado?",
+   "opciones": [
+    "Al-Ándalus",
+    "Roma",
+    "Época visigoda",
+    "Gótico"
+   ],
+   "explicacion": "Arco de herradura apuntado: Siglos XI-XIII. Arte almorávide y almohade."
+  },
+  {
+   "id": "t3-img-trilobulado",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco trilobulado",
+   "img": "img/rt/arcos/trilobulado.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco trilobulado",
+    "Arco polilobulado",
+    "Arco angrelado",
+    "Arco de medio punto"
+   ],
+   "explicacion": "Tres lóbulos redondeados. Es decorativo: casi nunca aguanta peso."
+  },
+  {
+   "id": "t3-cuando-trilobulado",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco trilobulado",
+   "pregunta": "¿De qué época es el arco trilobulado?",
+   "opciones": [
+    "Al-Ándalus",
+    "Roma",
+    "Época visigoda",
+    "Gótico"
+   ],
+   "explicacion": "Arco trilobulado: Siglos XI-XV. Al-Ándalus y Gótico."
+  },
+  {
+   "id": "t3-img-polilobulado",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco polilobulado",
+   "img": "img/rt/arcos/polilobulado.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco polilobulado",
+    "Arco trilobulado",
+    "Arco angrelado",
+    "Arco de medio punto"
+   ],
+   "explicacion": "Más de tres lóbulos, a veces entrelazados. Es califal y de taifas, puramente decorativo."
+  },
+  {
+   "id": "t3-cuando-polilobulado",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco polilobulado",
+   "pregunta": "¿De qué época es el arco polilobulado?",
+   "opciones": [
+    "Al-Ándalus",
+    "Roma",
+    "Época visigoda",
+    "Gótico"
+   ],
+   "explicacion": "Arco polilobulado: Siglos X-XI. Medina Azahara y la Aljafería."
+  },
+  {
+   "id": "t3-img-angrelado",
+   "origen": "temario",
+   "resumen": "Reconocer: Arco angrelado",
+   "img": "img/rt/arcos/angrelado.svg",
+   "pregunta": "¿Qué arco es este?",
+   "opciones": [
+    "Arco angrelado",
+    "Arco trilobulado",
+    "Arco polilobulado",
+    "Arco de medio punto"
+   ],
+   "explicacion": "Como el lobulado pero con los lóbulos en punta: el intradós queda dentado."
+  },
+  {
+   "id": "t3-cuando-angrelado",
+   "origen": "temario",
+   "resumen": "Cuándo: Arco angrelado",
+   "pregunta": "¿De qué época es el arco angrelado?",
+   "opciones": [
+    "Al-Ándalus",
+    "Roma",
+    "Época visigoda",
+    "Gótico"
+   ],
+   "explicacion": "Arco angrelado: Siglos XI-XII. Arte almorávide (Aljafería de Zaragoza)."
+  },
+  {
+   "id": "t3-clave",
+   "origen": "temario",
+   "resumen": "La clave del arco",
+   "pregunta": "¿Cómo se llama la dovela central del arco, la que lo cierra?",
+   "opciones": [
+    "La clave",
+    "El salmer",
+    "La imposta",
+    "La jamba"
+   ],
+   "explicacion": "La clave es la dovela central y la última que se coloca: cierra el arco."
+  },
+  {
+   "id": "t3-dovela",
+   "origen": "temario",
+   "resumen": "Las dovelas",
+   "pregunta": "¿Cómo se llaman las piedras en forma de cuña con las que se construye el arco?",
+   "opciones": [
+    "Dovelas",
+    "Sillares",
+    "Jambas",
+    "Impostas"
+   ],
+   "explicacion": "El arco se forma con dovelas, piedras en forma de cuña que se sostienen entre sí."
+  },
+  {
+   "id": "t3-luz",
+   "origen": "temario",
+   "resumen": "La luz del arco",
+   "pregunta": "¿Cómo se llama la distancia entre los dos apoyos de un arco?",
+   "opciones": [
+    "La luz",
+    "La flecha",
+    "La rosca",
+    "El intradós"
+   ],
+   "explicacion": "La luz es la anchura que salva el arco, de apoyo a apoyo."
+  },
+  {
+   "id": "t3-flecha",
+   "origen": "temario",
+   "resumen": "La flecha del arco",
+   "pregunta": "¿Cómo se llama la altura que hay desde la imposta hasta la clave?",
+   "opciones": [
+    "La flecha",
+    "La luz",
+    "La rosca",
+    "La enjuta"
+   ],
+   "explicacion": "La flecha es la altura del arco, medida desde la línea de imposta hasta la clave."
+  },
+  {
+   "id": "t3-intrados",
+   "origen": "temario",
+   "resumen": "Intradós y extradós",
+   "pregunta": "¿Cómo se llama la cara interior del arco, la que se ve desde abajo?",
+   "opciones": [
+    "El intradós",
+    "El extradós",
+    "La enjuta",
+    "El salmer"
+   ],
+   "explicacion": "El intradós es la superficie interior del arco; el extradós, la exterior."
+  },
+  {
+   "id": "t3-gotico",
+   "origen": "temario",
+   "resumen": "El arco del Gótico",
+   "pregunta": "¿Qué arco es el característico de la arquitectura gótica?",
+   "opciones": [
+    "El arco apuntado",
+    "El arco de medio punto",
+    "El arco de herradura",
+    "El arco carpanel"
+   ],
+   "explicacion": "El arco apuntado reparte el empuje hacia abajo y permite subir las catedrales góticas."
+  },
+  {
+   "id": "t3-romano",
+   "origen": "temario",
+   "resumen": "El arco romano y románico",
+   "pregunta": "¿Qué arco es propio de Roma y se repite después en el Románico?",
+   "opciones": [
+    "El arco de medio punto",
+    "El arco apuntado",
+    "El arco conopial",
+    "El arco angrelado"
+   ],
+   "explicacion": "El medio punto es media circunferencia exacta: el arco romano y románico por excelencia."
+  },
+  {
+   "id": "t3-califal",
+   "origen": "temario",
+   "resumen": "El arco visigodo y califal",
+   "pregunta": "¿Qué arco usaron los visigodos y después el arte califal de Córdoba?",
+   "opciones": [
+    "El arco de herradura",
+    "El arco carpanel",
+    "El arco conopial",
+    "El arco parabólico"
+   ],
+   "explicacion": "El arco de herradura pasa de media circunferencia; es visigodo y luego califal."
+  },
+  {
+   "id": "t3-mas-media",
+   "origen": "temario",
+   "resumen": "Más de media circunferencia",
+   "pregunta": "¿Qué arco abarca más de media circunferencia?",
+   "opciones": [
+    "El arco de herradura",
+    "El arco escarzano",
+    "El arco de medio punto",
+    "El arco carpanel"
+   ],
+   "explicacion": "La herradura se cierra por abajo: su base es más estrecha que su parte central."
+  },
+  {
+   "id": "t3-menos-media",
+   "origen": "temario",
+   "resumen": "Menos de media circunferencia",
+   "pregunta": "¿Qué arco abarca menos de media circunferencia y queda achatado?",
+   "opciones": [
+    "El arco escarzano",
+    "El arco de herradura",
+    "El arco peraltado",
+    "El arco apuntado"
+   ],
+   "explicacion": "El escarzano o rebajado es un segmento de circunferencia con el centro por debajo de la imposta."
+  },
+  {
+   "id": "t3-tres-centros",
+   "origen": "temario",
+   "resumen": "El arco de tres centros",
+   "pregunta": "¿Qué arco se traza con tres centros?",
+   "opciones": [
+    "El arco carpanel",
+    "El arco apuntado",
+    "El arco de medio punto",
+    "El arco escarzano"
+   ],
+   "explicacion": "El carpanel tiene riñones muy curvos y la clave casi plana: parece un asa de cesta."
+  },
+  {
+   "id": "t3-contracurva",
+   "origen": "temario",
+   "resumen": "Curva y contracurva",
+   "pregunta": "¿Qué arco combina curva y contracurva y acaba en punta?",
+   "opciones": [
+    "El arco conopial",
+    "El arco carpanel",
+    "El arco trilobulado",
+    "El arco peraltado"
+   ],
+   "explicacion": "El conopial es convexo abajo y cóncavo arriba, con punta en la clave. Es gótico tardío."
+  },
+  {
+   "id": "t3-angrelado-dif",
+   "origen": "temario",
+   "resumen": "Angrelado frente a polilobulado",
+   "pregunta": "¿En qué se diferencia el arco angrelado del polilobulado?",
+   "opciones": [
+    "En que sus lóbulos acaban en punta",
+    "En que tiene siempre tres lóbulos",
+    "En que se cierra por abajo",
+    "En que no lleva jambas"
+   ],
+   "explicacion": "El angrelado es un lobulado con los lóbulos apuntados: el intradós queda dentado."
+  },
+  {
+   "id": "t3-gaudi",
+   "origen": "temario",
+   "resumen": "El arco de Gaudí",
+   "pregunta": "¿Qué arco empleó Gaudí en el Modernismo?",
+   "opciones": [
+    "El arco parabólico",
+    "El arco conopial",
+    "El arco de herradura",
+    "El arco escarzano"
+   ],
+   "explicacion": "El parabólico sube sin aristas y es el más estable; Gaudí lo usa en sus obras."
+  },
+  {
+   "id": "t3-almohade",
+   "origen": "temario",
+   "resumen": "El arco almohade",
+   "pregunta": "¿Qué arco es propio del arte almohade?",
+   "opciones": [
+    "El arco de herradura apuntado",
+    "El arco de medio punto",
+    "El arco carpanel",
+    "El arco parabólico"
+   ],
+   "explicacion": "Los almohades cierran el arco por abajo como la herradura, pero rematan la clave en punta."
+  },
+  {
+   "id": "t3-trilobulado-n",
+   "origen": "temario",
+   "resumen": "Los lóbulos del trilobulado",
+   "pregunta": "¿Cuántos lóbulos tiene un arco trilobulado?",
+   "opciones": [
+    "Tres",
+    "Dos",
+    "Cinco",
+    "Siete"
+   ],
+   "explicacion": "Trilobulado: tres lóbulos en el intradós. Con más de tres se llama polilobulado."
+  },
+  {
+   "id": "t3-peraltado-dif",
+   "origen": "temario",
+   "resumen": "Peraltado frente a medio punto",
+   "pregunta": "¿En qué se diferencia el arco peraltado del de medio punto?",
+   "opciones": [
+    "En que sube un tramo recto antes de curvarse",
+    "En que es más ancho que alto y queda achatado",
+    "En que acaba en punta en la clave del arco",
+    "En que se traza con tres centros distintos"
+   ],
+   "explicacion": "El peraltado arranca por encima de la imposta: queda más alto que ancho."
+  }
+ ]
+}

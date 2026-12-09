@@ -35,8 +35,8 @@ export function cargarTema(a: Asignatura, temaId: string): Promise<Pregunta[]> {
   if (!temas.has(key)) {
     const t = a.temas.find(x => x.id === temaId);
     if (!t?.archivo) return Promise.resolve([]);
-    const p = json<{ preguntas: Omit<Pregunta, 'tema'>[] }>(t.archivo)
-      .then(d => d.preguntas.map(q => ({ ...q, tema: temaId })))
+    const p = json<{ preguntas?: Omit<Pregunta, 'tema'>[] }>(t.archivo)
+      .then(d => (d.preguntas ?? []).map(q => ({ ...q, tema: temaId })))
       .catch(e => {
         temas.delete(key);
         throw e;

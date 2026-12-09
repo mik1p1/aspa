@@ -42,7 +42,9 @@ const TIPOS_PALABRA = new Set(['dolmen', 'taula', 'naveta', 'talayot', 'menhir',
 const NOMBRE_PALABRA: Record<string, string> = {
   altamira: 'Altamira', lascaux: 'Lascaux', elche: 'Elche', baza: 'Baza', willendorf: 'Willendorf', laussel: 'Laussel',
   cogul: 'Cogul', verracos: 'Guisando', bicha: 'Balazote', millares: 'Millares', cardial: 'cardial', malta: 'Malta',
-  valltorta: 'Valltorta', arana: 'Araña', propulsor: 'Propulsor', cromlech: 'Stonehenge', naveta: 'Naveta', taula: 'Taula', talayot: 'Talayot'
+  valltorta: 'Valltorta', arana: 'Araña', propulsor: 'Propulsor', cromlech: 'Stonehenge', naveta: 'Naveta', taula: 'Taula', talayot: 'Talayot',
+  herradura: 'herradura', peraltado: 'peraltado', escarzano: 'escarzano', carpanel: 'carpanel', apuntado: 'apuntado',
+  conopial: 'conopial', parabolico: 'parabólico', trilobulado: 'trilobulado', polilobulado: 'polilobulado', angrelado: 'angrelado'
 };
 
 /** Palabra que hay que escribir con letras y la pista que se enseña. */
@@ -77,6 +79,14 @@ export class Generador {
       if (!r.some(y => y.nombre === x.nombre)) r.push(x);
     }
     return r;
+  }
+
+  /** La lámina muda donde aparece esta obra, si la hay. */
+  private mapaDe(f: Ficha) {
+    if (!f.mapa) return null;
+    const m = this.c.mapas.find(x => x.id === f.mapa);
+    const z = m?.zonas.find(x => x.ficha === f.id);
+    return m && z ? { m, z } : null;
   }
 
   private gemelo(f: Ficha) {
@@ -114,6 +124,7 @@ export class Generador {
       ['tarjeta', 1]
     ];
     if (f.zona) tipos.push(['senala', 2.5]);
+    if (this.mapaDe(f)) tipos.push(['mapa', 2.5]);
     if (this.gemelo(f)) tipos.push(['gemelos', 2.5]);
     if (this.contemporaneo(f)) tipos.push(['antes', 1.2]);
     if (this.grupoAjeno(f)) tipos.push(['intruso', 1.2]);
@@ -149,6 +160,7 @@ export class Generador {
     const gem = this.gemelo(f);
     const ant = this.contemporaneo(f);
     const ajeno = this.grupoAjeno(f);
+    const mapa = this.mapaDe(f);
     const todos: [Tipo, number][] = [
       ['quees', 3],
       ['cual', 2.5],
@@ -156,6 +168,7 @@ export class Generador {
       ['tarjeta', 1]
     ];
     if (f.zona) todos.push(['senala', 2.5]);
+    if (mapa) todos.push(['mapa', 2.5]);
     if (gem) todos.push(['gemelos', 2.5]);
     if (ant) todos.push(['antes', 1.2]);
     if (ajeno) todos.push(['intruso', 1.2]);
@@ -172,6 +185,8 @@ export class Generador {
         return { tipo: 'zoom', f, foto: foto(f), ops: barajar([f, ...this.distractores(f, 3)]), ox: 30 + Math.random() * 40, oy: 30 + Math.random() * 40 };
       case 'senala':
         return { tipo: 'senala', f };
+      case 'mapa':
+        return { tipo: 'mapa', f, m: mapa!.m, z: mapa!.z };
       case 'gemelos':
         return { tipo: 'gemelos', f, otro: gem!.otro, diferencia: gem!.diferencia, contraste: gem!.contraste, izq: Math.random() < 0.5 };
       case 'antes':
