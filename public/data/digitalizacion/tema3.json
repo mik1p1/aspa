@@ -46,12 +46,12 @@
    "resumen": "Qué es el edge computing",
    "pregunta": "¿Qué es el edge computing?",
    "opciones": [
-    "Una capa intermedia entre la nube y los dispositivos.",
     "Una infraestructura para el internet de las cosas.",
+    "Una capa intermedia entre la nube y los dispositivos.",
     "Un servidor remoto para la nube.",
     "Un sistema de almacenamiento en la nube."
    ],
-   "explicacion": "El edge computing procesa los datos en el borde de la red, entre los dispositivos que los generan y la nube."
+   "explicacion": "El edge computing es una infraestructura pensada para el IoT: procesa los datos en el borde de la red, junto a los dispositivos que los generan. La capa intermedia entre la nube y los dispositivos es la fog computing."
   },
   {
    "id": "t3-c05",
@@ -90,7 +90,7 @@
     "Router inteligente.",
     "Switch autogestionable."
    ],
-   "explicacion": "Fog es «niebla»: una nube a ras de suelo, es decir, la nube acercada a los dispositivos."
+   "explicacion": "Fog es «niebla», es decir, una nube cerca del suelo: la nube acercada a los dispositivos. Que funcione como capa intermedia es lo que hace, no lo que significa la palabra."
   },
   {
    "id": "t3-c08",
@@ -129,7 +129,7 @@
     "El procesamiento de datos basados en reglas definidas.",
     "La cantidad de dispositivos involucrados."
    ],
-   "explicacion": "La mist computing procesa en los propios dispositivos, aprovechando la potencia de cálculo que llevan integrada; la fog lo hace en nodos intermedios."
+   "explicacion": "Las dos procesan cerca de los dispositivos, pero la mist lo hace dentro de los propios dispositivos, con la potencia de cálculo que llevan integrada; la fog lo hace en nodos fog intermedios. Seguir reglas definidas es cómo trabaja la mist, no lo que la diferencia."
   },
   {
    "id": "t3-c11",
